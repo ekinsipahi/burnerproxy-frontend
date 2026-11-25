@@ -1,0 +1,69 @@
+<script setup lang="ts">
+import { SITE } from '~/data/site'
+
+const localePath = useLocalePath()
+const year = new Date().getFullYear()
+
+const groups = [
+  {
+    title: 'Product',
+    links: [
+      { to: '/pricing', label: 'Pricing' },
+      { to: '/how-it-works', label: 'How it works' },
+      { to: '/crypto', label: 'Pay with crypto' },
+    ],
+  },
+  {
+    title: 'Privacy',
+    links: [
+      { to: '/what-we-keep', label: 'What we keep' },
+      { to: '/privacy-policy', label: 'Privacy policy' },
+      { to: '/acceptable-use-policy', label: 'Acceptable use' },
+    ],
+  },
+  {
+    title: 'Account',
+    links: [
+      { to: '/register', label: 'Create account' },
+      { to: '/login', label: 'Log in' },
+      { to: '/contact', label: 'Contact' },
+    ],
+  },
+]
+const legal = [
+  { to: '/terms-of-service', label: 'terms' },
+  { to: '/refund-policy', label: 'refunds' },
+  { to: '/privacy-policy', label: 'privacy' },
+  { to: '/acceptable-use-policy', label: 'acceptable-use' },
+]
+</script>
+
+<template>
+  <footer class="border-t-2 border-line bg-surface">
+    <div class="container-x grid gap-12 py-14 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
+      <div class="flex max-w-sm flex-col gap-4">
+        <NuxtLink :to="localePath('/')" class="flex items-center gap-3" aria-label="BurnerProxy home">
+          <LogoMark :size="44" />
+          <span class="font-term text-[28px] font-extrabold leading-none tracking-[-0.06em] text-fg">{{ SITE.wordmark }}</span>
+        </NuxtLink>
+        <p class="text-soft">{{ SITE.tagline }}</p>
+      </div>
+      <nav v-for="g in groups" :key="g.title" class="flex flex-col gap-3" :aria-label="g.title">
+        <span class="font-term text-xs font-semibold uppercase tracking-[0.1em] text-brand">{{ g.title }}</span>
+        <NuxtLink
+          v-for="l in g.links" :key="l.to" :to="localePath(l.to)"
+          class="text-base text-fg transition hover:text-brand"
+        >{{ l.label }}</NuxtLink>
+      </nav>
+    </div>
+    <!-- the last line of the screen, as an editor draws it -->
+    <div class="flex flex-wrap items-stretch border-t-2 border-line bg-term-panel font-term text-xs text-term-soft">
+      <span class="flex items-center bg-term-amber px-4 py-2.5 font-extrabold text-term-bg">NORMAL</span>
+      <span class="flex items-center bg-term-line px-4 py-2.5 text-term-fg">{{ SITE.wordmark }}</span>
+      <nav class="flex flex-1 flex-wrap items-center gap-x-5 gap-y-1 px-4 py-2" aria-label="Legal">
+        <NuxtLink v-for="l in legal" :key="l.to" :to="localePath(l.to)" class="py-1 hover:text-term-amber">{{ l.label }}</NuxtLink>
+      </nav>
+      <span class="flex items-center px-4 py-2.5 text-term-muted">utf-8 · © {{ year }}</span>
+    </div>
+  </footer>
+</template>
