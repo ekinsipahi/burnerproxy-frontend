@@ -8,6 +8,9 @@ export const SITE = {
   name: 'BurnerProxy',
   wordmark: 'burnerproxy',
   tagline: 'Rotating proxies for people who would rather not leave their own IP behind.',
+  /** This site's Trustpilot profile: the dashboard's $2 review-reward box (the
+   *  same offer as ipsterr's, owner decision 2026-11-26) and the footer link. */
+  trustpilot: 'https://www.trustpilot.com/review/burnerproxy.com',
 } as const
 
 export const FACTS = {
@@ -132,6 +135,7 @@ export const HOME_FAQS: Array<{ q: string; a: string }> = [
   { q: 'Does my credit expire?', a: 'No. Credit stays in your wallet until you use it. There is no subscription and nothing renews on its own.' },
   { q: 'Which protocols work?', a: 'HTTP, HTTPS and SOCKS5, with a username and a password. There is no IP allowlist mode.' },
   { q: 'Is this a VPN?', a: 'No. A proxy handles the tool you point at it: a browser profile, a scraper, a script. You decide what goes through it and which country it leaves from.' },
+  { q: 'How do I reach support?', a: 'Through the ticket system in your dashboard. Open a ticket, a person answers it, and the whole exchange stays in that one thread.' },
 ]
 
 /** What the service is and is not: the "about" of the site, in two lists. */

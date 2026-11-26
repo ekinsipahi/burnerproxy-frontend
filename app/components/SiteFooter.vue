@@ -4,7 +4,8 @@ import { SITE } from '~/data/site'
 const localePath = useLocalePath()
 const year = new Date().getFullYear()
 
-const groups = [
+type FooterLink = { to?: string; href?: string; label: string }
+const groups: Array<{ title: string; links: FooterLink[] }> = [
   {
     title: 'Proxies',
     links: [
@@ -35,7 +36,9 @@ const groups = [
     links: [
       { to: '/register', label: 'Create account' },
       { to: '/login', label: 'Log in' },
+      { to: '/dashboard/support', label: 'Open a ticket' },
       { to: '/contact', label: 'Contact' },
+      { href: SITE.trustpilot, label: 'Trustpilot ↗' },
     ],
   },
 ]
@@ -56,13 +59,16 @@ const legal = [
           <span class="font-term text-[28px] font-extrabold leading-none tracking-[-0.06em] text-fg">{{ SITE.wordmark }}</span>
         </NuxtLink>
         <p class="text-soft">{{ SITE.tagline }}</p>
+        <p class="font-term text-sm leading-relaxed text-soft">
+          <span class="text-brand">support:</span> a ticket system in your dashboard, answered by people.
+        </p>
       </div>
       <nav v-for="g in groups" :key="g.title" class="flex flex-col gap-3" :aria-label="g.title">
         <span class="font-term text-xs font-semibold uppercase tracking-[0.1em] text-brand">{{ g.title }}</span>
-        <NuxtLink
-          v-for="l in g.links" :key="l.to" :to="localePath(l.to)"
-          class="text-base text-fg transition hover:text-brand"
-        >{{ l.label }}</NuxtLink>
+        <template v-for="l in g.links" :key="l.to || l.href">
+          <a v-if="l.href" :href="l.href" target="_blank" rel="noopener" class="text-base text-fg transition hover:text-brand">{{ l.label }}</a>
+          <NuxtLink v-else :to="localePath(l.to || '/')" class="text-base text-fg transition hover:text-brand">{{ l.label }}</NuxtLink>
+        </template>
       </nav>
     </div>
     <!-- the last line of the screen, as an editor draws it -->

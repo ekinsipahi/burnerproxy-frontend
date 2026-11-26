@@ -10,7 +10,7 @@ const supportEmail = computed(() => String(config.public.supportEmail || ''))
 
 useSeoMeta({
   title: 'Contact and Support | BurnerProxy',
-  description: 'BurnerProxy support runs on tickets in the dashboard, answered by people. What to include so one reply is enough.',
+  description: 'BurnerProxy support is a ticket system in your dashboard, answered by people. What to include so one reply is enough.',
   ogTitle: 'Contact BurnerProxy',
   ogDescription: 'Open a support ticket in the dashboard. What to include so one reply is enough.',
   ogType: 'website',
@@ -32,7 +32,7 @@ const include = [
           <span class="eyebrow">~/support</span>
           <h1 class="h-display text-[clamp(2.5rem,5.4vw,4.5rem)]">Open <span class="glow-amber text-brand">a ticket.</span></h1>
           <p class="max-w-xl text-xl leading-relaxed text-soft">
-            Support runs on tickets inside your dashboard, answered by people. The whole conversation stays in one thread.
+            Support is a ticket system inside your dashboard. A person answers every ticket, and the whole conversation stays in one thread.
           </p>
           <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
             <NuxtLink :to="localePath('/dashboard/support')" class="btn-term !px-6 !py-3.5 !text-[15px]">Open a ticket</NuxtLink>
