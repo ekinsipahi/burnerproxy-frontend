@@ -13,7 +13,7 @@ const loading = ref(false)
 const done = ref(false)
 const error = ref('')
 
-useSeoMeta({ title: () => `${t('auth.resetTitle')} — ${t('brand')}` })
+useSeoMeta({ title: () => `${t('auth.resetTitle')} — ${t('brand')}`, robots: 'noindex, follow' })
 
 async function submit() {
   error.value = ''

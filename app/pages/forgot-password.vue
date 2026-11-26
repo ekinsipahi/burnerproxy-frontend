@@ -12,7 +12,7 @@ const turnstileToken = ref('')
 const captcha = ref<any>(null)
 const needCaptcha = computed(() => !!config.public.turnstileSiteKey)
 
-useSeoMeta({ title: () => `${t('auth.resetTitle')} — ${t('brand')}` })
+useSeoMeta({ title: () => `${t('auth.resetTitle')} — ${t('brand')}`, robots: 'noindex, follow' })
 
 async function submit() {
   error.value = ''
