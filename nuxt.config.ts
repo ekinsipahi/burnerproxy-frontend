@@ -56,13 +56,9 @@ export default defineNuxtConfig({
     '@nuxtjs/color-mode',
   ],
 
-  // Sentry (@sentry/nuxt) DISABLED 2026-09-21. Its server-side OpenTelemetry
-  // instrumentation crashed on Netlify's serverless COLD START: every freshly
-  // spun-up SSR function instance 500'd on its first request(s) (then 200 once
-  // warm), so real users hit intermittent 500s and it was invisible to Sentry
-  // itself. autoInjectServerSentry:'top-level-import' only partly mitigated it,
-  // so the module is removed to stop the 500s. sentry.client/server.config.ts are
-  // now inert (kept for reference). Re-add a client-only setup later if wanted.
+  // Sentry is not used on this site (it crashed Netlify cold starts on the
+  // sister site). The copied sentry.*.config.ts files, which pointed at the
+  // sister site's project, were removed so errors can never be sent there.
 
   // flag-icons ships real SVG flags — emoji flags don't render on Windows at all.
   css: ['~/assets/css/main.css', 'flag-icons/css/flag-icons.min.css'],
