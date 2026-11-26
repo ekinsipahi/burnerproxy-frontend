@@ -10,7 +10,7 @@ useSeoMeta({
   <div class="container-x py-20">
     <div class="article-body mx-auto max-w-3xl">
       <h1 class="text-3xl font-extrabold text-fg">Privacy Notice</h1>
-      <p><strong>Last updated: July 2026.</strong> This Privacy Notice describes how <strong>Sterr Technologies OÜ</strong> — a company registered in Estonia (Estonian Business Register code 17591465), Tornimäe tn 5, Kesklinna linnaosa, 10145 Tallinn, Estonia, operating as BurnerProxy ("BurnerProxy", "we", "us" or "our") and acting as the data controller — collects, uses, discloses and safeguards personal data in connection with the BurnerProxy platform and proxy services (the "Service"). We operate on a privacy-first basis and deliberately collect only the minimum data necessary to provide the Service.</p>
+      <p><strong>Last updated: July 2026.</strong> This Privacy Notice describes how the company that operates BurnerProxy ("BurnerProxy", "we", "us" or "our"), acting as the data controller and named with its registration details in your account dashboard, collects, uses, discloses and safeguards personal data in connection with the BurnerProxy platform and proxy services (the "Service"). We operate on a privacy-first basis and deliberately collect only the minimum data necessary to provide the Service.</p>
 
       <h2>1. Data we collect</h2>
       <ul>

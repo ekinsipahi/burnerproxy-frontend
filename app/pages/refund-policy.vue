@@ -11,7 +11,7 @@ useSeoMeta({
     <div class="article-body mx-auto max-w-3xl">
       <h1 class="text-3xl font-extrabold text-fg">Refund Policy</h1>
       <p><strong>Last updated: July 2026.</strong> This Refund Policy forms part of, and is incorporated into, our
-        <NuxtLink to="/terms-of-service" class="text-brand underline">Terms of Service</NuxtLink>. It sets out the circumstances in which refunds are, and are not, available in respect of the BurnerProxy Service. BurnerProxy is operated by <strong>Sterr Technologies OÜ</strong> (Estonian Business Register code 17591465, Tornimäe tn 5, 10145 Tallinn, Estonia); refund requests go to <SupportLink />.</p>
+        <NuxtLink to="/terms-of-service" class="text-brand underline">Terms of Service</NuxtLink>. It sets out the circumstances in which refunds are, and are not, available in respect of the BurnerProxy Service. The company that operates BurnerProxy is named in your account dashboard; refund requests go to <SupportLink />.</p>
 
       <h2>1. Prepaid credit</h2>
       <p>The Service operates on prepaid wallet credit. You load credit to your account and consume it per gigabyte (GB) as you use our proxy services. Prepaid credit does not expire.</p>

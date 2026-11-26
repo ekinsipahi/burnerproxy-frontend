@@ -1,25 +1,17 @@
 <script setup lang="ts">
 /**
- * The three pools as a file browser: pick one on the left, read its whole
- * price ladder and its facts on the right. Prices are live when the pricing
- * API answers (usePricing), the static ladders otherwise.
+ * The three pools as a file browser: pick one on the left, read what it is
+ * for on the right. Public pages show the "from" price only; the full rate
+ * table by top-up size lives in the dashboard (owner's decision).
  */
-import { POOLS, topUp, usd, type PoolSlug } from '~/data/site'
+import { POOLS, usd, type PoolSlug } from '~/data/site'
+import { MONEY_PAGES } from '~/data/money'
 
 const localePath = useLocalePath()
-const { ladder, entry, floor } = usePricing()
+const { floor } = usePricing()
 const picked = ref<PoolSlug>('residential')
 const pool = computed(() => POOLS.find(p => p.slug === picked.value)!)
-const tiers = computed(() => {
-  const rows = ladder(picked.value)
-  const top = rows[0]![1]
-  return rows.map(([min, price], i) => ({
-    label: topUp(min),
-    price: usd(price),
-    width: `${Math.max(18, Math.round((price / top) * 100))}%`,
-    last: i === rows.length - 1,
-  }))
-})
+const page = computed(() => MONEY_PAGES.find(m => m.pool === picked.value))
 </script>
 
 <template>
@@ -42,28 +34,22 @@ const tiers = computed(() => {
     </div>
 
     <div class="flex flex-col gap-6 rounded-lg border-2 border-line bg-surface p-6 sm:p-7" role="tabpanel">
-      <div class="flex flex-col gap-2">
+      <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
         <h3 class="font-term text-2xl font-extrabold tracking-[-0.05em]">{{ pool.name }}</h3>
-        <p class="text-soft">{{ pool.summary }}</p>
+        <span class="font-term text-3xl font-extrabold tracking-[-0.06em] text-brand">from {{ usd(floor(pool.slug)) }}<span class="text-base tracking-normal">/GB</span></span>
       </div>
-
-      <div class="flex flex-col gap-2.5 font-term text-[13px]">
-        <div class="label grid grid-cols-[6rem_minmax(0,1fr)_4rem] gap-3"><span>Top-up</span><span>Price per GB</span><span /></div>
-        <div v-for="t in tiers" :key="t.label" class="grid grid-cols-[6rem_minmax(0,1fr)_4rem] items-center gap-3">
-          <span class="text-soft">{{ t.label }}</span>
-          <span class="h-3.5 rounded-sm" :class="t.last ? 'bg-brand' : 'bg-brand/35'" :style="{ width: t.width }" aria-hidden="true" />
-          <span class="text-right font-semibold" :class="t.last ? 'text-brand' : 'text-fg'">{{ t.price }}</span>
-        </div>
-      </div>
-
+      <p class="text-lg text-soft">{{ pool.summary }}</p>
       <dl class="kv border-t border-line pt-5">
-        <dt>starts at</dt><dd>{{ usd(entry(pool.slug)) }}/GB</dd>
         <template v-for="row in pool.rows" :key="row[0]">
           <dt>{{ row[0] }}</dt><dd>{{ row[1] }}</dd>
         </template>
+        <dt>billing</dt><dd>per GB from one wallet</dd>
+        <dt>your rate</dt><dd>drops as your top-ups grow; the full table is in your dashboard</dd>
       </dl>
-
-      <NuxtLink :to="localePath('/register')" class="btn-term self-start !text-[13px]">Get {{ pool.slug }}</NuxtLink>
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+        <NuxtLink :to="localePath('/register')" class="btn-term !text-[13px]">Get {{ pool.slug }}</NuxtLink>
+        <NuxtLink v-if="page" :to="localePath(`/${page.slug}`)" class="font-term text-sm text-brand underline underline-offset-4">More about {{ pool.name.toLowerCase() }} proxies</NuxtLink>
+      </div>
     </div>
   </div>
 </template>

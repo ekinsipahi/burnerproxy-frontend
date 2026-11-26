@@ -75,6 +75,7 @@ function logout() {
         >
           🚪 {{ t('panel.logout') }}
         </button>
+        <OperatorLine />
       </div>
     </aside>
 

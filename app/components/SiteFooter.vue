@@ -6,6 +6,15 @@ const year = new Date().getFullYear()
 
 const groups = [
   {
+    title: 'Proxies',
+    links: [
+      { to: '/residential-proxies', label: 'Residential' },
+      { to: '/mobile-proxies', label: 'Mobile 4G/5G' },
+      { to: '/datacenter-proxies', label: 'Datacenter' },
+      { to: '/locations', label: 'Locations' },
+    ],
+  },
+  {
     title: 'Product',
     links: [
       { to: '/pricing', label: 'Pricing' },
@@ -40,7 +49,7 @@ const legal = [
 
 <template>
   <footer class="border-t-2 border-line bg-surface">
-    <div class="container-x grid gap-12 py-14 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
+    <div class="container-x grid gap-12 py-14 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr]">
       <div class="flex max-w-sm flex-col gap-4">
         <NuxtLink :to="localePath('/')" class="flex items-center gap-3" aria-label="BurnerProxy home">
           <LogoMark :size="44" />

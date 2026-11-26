@@ -111,11 +111,12 @@ useJsonLd(() => ({
         <span class="eyebrow">~/pools</span>
         <h2 class="h-section">Three pools. Pay per GB.</h2>
         <p class="max-w-2xl text-lg text-soft">
-          Pick a pool to see its whole price ladder. Your biggest single top-up sets your rate, and a rate you unlock stays unlocked.
+          Pick a pool to see what it is for. The more you top up, the lower your rate, and a rate you unlock stays unlocked.
+          Your full rate table is in the dashboard.
         </p>
       </div>
       <PoolBrowser />
-      <NuxtLink :to="localePath('/pricing')" class="self-start font-term text-sm text-brand underline underline-offset-4">All three ladders side by side</NuxtLink>
+      <NuxtLink :to="localePath('/pricing')" class="self-start font-term text-sm text-brand underline underline-offset-4">How pricing works</NuxtLink>
     </section>
 
     <!-- Records and payments, as two files -->
@@ -129,9 +130,9 @@ useJsonLd(() => ({
           <div class="term !shadow-none">
             <div class="term-body !leading-8">
               <div class="term-dim"># kept</div>
-              <div v-for="r in RECORDS.filter(x => x.kept)" :key="r.key" class="flex flex-wrap gap-x-3"><span class="term-amber w-36 shrink-0">{{ r.key }}</span><span>= {{ r.value }}</span></div>
+              <div v-for="r in RECORDS.filter(x => x.kept)" :key="r.key" class="grid grid-cols-[minmax(0,8.5rem)_minmax(0,1fr)] gap-x-3"><span class="term-amber">{{ r.key }}</span><span>= {{ r.value }}</span></div>
               <div class="term-dim mt-3"># not kept</div>
-              <div v-for="r in RECORDS.filter(x => !x.kept)" :key="r.key" class="flex flex-wrap gap-x-3"><span class="term-amber w-36 shrink-0">{{ r.key }}</span><span>= {{ r.value }}</span></div>
+              <div v-for="r in RECORDS.filter(x => !x.kept)" :key="r.key" class="grid grid-cols-[minmax(0,8.5rem)_minmax(0,1fr)] gap-x-3"><span class="term-amber">{{ r.key }}</span><span>= {{ r.value }}</span></div>
             </div>
           </div>
           <NuxtLink :to="localePath('/what-we-keep')" class="self-start font-term text-sm text-brand underline underline-offset-4">Every record, explained</NuxtLink>

@@ -44,9 +44,9 @@ const limits = [
         </div>
         <TermWindow title="retention.conf">
           <div class="term-dim"># kept</div>
-          <div v-for="r in RECORDS.filter(x => x.kept)" :key="r.key" class="flex flex-wrap gap-x-3"><span class="term-amber w-36 shrink-0">{{ r.key }}</span><span>= kept</span></div>
+          <div v-for="r in RECORDS.filter(x => x.kept)" :key="r.key" class="grid grid-cols-[minmax(0,8.5rem)_minmax(0,1fr)] gap-x-3"><span class="term-amber">{{ r.key }}</span><span>= kept</span></div>
           <div class="term-dim mt-3"># not kept</div>
-          <div v-for="r in RECORDS.filter(x => !x.kept)" :key="r.key" class="flex flex-wrap gap-x-3"><span class="term-amber w-36 shrink-0">{{ r.key }}</span><span>= {{ r.key === 'id_documents' ? 'never' : 'off' }}</span></div>
+          <div v-for="r in RECORDS.filter(x => !x.kept)" :key="r.key" class="grid grid-cols-[minmax(0,8.5rem)_minmax(0,1fr)] gap-x-3"><span class="term-amber">{{ r.key }}</span><span>= {{ r.key === 'id_documents' ? 'never' : 'off' }}</span></div>
         </TermWindow>
       </div>
     </section>
