@@ -11,6 +11,7 @@ const nav = computed(() => [
   { to: '/dashboard/create', icon: '➕', label: t('panel.create'), highlight: true },
   { to: '/dashboard/proxies', icon: '🌐', label: t('panel.myProxies') },
   { to: '/dashboard/balance', icon: '💳', label: t('panel.balance') },
+  { to: '/dashboard/invoices', icon: '🧾', label: t('panel.invoices') },
   { to: '/dashboard/traffic', icon: '📈', label: t('panel.traffic') },
   { to: '/dashboard/api', icon: '🧩', label: t('panel.apiDocs') },
   { to: '/dashboard/referral', icon: '🎁', label: t('panel.referral') },

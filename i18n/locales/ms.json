@@ -231,7 +231,8 @@
     "levelUpBody": "You reached Tier {n} of {total} — a cheaper per-GB rate, locked in for good.",
     "premium": "Kediaman Premium",
     "premiumDesc": "IP yang lebih bersih dan kurang ditanda — kadar kejayaan lebih tinggi, kelajuan lebih pantas, sasaran geo lebih tepat dan kadar sekatan lebih rendah untuk sasaran paling sukar.",
-    "balanceLoading": "Memuatkan baki anda…"
+    "balanceLoading": "Memuatkan baki anda…",
+    "invoices": "Invois"
   },
   "balancePage": {
     "card": "Kad",
@@ -519,5 +520,42 @@
     "used": "{cap} pertama telah ditambah. Bakinya masih dibilkan pada kadar ini.",
     "credit": "Baki kredit tawaran: {credit}",
     "signupNote": "Tawaran alu-aluan digunakan: {cap} pertama yang anda tambah nilai dibilkan pada kadar per GB terendah kami."
+  },
+  "helpNote": {
+    "title": "Ada soalan? Kami gembira membantu 😊",
+    "body": "Buka tiket dan orang sebenar daripada pasukan kami akan menjawab. Ada ciri yang kurang atau ada idea? Beritahu kami, kami membaca setiap permintaan.",
+    "ticket": "Buka tiket",
+    "feature": "Cadangkan ciri",
+    "featureSubject": "Permintaan ciri: "
+  },
+  "invoices": {
+    "title": "Invois",
+    "subtitle": "Satu resit untuk setiap pembayaran yang sampai ke dompet anda. Buka satu untuk mencetak atau menyimpannya sebagai PDF.",
+    "empty": "Belum ada pembayaran. Resit anda akan muncul di sini selepas tambah nilai pertama.",
+    "number": "No. resit",
+    "date": "Tarikh",
+    "method": "Kaedah",
+    "amount": "Jumlah",
+    "status": "Status",
+    "view": "Lihat",
+    "print": "Cetak / Simpan sebagai PDF",
+    "back": "Semua invois",
+    "receipt": "Resit pembayaran",
+    "seller": "Dikeluarkan oleh",
+    "buyer": "Dibilkan kepada",
+    "paidOn": "Dibayar pada",
+    "item": "Tambah nilai dompet: kredit prabayar untuk trafik proksi",
+    "invoiceAmount": "Jumlah invois",
+    "total": "Jumlah dibayar",
+    "bonus": "Bonus deposit pertama (kredit percuma)",
+    "refunded": "Dikembalikan",
+    "card": "Kad",
+    "crypto": "Kripto",
+    "statusPaid": "Dibayar",
+    "statusPartial": "Dibayar sebahagian",
+    "statusRefunded": "Dikembalikan",
+    "statusPartlyRefunded": "Dikembalikan sebahagian",
+    "note": "Resit ini mengesahkan pembayaran ke dompet prabayar {brand} anda. Kredit dalam dompet tidak luput tempoh.",
+    "notFound": "Resit ini tidak ditemui."
   }
 }

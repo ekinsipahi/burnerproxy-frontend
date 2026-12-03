@@ -231,7 +231,8 @@
     "levelUpBody": "You reached Tier {n} of {total} — a cheaper per-GB rate, locked in for good.",
     "premium": "高级住宅",
     "premiumDesc": "更纯净、更少被标记的 IP——成功率更高、速度更快、地理定位更精准，面对最难的目标也更少被封锁。",
-    "balanceLoading": "正在加载余额…"
+    "balanceLoading": "正在加载余额…",
+    "invoices": "账单"
   },
   "balancePage": {
     "card": "卡",
@@ -519,5 +520,42 @@
     "used": "前 {cap} 已充值完成，剩余部分仍按此价格计费。",
     "credit": "剩余优惠额度：{credit}",
     "signupNote": "欢迎优惠已应用：您充值的前 {cap} 按我们最低的每 GB 价格计费。"
+  },
+  "helpNote": {
+    "title": "有任何问题吗？我们很乐意帮忙 😊",
+    "body": "提交工单，我们团队的真人会为您解答。缺少某个功能或有新想法？告诉我们，每条需求我们都会认真阅读。",
+    "ticket": "提交工单",
+    "feature": "建议新功能",
+    "featureSubject": "功能需求："
+  },
+  "invoices": {
+    "title": "账单",
+    "subtitle": "每笔进入钱包的付款都有一张收据。打开即可打印或另存为 PDF。",
+    "empty": "暂无付款记录。首次充值后，您的收据会显示在这里。",
+    "number": "收据编号",
+    "date": "日期",
+    "method": "方式",
+    "amount": "金额",
+    "status": "状态",
+    "view": "查看",
+    "print": "打印 / 另存为 PDF",
+    "back": "所有账单",
+    "receipt": "付款收据",
+    "seller": "开具方",
+    "buyer": "账单对象",
+    "paidOn": "付款日期",
+    "item": "钱包充值：用于代理流量的预付额度",
+    "invoiceAmount": "账单金额",
+    "total": "实付合计",
+    "bonus": "首次充值奖励（免费额度）",
+    "refunded": "已退款",
+    "card": "银行卡",
+    "crypto": "加密货币",
+    "statusPaid": "已支付",
+    "statusPartial": "部分支付",
+    "statusRefunded": "已退款",
+    "statusPartlyRefunded": "部分退款",
+    "note": "此收据确认了对您的预付 {brand} 钱包的一笔付款。钱包中的额度不会过期。",
+    "notFound": "未找到此收据。"
   }
 }

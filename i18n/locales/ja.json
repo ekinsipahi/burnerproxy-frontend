@@ -231,7 +231,8 @@
     "levelUpBody": "You reached Tier {n} of {total} — a cheaper per-GB rate, locked in for good.",
     "premium": "プレミアム住宅用",
     "premiumDesc": "よりクリーンでフラグの少ないIP — 最も手強いターゲットでも、成功率が高く、速度が速く、ジオターゲティングがより正確で、ブロック率も低くなります。",
-    "balanceLoading": "残高を読み込み中…"
+    "balanceLoading": "残高を読み込み中…",
+    "invoices": "請求書"
   },
   "balancePage": {
     "card": "カード",
@@ -519,5 +520,42 @@
     "used": "最初の {cap} をチャージ済みです。残りは引き続きこのレートで課金されます。",
     "credit": "オファーの残りクレジット: {credit}",
     "signupNote": "ウェルカムオファーが適用されました。最初にチャージする {cap} 分は、GB あたりの最安レートで課金されます。"
+  },
+  "helpNote": {
+    "title": "ご質問はありますか？喜んでお手伝いします 😊",
+    "body": "チケットを作成すると、チームの担当者が直接お答えします。欲しい機能やアイデアはありますか？お気軽にお知らせください。すべてのご要望に目を通しています。",
+    "ticket": "チケットを作成",
+    "feature": "機能を提案",
+    "featureSubject": "機能リクエスト: "
+  },
+  "invoices": {
+    "title": "請求書",
+    "subtitle": "ウォレットに入金されたお支払いごとの領収書です。開くと印刷またはPDFで保存できます。",
+    "empty": "お支払いはまだありません。初回のチャージ後に、領収書がここに表示されます。",
+    "number": "領収書番号",
+    "date": "日付",
+    "method": "支払い方法",
+    "amount": "金額",
+    "status": "ステータス",
+    "view": "表示",
+    "print": "印刷 / PDFで保存",
+    "back": "すべての請求書",
+    "receipt": "お支払い領収書",
+    "seller": "発行元",
+    "buyer": "請求先",
+    "paidOn": "支払日",
+    "item": "ウォレットへのチャージ: プロキシ通信用のプリペイドクレジット",
+    "invoiceAmount": "請求額",
+    "total": "お支払い合計",
+    "bonus": "初回入金ボーナス（無料クレジット）",
+    "refunded": "返金済み",
+    "card": "カード",
+    "crypto": "暗号資産",
+    "statusPaid": "支払い済み",
+    "statusPartial": "一部支払い済み",
+    "statusRefunded": "返金済み",
+    "statusPartlyRefunded": "一部返金済み",
+    "note": "この領収書は、プリペイド式の{brand}ウォレットへのお支払いを証明するものです。ウォレットのクレジットに有効期限はありません。",
+    "notFound": "この領収書は見つかりませんでした。"
   }
 }

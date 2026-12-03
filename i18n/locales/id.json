@@ -231,7 +231,8 @@
     "levelUpBody": "You reached Tier {n} of {total} — a cheaper per-GB rate, locked in for good.",
     "premium": "Residensial Premium",
     "premiumDesc": "IP lebih bersih yang jarang ditandai — tingkat keberhasilan lebih tinggi, kecepatan lebih tinggi, penargetan geo lebih tajam, dan tingkat blokir lebih rendah untuk target tersulit.",
-    "balanceLoading": "Memuat saldo Anda…"
+    "balanceLoading": "Memuat saldo Anda…",
+    "invoices": "Faktur"
   },
   "balancePage": {
     "card": "Kartu",
@@ -519,5 +520,42 @@
     "used": "{cap} pertama sudah diisi. Sisanya tetap ditagih dengan tarif ini.",
     "credit": "Sisa kredit penawaran: {credit}",
     "signupNote": "Penawaran selamat datang diterapkan: {cap} pertama yang Anda isi ditagih dengan tarif per GB terendah kami."
+  },
+  "helpNote": {
+    "title": "Ada pertanyaan? Kami senang membantu 😊",
+    "body": "Buka tiket dan orang sungguhan dari tim kami akan menjawab. Ada fitur yang kurang atau punya ide? Beri tahu kami, kami membaca setiap permintaan.",
+    "ticket": "Buka tiket",
+    "feature": "Usulkan fitur",
+    "featureSubject": "Permintaan fitur: "
+  },
+  "invoices": {
+    "title": "Faktur",
+    "subtitle": "Satu kwitansi untuk setiap pembayaran yang masuk ke dompet Anda. Buka salah satunya untuk mencetak atau menyimpannya sebagai PDF.",
+    "empty": "Belum ada pembayaran. Kwitansi Anda akan muncul di sini setelah isi saldo pertama.",
+    "number": "No. kwitansi",
+    "date": "Tanggal",
+    "method": "Metode",
+    "amount": "Jumlah",
+    "status": "Status",
+    "view": "Lihat",
+    "print": "Cetak / Simpan sebagai PDF",
+    "back": "Semua faktur",
+    "receipt": "Kwitansi pembayaran",
+    "seller": "Diterbitkan oleh",
+    "buyer": "Ditagihkan kepada",
+    "paidOn": "Dibayar pada",
+    "item": "Isi saldo dompet: kredit prabayar untuk trafik proxy",
+    "invoiceAmount": "Jumlah faktur",
+    "total": "Total dibayar",
+    "bonus": "Bonus deposit pertama (kredit gratis)",
+    "refunded": "Dikembalikan",
+    "card": "Kartu",
+    "crypto": "Kripto",
+    "statusPaid": "Lunas",
+    "statusPartial": "Dibayar sebagian",
+    "statusRefunded": "Dikembalikan",
+    "statusPartlyRefunded": "Dikembalikan sebagian",
+    "note": "Kwitansi ini mengonfirmasi pembayaran ke dompet prabayar {brand} Anda. Kredit di dompet tidak kedaluwarsa.",
+    "notFound": "Kwitansi ini tidak ditemukan."
   }
 }

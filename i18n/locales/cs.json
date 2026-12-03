@@ -231,7 +231,8 @@
     "levelUpBody": "You reached Tier {n} of {total} — a cheaper per-GB rate, locked in for good.",
     "premium": "Prémiové rezidenční",
     "premiumDesc": "Čistší, méně označovaná IP — vyšší úspěšnost, vyšší rychlost, přesnější geocílení a méně blokací i u nejnáročnějších cílů.",
-    "balanceLoading": "Načítáme váš zůstatek…"
+    "balanceLoading": "Načítáme váš zůstatek…",
+    "invoices": "Faktury"
   },
   "balancePage": {
     "card": "Karta",
@@ -519,5 +520,42 @@
     "used": "Prvních {cap} dobito. Zbytek se dál účtuje za tyto ceny.",
     "credit": "Zbývající kredit z nabídky: {credit}",
     "signupNote": "Uvítací nabídka uplatněna: prvních {cap}, které dobijete, účtujeme za naše nejnižší ceny za GB."
+  },
+  "helpNote": {
+    "title": "Máte otázku? Rádi pomůžeme 😊",
+    "body": "Otevřete tiket a odpoví vám skutečný člověk z našeho týmu. Chybí vám nějaká funkce nebo máte nápad? Napište nám, čteme každý požadavek.",
+    "ticket": "Otevřít tiket",
+    "feature": "Navrhnout funkci",
+    "featureSubject": "Požadavek na funkci: "
+  },
+  "invoices": {
+    "title": "Faktury",
+    "subtitle": "Potvrzení o každé platbě, která dorazila do vaší peněženky. Otevřete ho a vytiskněte nebo uložte jako PDF.",
+    "empty": "Zatím žádné platby. Vaše potvrzení se tu objeví po prvním dobití.",
+    "number": "Č. potvrzení",
+    "date": "Datum",
+    "method": "Způsob",
+    "amount": "Částka",
+    "status": "Stav",
+    "view": "Zobrazit",
+    "print": "Vytisknout / Uložit jako PDF",
+    "back": "Všechny faktury",
+    "receipt": "Potvrzení o platbě",
+    "seller": "Vystavil",
+    "buyer": "Odběratel",
+    "paidOn": "Zaplaceno dne",
+    "item": "Dobití peněženky: předplacený kredit pro proxy provoz",
+    "invoiceAmount": "Částka faktury",
+    "total": "Celkem zaplaceno",
+    "bonus": "Bonus za první vklad (kredit zdarma)",
+    "refunded": "Vráceno",
+    "card": "Karta",
+    "crypto": "Krypto",
+    "statusPaid": "Zaplaceno",
+    "statusPartial": "Částečně zaplaceno",
+    "statusRefunded": "Vráceno",
+    "statusPartlyRefunded": "Částečně vráceno",
+    "note": "Toto potvrzení dokládá platbu do vaší předplacené peněženky {brand}. Kredit v peněžence nevyprší.",
+    "notFound": "Toto potvrzení nebylo nalezeno."
   }
 }

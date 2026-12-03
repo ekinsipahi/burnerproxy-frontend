@@ -26,6 +26,16 @@ const category = ref('proxies')
 const message = ref('')
 const sending = ref(false)
 const error = ref('')
+// /dashboard/support?new=1 opens the form; ?new=feature opens it ready for a
+// feature request (the dashboard home's help note links here)
+const route = useRoute()
+if (route.query.new) {
+  showNew.value = true
+  if (route.query.new === 'feature') {
+    category.value = 'other'
+    subject.value = t('helpNote.featureSubject')
+  }
+}
 
 const categories = computed(() => [
   { value: 'proxies', label: t('support.catProxies') },

@@ -37,6 +37,8 @@ export const API = {
     stripeTopup: '/payments/stripe/topup/',
     stripeConfirm: '/payments/stripe/confirm/',
     history: '/payments/history/',
+    // A receipt per payment that reached the wallet (Dashboard → Invoices).
+    receipts: '/payments/receipts/',
   },
   proxies: {
     summary: '/proxies/summary/',

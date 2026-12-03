@@ -120,6 +120,9 @@ const rows = computed(() => {
       {{ t('panel.hello', { name: auth.user?.display_name || auth.user?.email?.split('@')[0] || '' }) }}
     </h1>
 
+    <!-- Any questions? A person answers tickets; feature requests welcome -->
+    <HelpNote />
+
     <!-- Stat cards -->
     <div v-if="loading" class="mt-6 card"><Spinner /></div>
     <div v-else class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

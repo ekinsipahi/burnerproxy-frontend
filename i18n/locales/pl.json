@@ -231,7 +231,8 @@
     "levelUpBody": "You reached Tier {n} of {total} — a cheaper per-GB rate, locked in for good.",
     "premium": "Rezydencjalne Premium",
     "premiumDesc": "Czystsze, rzadziej oznaczane IP — wyższa skuteczność, większa prędkość, precyzyjniejsze geotargetowanie i mniej blokad przy najtrudniejszych celach.",
-    "balanceLoading": "Ładowanie salda…"
+    "balanceLoading": "Ładowanie salda…",
+    "invoices": "Faktury"
   },
   "balancePage": {
     "card": "Karta",
@@ -519,5 +520,42 @@
     "used": "Pierwsze {cap} doładowane. Pozostała część nadal jest rozliczana po tych stawkach.",
     "credit": "Pozostały kredyt z oferty: {credit}",
     "signupNote": "Oferta powitalna zastosowana: pierwsze {cap}, które doładujesz, rozliczamy po naszych najniższych stawkach za GB."
+  },
+  "helpNote": {
+    "title": "Masz pytanie? Chętnie pomożemy 😊",
+    "body": "Otwórz zgłoszenie, a odpowie Ci prawdziwa osoba z naszego zespołu. Brakuje Ci jakiejś funkcji albo masz pomysł? Napisz do nas, czytamy każdą prośbę.",
+    "ticket": "Otwórz zgłoszenie",
+    "feature": "Zaproponuj funkcję",
+    "featureSubject": "Prośba o funkcję: "
+  },
+  "invoices": {
+    "title": "Faktury",
+    "subtitle": "Potwierdzenie każdej płatności, która trafiła do Twojego portfela. Otwórz je, aby wydrukować lub zapisać jako PDF.",
+    "empty": "Brak płatności. Potwierdzenia pojawią się tutaj po pierwszym doładowaniu.",
+    "number": "Nr potwierdzenia",
+    "date": "Data",
+    "method": "Metoda",
+    "amount": "Kwota",
+    "status": "Status",
+    "view": "Zobacz",
+    "print": "Drukuj / Zapisz jako PDF",
+    "back": "Wszystkie faktury",
+    "receipt": "Potwierdzenie płatności",
+    "seller": "Wystawił",
+    "buyer": "Nabywca",
+    "paidOn": "Zapłacono dnia",
+    "item": "Doładowanie portfela: przedpłacony kredyt na ruch proxy",
+    "invoiceAmount": "Kwota faktury",
+    "total": "Łącznie zapłacono",
+    "bonus": "Bonus za pierwszą wpłatę (darmowy kredyt)",
+    "refunded": "Zwrócono",
+    "card": "Karta",
+    "crypto": "Krypto",
+    "statusPaid": "Zapłacono",
+    "statusPartial": "Częściowo zapłacono",
+    "statusRefunded": "Zwrócono",
+    "statusPartlyRefunded": "Częściowo zwrócono",
+    "note": "To potwierdzenie dotyczy płatności na Twój przedpłacony portfel {brand}. Kredyt w portfelu nie wygasa.",
+    "notFound": "Nie znaleziono tego potwierdzenia."
   }
 }

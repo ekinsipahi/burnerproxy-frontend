@@ -231,7 +231,8 @@
     "levelUpBody": "You reached Tier {n} of {total} — a cheaper per-GB rate, locked in for good.",
     "premium": "Residencial Premium",
     "premiumDesc": "IPs mais limpos e menos sinalizados — taxas de sucesso maiores, mais velocidade, geolocalização mais precisa e menos bloqueios nos alvos mais difíceis.",
-    "balanceLoading": "Carregando seu saldo…"
+    "balanceLoading": "Carregando seu saldo…",
+    "invoices": "Faturas"
   },
   "balancePage": {
     "card": "Cartão",
@@ -519,5 +520,42 @@
     "used": "Primeiros {cap} recarregados. O que resta continua sendo cobrado por estas tarifas.",
     "credit": "Crédito da oferta restante: {credit}",
     "signupNote": "Oferta de boas-vindas aplicada: os primeiros {cap} que você recarregar são cobrados pelas nossas menores tarifas por GB."
+  },
+  "helpNote": {
+    "title": "Alguma dúvida? Será um prazer ajudar 😊",
+    "body": "Abra um ticket e uma pessoa real da nossa equipe vai responder. Sente falta de algum recurso ou tem uma ideia? Conte para nós, lemos cada pedido.",
+    "ticket": "Abrir um ticket",
+    "feature": "Sugerir um recurso",
+    "featureSubject": "Pedido de recurso: "
+  },
+  "invoices": {
+    "title": "Faturas",
+    "subtitle": "Um recibo para cada pagamento que chegou à sua carteira. Abra um para imprimir ou guardar como PDF.",
+    "empty": "Ainda não há pagamentos. Os seus recibos aparecem aqui depois do primeiro carregamento.",
+    "number": "N.º do recibo",
+    "date": "Data",
+    "method": "Método",
+    "amount": "Valor",
+    "status": "Estado",
+    "view": "Ver",
+    "print": "Imprimir / Guardar como PDF",
+    "back": "Todas as faturas",
+    "receipt": "Recibo de pagamento",
+    "seller": "Emitido por",
+    "buyer": "Faturado a",
+    "paidOn": "Pago em",
+    "item": "Carregamento da carteira: crédito pré-pago para tráfego de proxy",
+    "invoiceAmount": "Valor da fatura",
+    "total": "Total pago",
+    "bonus": "Bónus do primeiro depósito (crédito grátis)",
+    "refunded": "Reembolsado",
+    "card": "Cartão",
+    "crypto": "Cripto",
+    "statusPaid": "Pago",
+    "statusPartial": "Parcialmente pago",
+    "statusRefunded": "Reembolsado",
+    "statusPartlyRefunded": "Parcialmente reembolsado",
+    "note": "Este recibo confirma um pagamento na sua carteira pré-paga {brand}. O crédito da carteira não expira.",
+    "notFound": "Este recibo não foi encontrado."
   }
 }

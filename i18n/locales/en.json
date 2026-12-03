@@ -235,7 +235,8 @@
     "levelUpBody": "You reached Tier {n} of {total} — a cheaper per-GB rate, locked in for good.",
     "premium": "Premium Residential",
     "premiumDesc": "Cleaner, less-flagged IPs — higher success rates, faster speeds, sharper geo-targeting and lower block rates for the hardest targets.",
-    "balanceLoading": "Loading your balance…"
+    "balanceLoading": "Loading your balance…",
+    "invoices": "Invoices"
   },
   "balancePage": {
     "card": "Card",
@@ -523,5 +524,42 @@
     "used": "First {cap} loaded. What is left of it still bills at these rates.",
     "credit": "Offer credit left: {credit}",
     "signupNote": "Welcome offer attached: the first {cap} you load is billed at our lowest per-GB rates."
+  },
+  "helpNote": {
+    "title": "Any questions? We're happy to help 😊",
+    "body": "Open a ticket and a real person from our team will answer. Missing a feature or have an idea? Tell us, we read every request.",
+    "ticket": "Open a ticket",
+    "feature": "Suggest a feature",
+    "featureSubject": "Feature request: "
+  },
+  "invoices": {
+    "title": "Invoices",
+    "subtitle": "A receipt for every payment that reached your wallet. Open one to print it or save it as a PDF.",
+    "empty": "No payments yet. Your receipts appear here after your first top-up.",
+    "number": "Receipt no.",
+    "date": "Date",
+    "method": "Method",
+    "amount": "Amount",
+    "status": "Status",
+    "view": "View",
+    "print": "Print / Save as PDF",
+    "back": "All invoices",
+    "receipt": "Payment receipt",
+    "seller": "Issued by",
+    "buyer": "Billed to",
+    "paidOn": "Paid on",
+    "item": "Wallet top-up: prepaid credit for proxy traffic",
+    "invoiceAmount": "Invoice amount",
+    "total": "Total paid",
+    "bonus": "First-deposit bonus (free credit)",
+    "refunded": "Refunded",
+    "card": "Card",
+    "crypto": "Crypto",
+    "statusPaid": "Paid",
+    "statusPartial": "Partly paid",
+    "statusRefunded": "Refunded",
+    "statusPartlyRefunded": "Partly refunded",
+    "note": "This receipt confirms a payment to your prepaid {brand} wallet. Credit on the wallet does not expire.",
+    "notFound": "This receipt was not found."
   }
 }

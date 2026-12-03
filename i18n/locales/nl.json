@@ -231,7 +231,8 @@
     "levelUpBody": "You reached Tier {n} of {total} — a cheaper per-GB rate, locked in for good.",
     "premium": "Premium residentieel",
     "premiumDesc": "Schonere, minder gemarkeerde IP's — hogere slagingspercentages, hogere snelheden, preciezere geotargeting en minder blokkades bij de lastigste doelen.",
-    "balanceLoading": "Je saldo wordt geladen…"
+    "balanceLoading": "Je saldo wordt geladen…",
+    "invoices": "Facturen"
   },
   "balancePage": {
     "card": "Kaart",
@@ -519,5 +520,42 @@
     "used": "Eerste {cap} opgewaardeerd. Wat ervan over is, wordt nog steeds tegen deze tarieven afgerekend.",
     "credit": "Resterend aanbiedingstegoed: {credit}",
     "signupNote": "Welkomstaanbod toegepast: de eerste {cap} die je opwaardeert, wordt tegen onze laagste tarieven per GB afgerekend."
+  },
+  "helpNote": {
+    "title": "Vragen? We helpen je graag 😊",
+    "body": "Open een ticket en een echt persoon uit ons team antwoordt. Mis je een functie of heb je een idee? Laat het ons weten, we lezen elk verzoek.",
+    "ticket": "Ticket openen",
+    "feature": "Functie voorstellen",
+    "featureSubject": "Functieverzoek: "
+  },
+  "invoices": {
+    "title": "Facturen",
+    "subtitle": "Een bon voor elke betaling die op je tegoed is aangekomen. Open er een om te printen of op te slaan als PDF.",
+    "empty": "Nog geen betalingen. Je bonnen verschijnen hier na je eerste opwaardering.",
+    "number": "Bonnummer",
+    "date": "Datum",
+    "method": "Methode",
+    "amount": "Bedrag",
+    "status": "Status",
+    "view": "Bekijken",
+    "print": "Printen / Opslaan als PDF",
+    "back": "Alle facturen",
+    "receipt": "Betalingsbewijs",
+    "seller": "Uitgegeven door",
+    "buyer": "Gefactureerd aan",
+    "paidOn": "Betaald op",
+    "item": "Wallet opwaarderen: prepaid tegoed voor proxyverkeer",
+    "invoiceAmount": "Factuurbedrag",
+    "total": "Totaal betaald",
+    "bonus": "Bonus eerste storting (gratis tegoed)",
+    "refunded": "Terugbetaald",
+    "card": "Kaart",
+    "crypto": "Crypto",
+    "statusPaid": "Betaald",
+    "statusPartial": "Deels betaald",
+    "statusRefunded": "Terugbetaald",
+    "statusPartlyRefunded": "Deels terugbetaald",
+    "note": "Dit bewijs bevestigt een betaling op je prepaid {brand}-wallet. Tegoed in de wallet verloopt niet.",
+    "notFound": "Dit betalingsbewijs is niet gevonden."
   }
 }

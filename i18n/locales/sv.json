@@ -231,7 +231,8 @@
     "levelUpBody": "You reached Tier {n} of {total} — a cheaper per-GB rate, locked in for good.",
     "premium": "Premium residentiell",
     "premiumDesc": "Renare, mindre flaggade IP — högre framgångsgrad, snabbare hastighet, skarpare geoinriktning och färre blockeringar på de svåraste målen.",
-    "balanceLoading": "Laddar ditt saldo…"
+    "balanceLoading": "Laddar ditt saldo…",
+    "invoices": "Fakturor"
   },
   "balancePage": {
     "card": "Kort",
@@ -519,5 +520,42 @@
     "used": "Första {cap} påfyllda. Det som är kvar debiteras fortfarande till dessa priser.",
     "credit": "Kvarvarande erbjudandekredit: {credit}",
     "signupNote": "Välkomsterbjudandet gäller: de första {cap} du fyller på debiteras till våra lägsta priser per GB."
+  },
+  "helpNote": {
+    "title": "Har du frågor? Vi hjälper gärna till 😊",
+    "body": "Öppna ett ärende så svarar en riktig person i vårt team. Saknar du en funktion eller har du en idé? Berätta för oss, vi läser varje önskemål.",
+    "ticket": "Öppna ett ärende",
+    "feature": "Föreslå en funktion",
+    "featureSubject": "Funktionsönskemål: "
+  },
+  "invoices": {
+    "title": "Fakturor",
+    "subtitle": "Ett kvitto för varje betalning som nått din plånbok. Öppna ett för att skriva ut det eller spara det som PDF.",
+    "empty": "Inga betalningar än. Dina kvitton visas här efter din första insättning.",
+    "number": "Kvittonr",
+    "date": "Datum",
+    "method": "Metod",
+    "amount": "Belopp",
+    "status": "Status",
+    "view": "Visa",
+    "print": "Skriv ut / Spara som PDF",
+    "back": "Alla fakturor",
+    "receipt": "Betalningskvitto",
+    "seller": "Utfärdat av",
+    "buyer": "Fakturerat till",
+    "paidOn": "Betalt den",
+    "item": "Plånboksinsättning: förbetald kredit för proxytrafik",
+    "invoiceAmount": "Fakturabelopp",
+    "total": "Totalt betalt",
+    "bonus": "Bonus för första insättningen (gratis kredit)",
+    "refunded": "Återbetalt",
+    "card": "Kort",
+    "crypto": "Krypto",
+    "statusPaid": "Betald",
+    "statusPartial": "Delvis betald",
+    "statusRefunded": "Återbetald",
+    "statusPartlyRefunded": "Delvis återbetald",
+    "note": "Det här kvittot bekräftar en betalning till din förbetalda {brand}-plånbok. Krediten i plånboken går inte ut.",
+    "notFound": "Det här kvittot hittades inte."
   }
 }

@@ -231,7 +231,8 @@
     "levelUpBody": "You reached Tier {n} of {total} — a cheaper per-GB rate, locked in for good.",
     "premium": "Dân cư Premium",
     "premiumDesc": "IP sạch hơn, ít bị gắn cờ hơn — tỷ lệ thành công cao hơn, tốc độ nhanh hơn, nhắm mục tiêu địa lý chính xác hơn và tỷ lệ bị chặn thấp hơn với những mục tiêu khó nhất.",
-    "balanceLoading": "Đang tải số dư của bạn…"
+    "balanceLoading": "Đang tải số dư của bạn…",
+    "invoices": "Hóa đơn"
   },
   "balancePage": {
     "card": "Thẻ",
@@ -519,5 +520,42 @@
     "used": "Đã nạp đủ {cap} đầu tiên. Phần còn lại vẫn được tính theo mức giá này.",
     "credit": "Tín dụng ưu đãi còn lại: {credit}",
     "signupNote": "Đã áp dụng ưu đãi chào mừng: {cap} đầu tiên bạn nạp được tính theo mức giá mỗi GB thấp nhất của chúng tôi."
+  },
+  "helpNote": {
+    "title": "Bạn có câu hỏi? Chúng tôi rất vui được giúp 😊",
+    "body": "Hãy mở một ticket, một người thật trong đội ngũ của chúng tôi sẽ trả lời. Thiếu tính năng nào đó hay có ý tưởng? Hãy cho chúng tôi biết, chúng tôi đọc mọi yêu cầu.",
+    "ticket": "Mở ticket",
+    "feature": "Đề xuất tính năng",
+    "featureSubject": "Yêu cầu tính năng: "
+  },
+  "invoices": {
+    "title": "Hóa đơn",
+    "subtitle": "Mỗi khoản thanh toán vào ví của bạn đều có một biên lai. Mở một biên lai để in hoặc lưu thành PDF.",
+    "empty": "Chưa có thanh toán nào. Biên lai của bạn sẽ xuất hiện ở đây sau lần nạp tiền đầu tiên.",
+    "number": "Số biên lai",
+    "date": "Ngày",
+    "method": "Phương thức",
+    "amount": "Số tiền",
+    "status": "Trạng thái",
+    "view": "Xem",
+    "print": "In / Lưu thành PDF",
+    "back": "Tất cả hóa đơn",
+    "receipt": "Biên lai thanh toán",
+    "seller": "Đơn vị phát hành",
+    "buyer": "Xuất cho",
+    "paidOn": "Ngày thanh toán",
+    "item": "Nạp tiền vào ví: tín dụng trả trước cho lưu lượng proxy",
+    "invoiceAmount": "Số tiền hóa đơn",
+    "total": "Tổng đã thanh toán",
+    "bonus": "Thưởng nạp lần đầu (tín dụng miễn phí)",
+    "refunded": "Đã hoàn tiền",
+    "card": "Thẻ",
+    "crypto": "Tiền mã hóa",
+    "statusPaid": "Đã thanh toán",
+    "statusPartial": "Thanh toán một phần",
+    "statusRefunded": "Đã hoàn tiền",
+    "statusPartlyRefunded": "Hoàn tiền một phần",
+    "note": "Biên lai này xác nhận một khoản thanh toán vào ví trả trước {brand} của bạn. Tín dụng trong ví không hết hạn.",
+    "notFound": "Không tìm thấy biên lai này."
   }
 }

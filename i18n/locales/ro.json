@@ -231,7 +231,8 @@
     "levelUpBody": "You reached Tier {n} of {total} — a cheaper per-GB rate, locked in for good.",
     "premium": "Rezidențial Premium",
     "premiumDesc": "IP-uri mai curate, mai rar semnalate — rate de succes mai mari, viteze mai bune, geo-targetare mai precisă și mai puține blocări pe cele mai dificile ținte.",
-    "balanceLoading": "Se încarcă soldul…"
+    "balanceLoading": "Se încarcă soldul…",
+    "invoices": "Facturi"
   },
   "balancePage": {
     "card": "Card",
@@ -519,5 +520,42 @@
     "used": "Primii {cap} au fost încărcați. Ce a rămas se facturează în continuare la aceste tarife.",
     "credit": "Credit de ofertă rămas: {credit}",
     "signupNote": "Oferta de bun venit a fost aplicată: primii {cap} pe care îi încarci sunt facturați la cele mai mici tarife pe GB."
+  },
+  "helpNote": {
+    "title": "Ai vreo întrebare? Te ajutăm cu drag 😊",
+    "body": "Deschide un tichet și îți va răspunde o persoană reală din echipa noastră. Îți lipsește o funcție sau ai o idee? Spune-ne, citim fiecare cerere.",
+    "ticket": "Deschide un tichet",
+    "feature": "Propune o funcție",
+    "featureSubject": "Cerere de funcție: "
+  },
+  "invoices": {
+    "title": "Facturi",
+    "subtitle": "O chitanță pentru fiecare plată ajunsă în portofelul tău. Deschide una ca să o printezi sau să o salvezi ca PDF.",
+    "empty": "Nu există plăți încă. Chitanțele tale apar aici după prima alimentare.",
+    "number": "Nr. chitanță",
+    "date": "Data",
+    "method": "Metodă",
+    "amount": "Sumă",
+    "status": "Stare",
+    "view": "Vezi",
+    "print": "Printează / Salvează ca PDF",
+    "back": "Toate facturile",
+    "receipt": "Chitanță de plată",
+    "seller": "Emis de",
+    "buyer": "Facturat către",
+    "paidOn": "Plătit la",
+    "item": "Alimentare portofel: credit preplătit pentru trafic proxy",
+    "invoiceAmount": "Suma facturii",
+    "total": "Total plătit",
+    "bonus": "Bonus pentru primul depozit (credit gratuit)",
+    "refunded": "Rambursat",
+    "card": "Card",
+    "crypto": "Cripto",
+    "statusPaid": "Plătit",
+    "statusPartial": "Plătit parțial",
+    "statusRefunded": "Rambursat",
+    "statusPartlyRefunded": "Rambursat parțial",
+    "note": "Această chitanță confirmă o plată în portofelul tău preplătit {brand}. Creditul din portofel nu expiră.",
+    "notFound": "Această chitanță nu a fost găsită."
   }
 }

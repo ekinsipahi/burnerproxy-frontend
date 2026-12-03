@@ -231,7 +231,8 @@
     "levelUpBody": "You reached Tier {n} of {total} — a cheaper per-GB rate, locked in for good.",
     "premium": "Residencial Premium",
     "premiumDesc": "IP más limpias y menos marcadas: mayor tasa de éxito, más velocidad, geolocalización más precisa y menos bloqueos en los objetivos más difíciles.",
-    "balanceLoading": "Cargando tu saldo…"
+    "balanceLoading": "Cargando tu saldo…",
+    "invoices": "Facturas"
   },
   "balancePage": {
     "card": "tarjeta",
@@ -519,5 +520,42 @@
     "used": "Primeros {cap} recargados. Lo que queda se sigue facturando a estas tarifas.",
     "credit": "Crédito de la oferta restante: {credit}",
     "signupNote": "Oferta de bienvenida aplicada: los primeros {cap} que recargues se facturan a nuestras tarifas por GB más bajas."
+  },
+  "helpNote": {
+    "title": "¿Tienes alguna pregunta? Nos encanta ayudarte 😊",
+    "body": "Abre un ticket y te responderá una persona real de nuestro equipo. ¿Echas en falta alguna función o tienes una idea? Cuéntanos, leemos cada petición.",
+    "ticket": "Abrir un ticket",
+    "feature": "Sugerir una función",
+    "featureSubject": "Solicitud de función: "
+  },
+  "invoices": {
+    "title": "Facturas",
+    "subtitle": "Un recibo por cada pago que llegó a tu monedero. Ábrelo para imprimirlo o guardarlo como PDF.",
+    "empty": "Aún no hay pagos. Tus recibos aparecerán aquí después de tu primera recarga.",
+    "number": "N.º de recibo",
+    "date": "Fecha",
+    "method": "Método",
+    "amount": "Importe",
+    "status": "Estado",
+    "view": "Ver",
+    "print": "Imprimir / Guardar como PDF",
+    "back": "Todas las facturas",
+    "receipt": "Recibo de pago",
+    "seller": "Emitido por",
+    "buyer": "Facturado a",
+    "paidOn": "Pagado el",
+    "item": "Recarga del monedero: crédito prepago para tráfico de proxies",
+    "invoiceAmount": "Importe de la factura",
+    "total": "Total pagado",
+    "bonus": "Bonificación del primer depósito (crédito gratis)",
+    "refunded": "Reembolsado",
+    "card": "Tarjeta",
+    "crypto": "Cripto",
+    "statusPaid": "Pagado",
+    "statusPartial": "Pago parcial",
+    "statusRefunded": "Reembolsado",
+    "statusPartlyRefunded": "Reembolso parcial",
+    "note": "Este recibo confirma un pago a tu monedero prepago de {brand}. El crédito del monedero no caduca.",
+    "notFound": "No se encontró este recibo."
   }
 }

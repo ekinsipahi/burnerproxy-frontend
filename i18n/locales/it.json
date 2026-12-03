@@ -231,7 +231,8 @@
     "levelUpBody": "You reached Tier {n} of {total} — a cheaper per-GB rate, locked in for good.",
     "premium": "Residenziale Premium",
     "premiumDesc": "IP più puliti e meno segnalati: tassi di successo più alti, velocità maggiori, geo-targeting più preciso e meno blocchi sui target più difficili.",
-    "balanceLoading": "Caricamento del saldo…"
+    "balanceLoading": "Caricamento del saldo…",
+    "invoices": "Fatture"
   },
   "balancePage": {
     "card": "Carta",
@@ -519,5 +520,42 @@
     "used": "Primi {cap} ricaricati. Quello che ne resta continua a essere fatturato a queste tariffe.",
     "credit": "Credito dell'offerta rimanente: {credit}",
     "signupNote": "Offerta di benvenuto applicata: i primi {cap} che ricarichi vengono fatturati alle nostre tariffe per GB più basse."
+  },
+  "helpNote": {
+    "title": "Hai qualche domanda? Siamo felici di aiutarti 😊",
+    "body": "Apri un ticket e ti risponderà una persona vera del nostro team. Ti manca una funzione o hai un'idea? Scrivicelo, leggiamo ogni richiesta.",
+    "ticket": "Apri un ticket",
+    "feature": "Suggerisci una funzione",
+    "featureSubject": "Richiesta di funzione: "
+  },
+  "invoices": {
+    "title": "Fatture",
+    "subtitle": "Una ricevuta per ogni pagamento arrivato nel tuo portafoglio. Aprine una per stamparla o salvarla come PDF.",
+    "empty": "Ancora nessun pagamento. Le tue ricevute compariranno qui dopo la prima ricarica.",
+    "number": "N. ricevuta",
+    "date": "Data",
+    "method": "Metodo",
+    "amount": "Importo",
+    "status": "Stato",
+    "view": "Visualizza",
+    "print": "Stampa / Salva come PDF",
+    "back": "Tutte le fatture",
+    "receipt": "Ricevuta di pagamento",
+    "seller": "Emessa da",
+    "buyer": "Intestata a",
+    "paidOn": "Pagata il",
+    "item": "Ricarica del portafoglio: credito prepagato per il traffico proxy",
+    "invoiceAmount": "Importo della fattura",
+    "total": "Totale pagato",
+    "bonus": "Bonus primo deposito (credito gratuito)",
+    "refunded": "Rimborsato",
+    "card": "Carta",
+    "crypto": "Cripto",
+    "statusPaid": "Pagato",
+    "statusPartial": "Pagato in parte",
+    "statusRefunded": "Rimborsato",
+    "statusPartlyRefunded": "Rimborsato in parte",
+    "note": "Questa ricevuta conferma un pagamento sul tuo portafoglio prepagato {brand}. Il credito del portafoglio non scade.",
+    "notFound": "Questa ricevuta non è stata trovata."
   }
 }

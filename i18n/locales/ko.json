@@ -231,7 +231,8 @@
     "levelUpBody": "You reached Tier {n} of {total} — a cheaper per-GB rate, locked in for good.",
     "premium": "프리미엄 주거용",
     "premiumDesc": "더 깨끗하고 플래그가 적은 IP — 가장 까다로운 대상에서도 더 높은 성공률, 더 빠른 속도, 더 정밀한 지역 타게팅, 더 낮은 차단율.",
-    "balanceLoading": "잔액을 불러오는 중…"
+    "balanceLoading": "잔액을 불러오는 중…",
+    "invoices": "청구서"
   },
   "balancePage": {
     "card": "카드",
@@ -519,5 +520,42 @@
     "used": "처음 {cap} 충전 완료. 남은 금액은 계속 이 요금으로 청구됩니다.",
     "credit": "남은 혜택 크레딧: {credit}",
     "signupNote": "웰컴 혜택이 적용되었습니다. 처음 충전하는 {cap}까지는 GB당 최저 요금으로 청구됩니다."
+  },
+  "helpNote": {
+    "title": "궁금한 점이 있으신가요? 기꺼이 도와드릴게요 😊",
+    "body": "티켓을 열면 저희 팀의 실제 담당자가 답변해 드립니다. 필요한 기능이 있거나 아이디어가 있으신가요? 알려 주세요. 모든 요청을 꼼꼼히 읽습니다.",
+    "ticket": "티켓 열기",
+    "feature": "기능 제안하기",
+    "featureSubject": "기능 요청: "
+  },
+  "invoices": {
+    "title": "청구서",
+    "subtitle": "지갑에 들어온 모든 결제의 영수증입니다. 영수증을 열어 인쇄하거나 PDF로 저장하세요.",
+    "empty": "아직 결제 내역이 없습니다. 첫 충전 후 영수증이 여기에 표시됩니다.",
+    "number": "영수증 번호",
+    "date": "날짜",
+    "method": "결제 수단",
+    "amount": "금액",
+    "status": "상태",
+    "view": "보기",
+    "print": "인쇄 / PDF로 저장",
+    "back": "모든 청구서",
+    "receipt": "결제 영수증",
+    "seller": "발행처",
+    "buyer": "청구 대상",
+    "paidOn": "결제일",
+    "item": "지갑 충전: 프록시 트래픽용 선불 크레딧",
+    "invoiceAmount": "청구 금액",
+    "total": "총 결제 금액",
+    "bonus": "첫 입금 보너스(무료 크레딧)",
+    "refunded": "환불됨",
+    "card": "카드",
+    "crypto": "암호화폐",
+    "statusPaid": "결제 완료",
+    "statusPartial": "부분 결제",
+    "statusRefunded": "환불됨",
+    "statusPartlyRefunded": "부분 환불",
+    "note": "이 영수증은 선불 {brand} 지갑으로의 결제를 확인합니다. 지갑 크레딧은 만료되지 않습니다.",
+    "notFound": "이 영수증을 찾을 수 없습니다."
   }
 }

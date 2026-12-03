@@ -231,7 +231,8 @@
     "levelUpBody": "You reached Tier {n} of {total} — a cheaper per-GB rate, locked in for good.",
     "premium": "優質住宅",
     "premiumDesc": "更乾淨、較少被標記的 IP — 即使面對最難攻克的目標網站，也能有更高的成功率、更快的速度、更精準的地理定位與更低的封鎖率。",
-    "balanceLoading": "正在載入餘額…"
+    "balanceLoading": "正在載入餘額…",
+    "invoices": "帳單"
   },
   "balancePage": {
     "card": "卡",
@@ -519,5 +520,42 @@
     "used": "前 {cap} 已充值完成，剩餘部分仍按此價格計費。",
     "credit": "剩餘優惠額度：{credit}",
     "signupNote": "歡迎優惠已套用：您充值的前 {cap} 以我們最低的每 GB 價格計費。"
+  },
+  "helpNote": {
+    "title": "有任何問題嗎？我們很樂意幫忙 😊",
+    "body": "提交工單，我們團隊的真人會為您解答。缺少某個功能或有新想法？告訴我們，每則需求我們都會認真閱讀。",
+    "ticket": "提交工單",
+    "feature": "建議新功能",
+    "featureSubject": "功能需求："
+  },
+  "invoices": {
+    "title": "帳單",
+    "subtitle": "每筆進入錢包的付款都有一張收據。開啟即可列印或另存為 PDF。",
+    "empty": "尚無付款紀錄。首次儲值後，您的收據會顯示在這裡。",
+    "number": "收據編號",
+    "date": "日期",
+    "method": "方式",
+    "amount": "金額",
+    "status": "狀態",
+    "view": "檢視",
+    "print": "列印 / 另存為 PDF",
+    "back": "所有帳單",
+    "receipt": "付款收據",
+    "seller": "開立者",
+    "buyer": "帳單對象",
+    "paidOn": "付款日期",
+    "item": "錢包儲值：用於代理流量的預付額度",
+    "invoiceAmount": "帳單金額",
+    "total": "實付總額",
+    "bonus": "首次儲值獎勵（免費額度）",
+    "refunded": "已退款",
+    "card": "銀行卡",
+    "crypto": "加密貨幣",
+    "statusPaid": "已付款",
+    "statusPartial": "部分付款",
+    "statusRefunded": "已退款",
+    "statusPartlyRefunded": "部分退款",
+    "note": "此收據確認了對您的預付 {brand} 錢包的一筆付款。錢包中的額度不會過期。",
+    "notFound": "找不到此收據。"
   }
 }

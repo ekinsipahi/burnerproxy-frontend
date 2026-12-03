@@ -231,7 +231,8 @@
     "levelUpBody": "You reached Tier {n} of {total} — a cheaper per-GB rate, locked in for good.",
     "premium": "Résidentiel Premium",
     "premiumDesc": "Des IP plus propres et moins signalées — meilleurs taux de réussite, vitesses plus élevées, géociblage plus précis et moins de blocages sur les cibles les plus exigeantes.",
-    "balanceLoading": "Chargement de votre solde…"
+    "balanceLoading": "Chargement de votre solde…",
+    "invoices": "Factures"
   },
   "balancePage": {
     "card": "Carte",
@@ -519,5 +520,42 @@
     "used": "Premiers {cap} rechargés. Ce qu'il en reste est toujours facturé à ces tarifs.",
     "credit": "Crédit de l'offre restant : {credit}",
     "signupNote": "Offre de bienvenue appliquée : les premiers {cap} que vous rechargez sont facturés à nos tarifs par GB les plus bas."
+  },
+  "helpNote": {
+    "title": "Une question ? Nous sommes là pour vous aider 😊",
+    "body": "Ouvrez un ticket : une vraie personne de notre équipe vous répondra. Il vous manque une fonction ou vous avez une idée ? Dites-le-nous, nous lisons chaque demande.",
+    "ticket": "Ouvrir un ticket",
+    "feature": "Proposer une fonction",
+    "featureSubject": "Demande de fonction : "
+  },
+  "invoices": {
+    "title": "Factures",
+    "subtitle": "Un reçu pour chaque paiement arrivé sur votre portefeuille. Ouvrez-en un pour l'imprimer ou l'enregistrer en PDF.",
+    "empty": "Aucun paiement pour l'instant. Vos reçus apparaîtront ici après votre première recharge.",
+    "number": "N° de reçu",
+    "date": "Date",
+    "method": "Méthode",
+    "amount": "Montant",
+    "status": "Statut",
+    "view": "Voir",
+    "print": "Imprimer / Enregistrer en PDF",
+    "back": "Toutes les factures",
+    "receipt": "Reçu de paiement",
+    "seller": "Émis par",
+    "buyer": "Facturé à",
+    "paidOn": "Payé le",
+    "item": "Recharge du portefeuille : crédit prépayé pour le trafic proxy",
+    "invoiceAmount": "Montant de la facture",
+    "total": "Total payé",
+    "bonus": "Bonus du premier dépôt (crédit offert)",
+    "refunded": "Remboursé",
+    "card": "Carte",
+    "crypto": "Crypto",
+    "statusPaid": "Payé",
+    "statusPartial": "Partiellement payé",
+    "statusRefunded": "Remboursé",
+    "statusPartlyRefunded": "Partiellement remboursé",
+    "note": "Ce reçu confirme un paiement sur votre portefeuille prépayé {brand}. Le crédit du portefeuille n'expire pas.",
+    "notFound": "Ce reçu est introuvable."
   }
 }

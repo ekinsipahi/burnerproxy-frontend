@@ -231,7 +231,8 @@
     "levelUpBody": "You reached Tier {n} of {total} — a cheaper per-GB rate, locked in for good.",
     "premium": "Premium Residential",
     "premiumDesc": "Daha temiz, daha az işaretlenmiş IP'ler — daha yüksek başarı oranı, daha yüksek hız, daha isabetli coğrafi hedefleme ve en zorlu hedeflerde daha düşük engellenme oranı.",
-    "balanceLoading": "Bakiyen yükleniyor…"
+    "balanceLoading": "Bakiyen yükleniyor…",
+    "invoices": "Faturalar"
   },
   "balancePage": {
     "card": "Kart",
@@ -519,5 +520,42 @@
     "used": "İlk {cap} yüklendi. Kalan kısmı bu fiyatlarla faturalanmaya devam eder.",
     "credit": "Kalan teklif kredisi: {credit}",
     "signupNote": "Hoş geldin teklifi bu kayda eklendi: yüklediğin ilk {cap}, GB başına en düşük fiyatlarımızdan faturalanır."
+  },
+  "helpNote": {
+    "title": "Bir sorunuz mu var? Yardım etmekten mutluluk duyarız 😊",
+    "body": "Bir talep açın, ekibimizden gerçek bir kişi yanıtlasın. Eksik bir özellik ya da bir fikriniz mi var? Bize yazın, her isteği okuyoruz.",
+    "ticket": "Talep aç",
+    "feature": "Özellik öner",
+    "featureSubject": "Özellik isteği: "
+  },
+  "invoices": {
+    "title": "Faturalar",
+    "subtitle": "Cüzdanınıza ulaşan her ödeme için bir makbuz. Yazdırmak veya PDF olarak kaydetmek için birini açın.",
+    "empty": "Henüz ödeme yok. Makbuzlarınız ilk bakiye yüklemenizden sonra burada görünür.",
+    "number": "Makbuz no",
+    "date": "Tarih",
+    "method": "Yöntem",
+    "amount": "Tutar",
+    "status": "Durum",
+    "view": "Görüntüle",
+    "print": "Yazdır / PDF olarak kaydet",
+    "back": "Tüm faturalar",
+    "receipt": "Ödeme makbuzu",
+    "seller": "Düzenleyen",
+    "buyer": "Fatura edilen",
+    "paidOn": "Ödeme tarihi",
+    "item": "Cüzdana bakiye yükleme: proxy trafiği için ön ödemeli kredi",
+    "invoiceAmount": "Fatura tutarı",
+    "total": "Toplam ödenen",
+    "bonus": "İlk yatırım bonusu (ücretsiz kredi)",
+    "refunded": "İade edildi",
+    "card": "Kart",
+    "crypto": "Kripto",
+    "statusPaid": "Ödendi",
+    "statusPartial": "Kısmen ödendi",
+    "statusRefunded": "İade edildi",
+    "statusPartlyRefunded": "Kısmen iade edildi",
+    "note": "Bu makbuz, ön ödemeli {brand} cüzdanınıza yapılan bir ödemeyi onaylar. Cüzdandaki kredinin süresi dolmaz.",
+    "notFound": "Bu makbuz bulunamadı."
   }
 }

@@ -231,7 +231,8 @@
     "levelUpBody": "You reached Tier {n} of {total} — a cheaper per-GB rate, locked in for good.",
     "premium": "Premium-Residential",
     "premiumDesc": "Sauberere, seltener markierte IPs — höhere Erfolgsquoten, mehr Tempo, präziseres Geo-Targeting und weniger Sperren bei den anspruchsvollsten Zielen.",
-    "balanceLoading": "Ihr Guthaben wird geladen…"
+    "balanceLoading": "Ihr Guthaben wird geladen…",
+    "invoices": "Rechnungen"
   },
   "balancePage": {
     "card": "Karte",
@@ -519,5 +520,42 @@
     "used": "Erste {cap} aufgeladen. Der Rest davon wird weiter zu diesen Preisen abgerechnet.",
     "credit": "Verbleibendes Angebotsguthaben: {credit}",
     "signupNote": "Willkommensangebot aktiviert: Die ersten {cap}, die Sie aufladen, werden zu unseren niedrigsten Preisen pro GB abgerechnet."
+  },
+  "helpNote": {
+    "title": "Fragen? Wir helfen gern 😊",
+    "body": "Eröffnen Sie ein Ticket, und ein echter Mensch aus unserem Team antwortet. Fehlt Ihnen eine Funktion oder haben Sie eine Idee? Schreiben Sie uns, wir lesen jeden Wunsch.",
+    "ticket": "Ticket eröffnen",
+    "feature": "Funktion vorschlagen",
+    "featureSubject": "Funktionswunsch: "
+  },
+  "invoices": {
+    "title": "Rechnungen",
+    "subtitle": "Ein Beleg für jede Zahlung, die in deinem Guthaben angekommen ist. Öffne einen, um ihn zu drucken oder als PDF zu speichern.",
+    "empty": "Noch keine Zahlungen. Deine Belege erscheinen hier nach deiner ersten Aufladung.",
+    "number": "Beleg-Nr.",
+    "date": "Datum",
+    "method": "Zahlungsart",
+    "amount": "Betrag",
+    "status": "Status",
+    "view": "Ansehen",
+    "print": "Drucken / Als PDF speichern",
+    "back": "Alle Rechnungen",
+    "receipt": "Zahlungsbeleg",
+    "seller": "Ausgestellt von",
+    "buyer": "Rechnung an",
+    "paidOn": "Bezahlt am",
+    "item": "Guthaben-Aufladung: Prepaid-Guthaben für Proxy-Traffic",
+    "invoiceAmount": "Rechnungsbetrag",
+    "total": "Gesamt bezahlt",
+    "bonus": "Bonus für die erste Einzahlung (Gratisguthaben)",
+    "refunded": "Erstattet",
+    "card": "Karte",
+    "crypto": "Krypto",
+    "statusPaid": "Bezahlt",
+    "statusPartial": "Teilweise bezahlt",
+    "statusRefunded": "Erstattet",
+    "statusPartlyRefunded": "Teilweise erstattet",
+    "note": "Dieser Beleg bestätigt eine Zahlung auf dein Prepaid-{brand}-Guthaben. Guthaben verfällt nicht.",
+    "notFound": "Dieser Beleg wurde nicht gefunden."
   }
 }
