@@ -3,6 +3,7 @@ import { COINS, FACTS, HOME_FAQS, IS_LIST, IS_NOT_LIST, RECORDS, usd } from '~/d
 
 const localePath = useLocalePath()
 const { floor } = usePricing()
+await useIntlAlternates('home')
 
 useSeoMeta({
   title: 'BurnerProxy — Rotating Proxies Paid in Crypto, No ID',

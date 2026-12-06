@@ -1,8 +1,11 @@
 <script setup lang="ts">
+import { INTL_MARKETS } from '~/data/intl-markets'
 import { SITE } from '~/data/site'
 
 const localePath = useLocalePath()
 const year = new Date().getFullYear()
+// Each language's starting page (its buying page). The page texts are not imported here.
+const languages = INTL_MARKETS.map(m => ({ code: m.code, lang: m.hreflang, name: m.nativeName, to: `/${m.code}/${m.home}` }))
 
 type FooterLink = { to?: string; href?: string; label: string }
 const groups: Array<{ title: string; links: FooterLink[] }> = [
@@ -71,6 +74,12 @@ const legal = [
         </template>
       </nav>
     </div>
+    <nav class="border-t-2 border-line" aria-label="Languages">
+      <div class="container-x flex flex-wrap items-center gap-x-5 gap-y-2 py-5">
+        <span class="font-term text-xs font-semibold uppercase tracking-[0.1em] text-brand">Languages</span>
+        <NuxtLink v-for="l in languages" :key="l.code" :to="l.to" :lang="l.lang" class="py-1 text-base text-fg transition hover:text-brand">{{ l.name }}</NuxtLink>
+      </div>
+    </nav>
     <!-- the last line of the screen, as an editor draws it -->
     <div class="flex flex-wrap items-stretch border-t-2 border-line bg-term-panel font-term text-xs text-term-soft">
       <span class="flex items-center bg-term-amber px-4 py-2.5 font-extrabold text-term-bg">NORMAL</span>

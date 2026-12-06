@@ -30,7 +30,7 @@ export default defineEventHandler((event) => {
   const pages: Array<[string, string]> = [
     ...PAGES,
     ...COUNTRIES.filter(c => c.indexed).map(c => [`/locations/${c.slug}`, '2026-11-26'] as [string, string]),
-    ...INTL_PAGES.map(p => [`/${p.market}/${p.slug}`, '2026-11-26'] as [string, string]),
+    ...INTL_PAGES.map(p => [`/${p.market}/${p.slug}`, '2026-12-06'] as [string, string]),
   ]
   const urls = pages
     .map(([path, changed]) => `  <url><loc>${base}${path}</loc><lastmod>${changed}</lastmod></url>`)

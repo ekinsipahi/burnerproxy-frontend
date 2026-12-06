@@ -366,6 +366,54 @@
   .prose-site p:last-child { margin-bottom: 0; }
   .prose-site strong { color: rgb(var(--c-fg)); font-weight: 600; }
   .prose-site a { color: rgb(var(--c-brand)); text-decoration: underline; text-underline-offset: 2px; }
+
+  /* ---- Native-language pages (app/pages/[market]/[slug].vue) ---- */
+  /* Lists and code blocks inside the written copy. */
+  .native-prose { overflow-wrap: anywhere; }
+  .native-prose ul, .native-prose ol { margin: 0 0 1rem; padding-inline-start: 1.3rem; color: rgb(var(--c-soft)); }
+  .native-prose ul { list-style: disc; }
+  .native-prose ol { list-style: decimal; }
+  .native-prose li { margin: 0.4rem 0; }
+  .native-prose li::marker { color: rgb(var(--c-brand)); }
+  .native-prose pre {
+    margin: 0 0 1rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid rgb(var(--c-line));
+    border-radius: 0.5rem;
+    background: rgb(var(--c-surface-2));
+    overflow-x: auto;
+    font-size: 0.85em;
+    line-height: 1.6;
+  }
+  .native-prose pre code { border: 0; padding: 0; background: none; font-size: inherit; overflow-wrap: normal; }
+  /* Languages the display face cannot set (Martian Mono has Latin and
+     Cyrillic only): Vietnamese, Japanese, Korean, Chinese, Thai, Hindi.
+     Headings, labels and buttons use the text face, then the system font of
+     the script, with room for stacked marks and without the tight tracking. */
+  .native-sys { --native-font: Geist, ui-sans-serif, system-ui, sans-serif; font-family: var(--native-font); }
+  /* The system font of each script, by name. With a bare `system-ui` a
+     browser may take kana from one family and kanji from another, in
+     different weights; a named list keeps one family per script. */
+  .native-sys:lang(ja) { --native-font: Geist, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", "Noto Sans CJK JP", sans-serif; }
+  .native-sys:lang(ko) { --native-font: Geist, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", sans-serif; }
+  .native-sys:lang(zh-Hans) { --native-font: Geist, "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", sans-serif; }
+  .native-sys:lang(zh-Hant) { --native-font: Geist, "PingFang TC", "Microsoft JhengHei UI", "Microsoft JhengHei", "Noto Sans TC", "Noto Sans CJK TC", sans-serif; }
+  .native-sys:lang(th) { --native-font: Geist, "Leelawadee UI", Thonburi, "Noto Sans Thai", sans-serif; }
+  .native-sys:lang(hi) { --native-font: Geist, "Nirmala UI", "Kohinoor Devanagari", "Noto Sans Devanagari", sans-serif; }
+  .native-sys .h-display,
+  .native-sys .h-section,
+  .native-sys .eyebrow,
+  .native-sys .native-plain,
+  .native-sys .btn-term,
+  .native-sys h2,
+  .native-sys dt {
+    font-family: var(--native-font);
+    letter-spacing: normal;
+  }
+  .native-sys .h-display { line-height: 1.3; }
+  .native-sys .h-section { font-size: clamp(1.5rem, 2.6vw, 2.125rem); line-height: 1.35; }
+  .native-sys:lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
+  .native-sys:lang(ja), .native-sys:lang(zh-Hans), .native-sys:lang(zh-Hant) { line-break: strict; }
 }
 
 @layer utilities {

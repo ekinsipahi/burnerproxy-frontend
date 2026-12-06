@@ -16,6 +16,7 @@ const page = findMoneyPage(String(route.params.slug || ''))
 if (!page) throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
 const pool = POOLS.find(p => p.slug === page.pool)!
 const others = MONEY_PAGES.filter(m => m.slug !== page.slug)
+await useIntlAlternates(page.pool)
 
 useSeoMeta({
   title: page.title,
