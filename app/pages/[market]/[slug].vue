@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
- * Native-language page (Vietnamese, Japanese, Indonesian, Korean, Chinese,
- * Thai, Malay, Hindi). Anything not registered is a 404. Only the pages of
+ * Native-language page (Finnish, Norwegian, Danish, Lithuanian, Latvian,
+ * Slovak, Croatian, Slovenian, Albanian). Anything not registered is a 404. Only the pages of
  * the visitor's own language are loaded (intl-pages/<lang>.ts, on demand);
  * the hreflang links need every language, so they are worked out on the
  * server and travel in the page's state. The page links every other page of

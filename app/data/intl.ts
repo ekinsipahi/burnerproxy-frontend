@@ -1,10 +1,11 @@
 /**
  * Native-language pages (pSEO schema), rendered at /<market>/<slug> by
- * app/pages/[market]/[slug].vue. BurnerProxy carries the Asia-Pacific
- * languages (owner's split of the language families, 2026-11-26): Vietnamese,
- * Japanese, Indonesian, Korean, Chinese (simplified and traditional), Thai,
- * Malay and Hindi. None of them is on the owner's QualProxy, MaskaProxy or
- * ProxyPal sites.
+ * app/pages/[market]/[slug].vue. BurnerProxy carries Finnish, Norwegian
+ * (Bokmål), Danish, Lithuanian, Latvian, Slovak, Croatian, Slovenian and
+ * Albanian (2026-12-06, second pass: the owner ruled that ipsterr's languages
+ * count in his "no shared languages" rule, so the first set, vi/ja/id/ko/zh/
+ * zh-TW/th/ms/hi, left; it is kept in commit 2c446e3). None of these languages
+ * is on ipsterr, QualProxy, MaskaProxy or ProxyPal.
  *
  *  - Pages are written per language from the keyword research in
  *    seo-audits/new-sites/arastirma/burnerproxy-<lang>-plan.md (2026-12-06),
@@ -20,20 +21,20 @@
  * live in intl-markets.ts. Imports are relative so server routes can read it.
  */
 import { GROUP_EN, findMarket, type IntlPage } from './intl-markets'
-import { VI_PAGES } from './intl-pages/vi'
-import { JA_PAGES } from './intl-pages/ja'
-import { ID_PAGES } from './intl-pages/id'
-import { KO_PAGES } from './intl-pages/ko'
-import { ZH_PAGES } from './intl-pages/zh'
-import { ZHTW_PAGES } from './intl-pages/zh-TW'
-import { TH_PAGES } from './intl-pages/th'
-import { MS_PAGES } from './intl-pages/ms'
-import { HI_PAGES } from './intl-pages/hi'
+import { FI_PAGES } from './intl-pages/fi'
+import { NO_PAGES } from './intl-pages/no'
+import { DA_PAGES } from './intl-pages/da'
+import { LT_PAGES } from './intl-pages/lt'
+import { LV_PAGES } from './intl-pages/lv'
+import { SK_PAGES } from './intl-pages/sk'
+import { HR_PAGES } from './intl-pages/hr'
+import { SL_PAGES } from './intl-pages/sl'
+import { SQ_PAGES } from './intl-pages/sq'
 
 export * from './intl-markets'
 
 export const INTL_PAGES: IntlPage[] = [
-  ...VI_PAGES, ...JA_PAGES, ...ID_PAGES, ...KO_PAGES, ...ZH_PAGES, ...ZHTW_PAGES, ...TH_PAGES, ...MS_PAGES, ...HI_PAGES,
+  ...FI_PAGES, ...NO_PAGES, ...DA_PAGES, ...LT_PAGES, ...LV_PAGES, ...SK_PAGES, ...HR_PAGES, ...SL_PAGES, ...SQ_PAGES,
 ]
 
 export function findIntlPage(market: string, slug: string): IntlPage | undefined {

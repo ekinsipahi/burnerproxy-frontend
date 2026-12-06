@@ -13,7 +13,7 @@ function publicSwrRules(): Record<string, PublicRule> {
     '/terms-of-service', '/privacy-policy', '/refund-policy', '/acceptable-use-policy',
     '/residential-proxies', '/mobile-proxies', '/datacenter-proxies', '/locations', '/locations/**',
     // Native-language pages (/<market>/<slug>), one rule per market in app/data/intl.ts.
-    '/zh/**', '/zh-TW/**', '/ja/**', '/ko/**', '/vi/**', '/th/**', '/id/**', '/ms/**', '/hi/**',
+    '/fi/**', '/no/**', '/da/**', '/lt/**', '/lv/**', '/sk/**', '/hr/**', '/sl/**', '/sq/**',
   ]
   const rules: Record<string, PublicRule> = {}
   for (const p of paths) rules[p] = SWR
