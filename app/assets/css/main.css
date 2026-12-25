@@ -5,6 +5,17 @@
 @tailwind utilities;
 
 @layer base {
+  /* Signed-in pages: a long host name or key scrolls inside its own box instead of making the page wider than a phone. */
+  :where(.panel-main .grid > *) {
+    min-width: 0;
+  }
+
+  /* Light mode: these signal colours are made for a dark ground. On a pale one they take their deep tones, or nobody can read them. */
+  html:not(.dark) :is(.text-emerald-400, .text-emerald-500, .text-emerald-600, .text-green-400) { color: #047857; }
+  html:not(.dark) :is(.text-amber-400, .text-amber-500) { color: #92400e; }
+  html:not(.dark) .text-red-400 { color: #b91c1c; }
+  html:not(.dark) .text-rose-400 { color: #be123c; }
+
   /* Light: paper. The amber is burnt down so links and labels keep their
      contrast on a pale ground. Declared first: `.dark` below has the same
      specificity and must win when the class is on <html>. */
@@ -16,7 +27,7 @@
     --c-muted: 104 95 80;
     --c-soft: 72 64 50;
     --c-line: 228 221 208;
-    --c-brand: 176 82 0;
+    --c-brand: 146 66 0;
     --c-on-brand: 255 255 255;
     --shadow-card: 0 1px 2px rgb(40 30 10 / 0.05), 0 1px 3px rgb(40 30 10 / 0.07);
     --shadow-card-hover: 0 4px 10px rgb(40 30 10 / 0.07), 0 12px 32px rgb(40 30 10 / 0.11);
@@ -159,6 +170,8 @@
     border: 1px solid rgb(245 158 11 / 0.4);
     background: rgb(245 158 11 / 0.10);
   }
+  html:not(.dark) .badge-success { color: #047857; }
+  html:not(.dark) .badge-gold { color: #92400e; }
 
   /* Headline accent (dashboard figures). */
   .gradient-text {

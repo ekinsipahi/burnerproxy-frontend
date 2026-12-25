@@ -165,4 +165,11 @@ const view = computed(() =>
 .cc--promo .cc__bar { background: linear-gradient(90deg, #34d399, #6ee7b7); }
 .cc__kick--emerald { color: #34d399; }
 .cc__cta--emerald { background: #34d399; }
+
+/* Light mode: the pale gold and green letters above cannot be read on a light ground. */
+html:not(.dark) .cc__kick--gold, html:not(.dark) .cc__urg--gold, html:not(.dark) .cc__forever { color: #7a5200; }
+html:not(.dark) .cc__kick--emerald { color: #047857; }
+html:not(.dark) .cc__box { background: rgb(0 0 0 / 0.04); border-color: rgb(0 0 0 / 0.1); }
+html:not(.dark) .cc__note { border-top-color: rgb(0 0 0 / 0.1); }
+html:not(.dark) .cc__l { opacity: .75; }
 </style>

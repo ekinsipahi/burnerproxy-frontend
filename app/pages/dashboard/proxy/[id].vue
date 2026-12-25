@@ -500,7 +500,7 @@ function downloadList() {
     <section class="card mt-5">
       <h2 class="font-semibold">{{ editingListId ? t('builder.editList') : t('builder.editConfiguration') }}</h2>
       <div class="mt-3 flex flex-wrap items-end gap-3">
-        <div class="min-w-0 flex-1">
+        <div class="min-w-0 flex-1 basis-56">
           <label for="config-name" class="text-xs text-muted">{{ t('builder.configurationName') }}</label>
           <input id="config-name" v-model="configName" :maxlength="editingListId ? 120 : 80" class="mt-1 w-full rounded-xl border border-line bg-bg px-3 py-2 text-fg" />
         </div>

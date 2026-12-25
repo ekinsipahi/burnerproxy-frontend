@@ -105,11 +105,6 @@ const statusClass: Record<string, string> = {
       <button class="btn-primary" @click="showNew = !showNew">＋ {{ t('support.newTicket') }}</button>
     </div>
 
-    <!-- Reassurance strip -->
-    <div class="mt-4 flex flex-wrap gap-2 text-xs">
-      <span class="badge-success">⏱ {{ t('support.sla') }}</span>
-    </div>
-
     <!-- New ticket form -->
     <div v-if="showNew" class="card mt-6 max-w-2xl">
       <h2 class="font-bold text-fg">{{ t('support.newTicket') }}</h2>

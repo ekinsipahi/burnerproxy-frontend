@@ -106,14 +106,17 @@ function logout() {
     <!-- Main -->
     <div class="flex min-h-screen flex-1 flex-col">
       <header class="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-line bg-bg/80 px-5 backdrop-blur">
-        <button class="btn-ghost h-10 w-10 !p-0 lg:hidden" @click="open = !open">☰</button>
+        <!-- shrink-0: without it a narrow phone squeezes the button to a line nobody can tap -->
+        <button type="button" class="btn-ghost h-10 w-10 shrink-0 !p-0 lg:hidden" aria-label="Menu" :aria-expanded="open" @click="open = !open">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" /></svg>
+        </button>
 
         <!-- Balance chip -->
         <NuxtLink
           :to="localePath('/dashboard/balance')"
           class="group flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-1.5 text-sm transition hover:border-brand/50"
         >
-          <span class="text-muted">{{ t('panel.balanceChip') }}</span>
+          <span class="sr-only text-muted sm:not-sr-only">{{ t('panel.balanceChip') }}</span>
           <span class="font-bold" :class="balance === null ? 'text-muted' : (balance > 0 ? 'text-emerald-400' : 'text-amber-400')">
             <WalletAmount :value="balance" />
           </span>
@@ -126,7 +129,7 @@ function logout() {
           <LangSwitcher />
         </div>
       </header>
-      <main class="flex-1 p-5 lg:p-8">
+      <main class="panel-main flex-1 p-5 lg:p-8">
         <slot />
       </main>
     </div>

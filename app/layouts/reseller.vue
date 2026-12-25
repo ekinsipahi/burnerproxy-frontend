@@ -83,14 +83,17 @@ function logout() {
 
     <div class="flex min-h-screen flex-1 flex-col">
       <header class="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-line bg-bg/80 px-5 backdrop-blur">
-        <button class="btn-ghost h-10 w-10 !p-0 lg:hidden" @click="open = !open">☰</button>
+        <!-- shrink-0: without it a narrow phone squeezes the button to a line nobody can tap -->
+        <button type="button" class="btn-ghost h-10 w-10 shrink-0 !p-0 lg:hidden" aria-label="Menu" :aria-expanded="open" @click="open = !open">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" /></svg>
+        </button>
 
         <div class="flex items-center gap-2">
           <NuxtLink
             :to="localePath('/reseller/balance')"
             class="group flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-1.5 text-sm transition hover:border-brand/50"
           >
-            <span class="text-muted">{{ t('reseller.balanceChip') }}</span>
+            <span class="sr-only text-muted sm:not-sr-only">{{ t('reseller.balanceChip') }}</span>
             <span class="font-bold" :class="balance > 0 ? 'text-emerald-400' : 'text-amber-400'">${{ balance.toFixed(2) }}</span>
           </NuxtLink>
           <span class="hidden items-center gap-1 rounded-full border border-line bg-surface px-3 py-1.5 text-xs text-muted sm:inline-flex">
@@ -104,7 +107,7 @@ function logout() {
           <LangSwitcher />
         </div>
       </header>
-      <main class="flex-1 p-5 lg:p-8">
+      <main class="panel-main flex-1 p-5 lg:p-8">
         <slot />
       </main>
     </div>

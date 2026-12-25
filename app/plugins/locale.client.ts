@@ -37,7 +37,8 @@ export default defineNuxtPlugin((nuxtApp) => {
     if (want && want !== i18n.locale.value) await i18n.setLocale(want)
   }
 
-  nuxtApp.hook('app:mounted', async () => {
+  // Not 'app:mounted': layout and page arrive in pieces, and the flag of the server's language stayed beside the chosen one.
+  nuxtApp.hooks.hookOnce('app:suspense:resolve', async () => {
     await apply(router.currentRoute.value.path)
     router.afterEach(to => apply(to.path))
     // Remember explicit switches (LangSwitcher) so they follow the visitor everywhere.
