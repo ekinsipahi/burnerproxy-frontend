@@ -5,10 +5,10 @@ interface Tier { min_deposit_usd: string; price_per_gb: string }
 interface ProxyType { slug: string; tiers: Tier[] }
 
 /**
- * Price ladders for the public pages: the pricing API when it answers, the
- * static ladders (data/site.ts) until then and whenever it does not. The fetch
- * is lazy, so a slow backend never holds a page back; the server render and
- * the first client render both show the fallback, which is the same numbers.
+ * "From" prices for the public pages: the lowest step of a pool's ladder, from
+ * the pricing API when it answers, from data/site.ts until then and whenever it
+ * does not. The whole table is shown in the dashboard only. The fetch is lazy,
+ * so a slow backend never holds a page back.
  */
 export function usePricing() {
   const api = useApi()
@@ -27,8 +27,7 @@ export function usePricing() {
     }
     return LADDERS[slug]
   }
-  const entry = (slug: PoolSlug) => ladder(slug)[0]![1]
   const floor = (slug: PoolSlug) => Math.min(...ladder(slug).map(r => r[1]))
 
-  return { ladder, entry, floor }
+  return { floor }
 }

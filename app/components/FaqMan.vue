@@ -7,7 +7,7 @@ const localePath = useLocalePath()
 <template>
   <div class="flex flex-col gap-7">
     <div class="flex flex-wrap justify-between gap-x-6 gap-y-1 border-b-2 border-line pb-3 font-term text-[13px] text-muted" aria-hidden="true">
-      <span>BURNERPROXY(1)</span><span>User Manual</span><span>BURNERPROXY(1)</span>
+      <span>BURNERPROXY(1)</span><span>User Manual</span><span class="hidden sm:inline">BURNERPROXY(1)</span>
     </div>
     <h2 class="font-term text-base font-extrabold tracking-[0.06em]">{{ section || 'QUESTIONS' }}</h2>
     <dl class="grid gap-x-14 gap-y-8 md:grid-cols-2 md:pl-12">

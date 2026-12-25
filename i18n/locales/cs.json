@@ -564,5 +564,11 @@
     "statusPartlyRefunded": "Částečně vráceno",
     "note": "Toto potvrzení dokládá platbu do vaší předplacené peněženky {brand}. Kredit v peněžence nevyprší.",
     "notFound": "Toto potvrzení nebylo nalezeno."
+  },
+  "meter": {
+    "title": "Započítat tuto návštěvu?",
+    "text": "Počítá ji Google Analytics: ukládá soubory cookie a dostává vaši IP adresu. Bez něj web funguje úplně stejně.",
+    "yes": "Ano, započítat",
+    "no": "Ne, vynechat"
   }
 }

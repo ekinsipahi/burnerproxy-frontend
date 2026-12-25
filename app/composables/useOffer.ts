@@ -10,8 +10,14 @@
  * visit never erases it. Storage can be blocked (private mode), so every access
  * is guarded and the site works the same without it — the offer page also puts
  * its code on the register link as a fallback.
+ *
+ * A click id is there to measure advertising, and the question at the foot of the
+ * page names Google Analytics only (useVisitMeter.ts). So a click id is kept and
+ * sent only where nobody has to be asked and nobody said no. Offers work either way.
  */
-const KEY = 'ips_offer_v1'
+import { SITE } from '~/data/site'
+
+const KEY = `${SITE.slug}-offer`
 const TTL_MS = 30 * 24 * 60 * 60 * 1000
 
 const TEXT_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'] as const
@@ -92,6 +98,14 @@ function write(data: Stored) {
 }
 
 export function useOffer() {
+  const { runs, mustAsk } = useVisitMeter()
+  /** The tags without the ad platforms' click ids, unless this visit may carry them. */
+  function permitted(tags: Attribution): Attribution {
+    if (runs.value && !mustAsk.value) return tags
+    const clicks: readonly string[] = CLICK_KEYS
+    return Object.fromEntries(Object.entries(tags).filter(([key]) => !clicks.includes(key)))
+  }
+
   /**
    * Record this page view. `offer` is set only by an offer landing page; any
    * other page records just the campaign tags, and only when the URL has some.
@@ -109,7 +123,7 @@ export function useOffer() {
       const host = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : ''
       if (host && host !== window.location.hostname && /^[a-z0-9.-]{1,100}$/.test(host)) attribution.referrer = host
     } catch { /* unparsable referrer: skip */ }
-    write({ offer: opts.offer || prev?.offer || '', attribution, at: Date.now() })
+    write({ offer: opts.offer || prev?.offer || '', attribution: permitted(attribution), at: Date.now() })
   }
 
   /** What a sign-up request should carry: `{ offer?, attribution? }`. */
@@ -118,7 +132,8 @@ export function useOffer() {
     const offer = stored?.offer || cleanOfferCode(queryOffer)
     const out: { offer?: string; attribution?: Attribution } = {}
     if (offer) out.offer = offer
-    if (stored && Object.keys(stored.attribution).length) out.attribution = stored.attribution
+    const attribution = permitted(stored?.attribution || {})
+    if (Object.keys(attribution).length) out.attribution = attribution
     return out
   }
 

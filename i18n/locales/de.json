@@ -564,5 +564,11 @@
     "statusPartlyRefunded": "Teilweise erstattet",
     "note": "Dieser Beleg bestätigt eine Zahlung auf dein Prepaid-{brand}-Guthaben. Guthaben verfällt nicht.",
     "notFound": "Dieser Beleg wurde nicht gefunden."
+  },
+  "meter": {
+    "title": "Diesen Besuch zählen?",
+    "text": "Das übernimmt Google Analytics. Es setzt Cookies und erhält Ihre IP-Adresse. Die Website funktioniert ohne es genauso.",
+    "yes": "Ja, zählen",
+    "no": "Nein, nicht zählen"
   }
 }

@@ -1,0 +1,130 @@
+# BurnerProxy: from a bought domain to a live shop
+
+The site is finished and passes the Netlify trial. It waits for a domain, a repository, a Netlify site and a few
+changes in the shared backend. Do the steps in this order: each one needs the one before it.
+
+Backend file names and lines below are from commit `8c4ebbb`. Nothing was changed there.
+
+## Before the day: decisions of the owner
+
+| Question | Why it matters | If nothing is decided |
+|---|---|---|
+| Which mailbox may be printed on the site for support and for abuse reports? | A person without an account cannot write to us today, and the terms and the privacy policy need an address | The pages point at tickets in the dashboard |
+| Own API address `api.burnerproxy.com`? | Otherwise the browser of a customer talks to another shop's address, and everybody can see that | The build expects `api.burnerproxy.com`, so the answer has to be there on day one |
+| May mails to BurnerProxy customers say BurnerProxy? | Today every customer mail goes out in the name of one other shop, with links to it | The first "new password" mail leads the customer to another shop |
+| Own Google project, own Turnstile widget, own Analytics property? | Google's sign-in window shows the name of the project. A shared Turnstile key can be seen in the page and ties the shops together | Google sign-in and Analytics stay off. Turnstile cannot wait, see step 6 |
+
+## 1. Domain and DNS
+
+1. Buy `burnerproxy.com`, with the owner's data hidden in the public register.
+2. Add these records where the DNS is kept:
+
+| Name | Type | Value |
+|---|---|---|
+| `@` | ALIAS, ANAME or flattened CNAME | `apex-loadbalancer.netlify.com` (only if none of the three is possible: A `75.2.60.5`) |
+| `www` | CNAME | `<name of the Netlify site>.netlify.app` |
+| `api` | CNAME | the `….onrender.com` name of the backend service |
+| `@` | TXT | the line Search Console gives in step 8 |
+
+No AAAA record for `api`. If the shop gets a mail address of its own, the mail service names three more records
+(SPF, DKIM, DMARC).
+
+## 2. Repository
+
+A new private repository, then from this folder: `git remote add origin <address>` and `git push -u origin main`.
+Only `main`. The entry in `git stash` stays on the computer.
+
+## 3. Netlify site
+
+1. New site from that repository. Build command, folder and Node version come from `netlify.toml`.
+2. Set the variables of step 4 **before** the first build: some of them are compiled into the scripts.
+3. Domain management: add `burnerproxy.com` as the primary domain. Netlify adds `www` itself and sends it to the main
+   name. Wait for the certificate.
+4. Look at Deploys. If the account has no credits left, nothing is released, and nobody gets a message about it.
+
+## 4. Variables on Netlify (names only; `.env.example` explains each)
+
+| Name | On day one | Without it |
+|---|---|---|
+| `NUXT_PUBLIC_SITE_URL` | yes | the built-in `https://burnerproxy.com` is used, which is right |
+| `NUXT_PUBLIC_API_BASE` | yes | the built-in `https://api.burnerproxy.com/api` is used: right if step 5 is done |
+| `NUXT_PUBLIC_TURNSTILE_SITE_KEY` | yes, if the backend checks | **nobody can sign up or sign in with a password** |
+| `NUXT_PUBLIC_GOOGLE_CLIENT_ID` | when step 7 is done | the Google button is not shown |
+| `NUXT_PUBLIC_SUPPORT_EMAIL`, `NUXT_PUBLIC_ABUSE_EMAIL` | when there is a mailbox | tickets only |
+| `NUXT_PUBLIC_GA_ID` | when there is a property | nothing is counted, nobody is asked |
+| `NUXT_PUBLIC_GADS_ID`, `NUXT_PUBLIC_GADS_PURCHASE`, `NUXT_PUBLIC_X_PIXEL_ID` | no | advertising tags stay off |
+| `CRAWL_KEY` | only if the collecting side has one | fine without |
+
+## 5. Shared backend
+
+**Needed, or the shop does not work**
+
+| Where | What |
+|---|---|
+| Render, the backend service, Custom Domains | add `api.burnerproxy.com`, wait for its certificate |
+| `config/settings.py` 47, `_PROD_HOSTS` | add `api.burnerproxy.com`, or every request there is refused |
+| `config/settings.py` 429, `_STOREFRONT_ORIGINS` | add `burnerproxy.com` and `www.burnerproxy.com`, or the browser blocks every call |
+| `apps/payments/services.py` 814, `_ALLOWED_REDIRECT_HOSTS` | add `burnerproxy.com`, or a card payment ends on another shop's page |
+| `apps/accounts/test_new_storefronts.py` 92 to 104 | the test says today that this shop is not allowed; it changes with the three lines above |
+
+The brand itself is there: `apps/accounts/branding.py` has the name, the colour, the address and the footer line, and an
+account that signs up here is marked `burnerproxy`. Crypto invoices already carry the shop's name.
+
+**Places where a customer of this shop would read another shop's name**
+
+| Where | What the customer sees |
+|---|---|
+| `EMAIL_BRAND` on Render (default `ipsterr`) | every mail in that shop's name and with its links |
+| `apps/accounts/views.py` 293 to 297 | the "new password" link leads to one of two other shops, whatever `EMAIL_BRAND` says. It has to be `<address of the brand>/reset-password` |
+| `apps/accounts/branding.py`, `_sender` | mails come from another shop's address, only the name in front of it is BurnerProxy |
+| `apps/payments/services.py` 863 (and 764) | "Proxysterr wallet top-up" on the card checkout. `_brand_name(user)`, which the crypto invoice uses, is the fix |
+| `apps/assistant/services.py` 239 and 284 | the chat introduces itself as another shop's assistant |
+| `PROXY_HOST_ALIASES` on Render | the host name printed on every line in the dashboard. If it belongs to another shop, a neutral name for all shops is better |
+| the Stripe account | the name on the card checkout page and on the bank statement. Look at it in the test payment |
+
+## 6. Turnstile (the check that a person fills in the form)
+
+The backend knows one secret (`TURNSTILE_SECRET_KEY`), so all shops use the same widget today. If that secret is set:
+
+- Quick way: in Cloudflare add `burnerproxy.com` to the host names of that widget, and give its public key to
+  `NUXT_PUBLIC_TURNSTILE_SITE_KEY`. Anybody who compares page sources can then see that the shops share a key.
+- Clean way: a widget of its own. The backend then needs a second secret and has to pick the right one by brand.
+
+## 7. Google sign-in
+
+1. A Google Cloud project of its own, with "BurnerProxy" as the app name on the consent screen, scopes email and profile.
+2. An OAuth client of the type "Web application" with the origins `https://burnerproxy.com` and `https://www.burnerproxy.com`.
+3. Its client id goes to Netlify (`NUXT_PUBLIC_GOOGLE_CLIENT_ID`) and into `GOOGLE_ALLOWED_CLIENT_IDS` on Render. That
+   variable replaces the built-in list, so the id the other shops use has to stand in it as well.
+
+## 8. Search Console, Bing, Analytics, crawl log
+
+1. Search Console: a new property of the type "Domain", confirmed with the TXT record. Send the sitemap
+   `https://burnerproxy.com/sitemap.xml`. Ask for indexing of `/`, the three pool pages and the three guides.
+2. Bing Webmaster Tools: import from Search Console. The key file for IndexNow lies in `public/`.
+3. Analytics: a property of its own, its id to `NUXT_PUBLIC_GA_ID`, new build. Visitors in Europe are asked first, that is built in.
+4. Crawl log: the collecting admin knows three shops. Add `burnerproxy` in `sterr-agency`: `apps/crawl/views.py` (`SENDERS`),
+   `apps/crawl/models.py` (`SITES`, with a migration if Django asks for one) and `apps/crawl/report.py` (`SITEMAPS`). Until then its answer is an error, and
+   the pages do not notice.
+
+## 9. Try it, in this order
+
+1. `python3 …/seo-audits/denemeler/haritalar.py burnerproxy`: 17 pages, no problems.
+2. `https://www.burnerproxy.com/pricing` ends at the address without www, `/fi/osta-proxy` and `/locations/germany` answer 404.
+3. Sign up with a fresh address, sign out, ask for a new password, follow the link in the mail. It has to lead back here.
+4. Top up $5 in crypto and $15 by card. Both have to come back to `burnerproxy.com/dashboard/balance`.
+5. Open a line in each pool and send one request through it: `curl -x http://USER:PASS@HOST:PORT https://ifconfig.me/ip`.
+6. Make an API key and run the calls of the home page with it. They were checked against the backend's code, not run.
+7. Dashboard, foot of the page: the company line stands there. The legal pages refer to it.
+8. `curl -sI -A crawl-log-test https://burnerproxy.com/ | grep -i x-crawl-log` answers `200`.
+
+## What stays off, and where the switch is
+
+| Off | Switch |
+|---|---|
+| The pages in nine other languages (written on 6 December, older than the corrections of the 25th) | `app/data/launched.ts` |
+| A page per country | nothing to switch: a country gets a page when somebody has written one for it |
+| Google sign-in, Analytics, advertising tags, printed mail addresses | the variables of step 4 |
+
+If the backend's own network is ever switched on (`NETWORK_ENABLED`), it keeps exit IPs per line for 90 days. `/what-we-keep`,
+`/privacy-policy` and the home page say the opposite and have to change first.

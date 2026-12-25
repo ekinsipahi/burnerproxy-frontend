@@ -564,5 +564,11 @@
     "statusPartlyRefunded": "Deels terugbetaald",
     "note": "Dit bewijs bevestigt een betaling op je prepaid {brand}-wallet. Tegoed in de wallet verloopt niet.",
     "notFound": "Dit betalingsbewijs is niet gevonden."
+  },
+  "meter": {
+    "title": "Dit bezoek meetellen?",
+    "text": "Dat doet Google Analytics: het plaatst cookies en krijgt je IP-adres. Zonder werkt de site precies hetzelfde.",
+    "yes": "Ja, meetellen",
+    "no": "Nee, overslaan"
   }
 }

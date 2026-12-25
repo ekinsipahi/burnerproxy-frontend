@@ -1,8 +1,8 @@
 /**
- * The address this request came from, for the "your IP right now" box on the
- * IP lookup and proxy check pages. Nothing is stored or logged here, and the
- * answer is never cached: it is the caller's own address, read from the
- * headers the host adds (Netlify: x-nf-client-connection-ip, x-nf-geo).
+ * The address this request came from, for the "your IP right now" box
+ * (components/MyIp.vue). Nothing is stored or logged here, and the answer is
+ * never cached: it is the caller's own address, read from the headers the host
+ * adds (Netlify: x-nf-client-connection-ip, x-nf-geo).
  */
 export default defineEventHandler((event) => {
   const h = getRequestHeaders(event)
@@ -21,6 +21,7 @@ export default defineEventHandler((event) => {
     }
   }
   if (!country) country = String(h['x-country'] || '').toUpperCase().slice(0, 2)
+  setHeader(event, 'X-Robots-Tag', 'noindex')
   setHeader(event, 'Cache-Control', 'no-store')
   return { ip: /^[0-9a-fA-F:.]{3,45}$/.test(ip) ? ip : '', country: /^[A-Z]{2}$/.test(country) ? country : '' }
 })

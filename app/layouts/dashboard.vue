@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { SITE } from '~/data/site'
-
 const { t } = useI18n()
 const localePath = useLocalePath()
 const auth = useAuthStore()
@@ -92,32 +90,6 @@ function logout() {
       </nav>
 
       <div class="mt-auto space-y-2 border-t border-line p-3">
-        <!-- Review reward, the same offer and words as ipsterr's sidebar: 5★ on Trustpilot + a support
-             ticket → $2 credit (existing depositors only; credited by hand). Links to this site's own profile. -->
-        <div class="rounded-xl border border-brand/30 bg-gradient-to-br from-brand/10 to-transparent p-3">
-          <div class="flex items-center gap-1.5 text-sm font-bold text-fg">
-            <span class="tracking-tight text-brand">★★★★★</span>
-            <span>Earn $2 credit</span>
-          </div>
-          <p class="mt-1 text-xs leading-relaxed text-muted">
-            Leave a 5-star review, then open a
-            <NuxtLink :to="localePath('/dashboard/support')" class="font-semibold text-brand hover:underline">support ticket</NuxtLink>
-            to claim — we’ll add <strong class="text-fg">$2</strong> to your wallet.
-          </p>
-          <a
-            :href="SITE.trustpilot" target="_blank" rel="noopener"
-            class="mt-2 flex items-center justify-center gap-1.5 rounded-lg bg-brand/15 px-3 py-1.5 text-xs font-semibold text-brand transition hover:bg-brand/25"
-          >
-            Review on Trustpilot →
-          </a>
-          <p class="mt-1.5 text-[10px] leading-tight text-muted/70">Valid for existing customers who’ve topped up before.</p>
-        </div>
-        <a
-          href="https://t.me/sterrtech" target="_blank" rel="noopener"
-          class="flex items-center gap-3 rounded-xl border border-[#229ED9]/30 bg-[#229ED9]/10 px-4 py-2.5 text-sm font-medium text-[#229ED9] transition hover:bg-[#229ED9]/20"
-        >
-          <TelegramIcon class="h-4 w-4" /> {{ t('nav.community') }}
-        </a>
         <button
           class="flex w-full items-center gap-3 rounded-xl px-4 py-2.5 text-sm text-muted transition hover:bg-surface-2 hover:text-fg"
           @click="logout"

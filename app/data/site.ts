@@ -1,30 +1,33 @@
 /**
- * BurnerProxy: the facts the public pages are allowed to state, in one place.
- * Prices on the pages come from the pricing API when it answers (usePricing);
- * the ladders below are the fallback and must mirror the backend seed.
- * Never write "$1/GB": prices are always shown like $0.99 or $1.79.
+ * BurnerProxy: what the public pages may state as fact, in one place. A figure
+ * that is not here does not go on a page.
+ * Prices come from the pricing API when it answers (usePricing); the ladders
+ * below are the fallback and must mirror the backend seed. Public pages show
+ * the lowest step only ("from $0.99"), never "$1/GB".
  */
 export const SITE = {
   name: 'BurnerProxy',
+  /** Names what this site leaves in a browser (cookie, storage) and in downloaded files. */
+  slug: 'burnerproxy',
+  url: 'https://burnerproxy.com',
   wordmark: 'burnerproxy',
-  tagline: 'Rotating proxies for people who would rather not leave their own IP behind.',
-  /** This site's Trustpilot profile: the dashboard's $2 review-reward box (the
-   *  same offer as ipsterr's, owner decision 2026-11-26) and the footer link. */
-  trustpilot: 'https://www.trustpilot.com/review/burnerproxy.com',
+  tagline: 'Proxies for scripts, bots and people who would rather not leave their own IP behind.',
 } as const
 
+/** The two cookies of a signed-in browser (stores/auth.ts, useApi.ts, server/api/operator.get.ts). */
+export const SESSION = { access: `${SITE.slug}_access`, refresh: `${SITE.slug}_refresh` } as const
+
 export const FACTS = {
+  /** The residential pool. */
   pool: '26M+',
   countries: '180+',
-  uptime: '99.9%',
   minCrypto: 5,
   minCard: 15,
   firstTopUpBonusPct: 10,
   referralPct: 10,
+  /** How long a residential line can hold one IP. Mobile and datacenter have hold times of their own (POOLS). */
   stickyMinMinutes: 1,
   stickyMaxMinutes: 120,
-  httpPort: 8989,
-  socksPort: 1080,
 } as const
 
 export type PoolSlug = 'residential' | 'mobile' | 'datacenter'
@@ -39,50 +42,56 @@ export const LADDERS: Record<PoolSlug, Array<[number, number]>> = {
 export interface Pool {
   slug: PoolSlug
   name: string
-  dir: string                 // shown like a directory name: residential/
-  what: string                // one line: what the IPs are
-  summary: string             // one sentence for cards
+  dir: string                   // shown like a directory name: residential/
+  what: string                  // one line: what the IPs are
+  summary: string               // one or two sentences for cards
+  hold: string                  // how long one IP can be kept in this pool
   rows: Array<[string, string]> // key / value facts
 }
+
+const PROTOCOLS: [string, string] = ['protocols', 'HTTP(S) and SOCKS5']
 
 export const POOLS: Pool[] = [
   {
     slug: 'residential',
     name: 'Residential',
     dir: 'residential/',
-    what: 'real home connections',
-    summary: 'IPs on real home internet lines. A site sees an ordinary visitor from the country you picked, not a server.',
+    what: 'home internet lines',
+    summary: 'IPs that home internet providers hand out. The site sees a household in the country you picked, not a server.',
+    hold: `${FACTS.stickyMinMinutes} to ${FACTS.stickyMaxMinutes} minutes, while that home stays online`,
     rows: [
-      ['sessions', 'rotating · sticky 1–120 min'],
+      ['good for', 'logins, carts, pages that differ by country'],
       ['targeting', 'country, often city'],
-      ['protocols', 'HTTP(S) · SOCKS5'],
-      ['threads', 'unlimited'],
+      ['one IP', `new per connection, or held ${FACTS.stickyMinMinutes} to ${FACTS.stickyMaxMinutes} min`],
+      PROTOCOLS,
     ],
   },
   {
     slug: 'mobile',
     name: 'Mobile 4G/5G',
     dir: 'mobile/',
-    what: 'real 4G and 5G carriers',
-    summary: 'IPs that belong to phone carriers. Apps and social platforms see the kind of connection they see all day.',
+    what: '4G and 5G carriers',
+    summary: 'IPs that belong to phone carriers. An app or a social platform sees the kind of connection it sees all day.',
+    hold: 'about a minute, then it moves on by itself',
     rows: [
-      ['good for', 'apps and social platforms'],
-      ['targeting', 'country'],
-      ['protocols', 'HTTP(S) · SOCKS5'],
-      ['threads', 'unlimited'],
+      ['good for', 'apps, phone emulators, social platforms'],
+      ['targeting', 'country, often city'],
+      ['one IP', 'new per connection, or held about a minute'],
+      PROTOCOLS,
     ],
   },
   {
     slug: 'datacenter',
     name: 'Datacenter',
     dir: 'datacenter/',
-    what: 'server IPs, lowest price',
-    summary: 'IPs in datacenters. The least disguise and the lowest price per GB, for sites that do not care who is asking.',
+    what: 'server IPs',
+    summary: 'IPs of hosting companies, easy to tell from a household. The lowest price per GB, for sites that answer servers too.',
+    hold: 'about 10 minutes, a fixed window',
     rows: [
-      ['good for', 'big jobs, high volume'],
+      ['good for', 'big jobs on sites that answer servers'],
       ['targeting', 'country'],
-      ['protocols', 'HTTP(S) · SOCKS5'],
-      ['threads', 'unlimited'],
+      ['one IP', 'new per connection, or held about 10 min'],
+      PROTOCOLS,
     ],
   },
 ]
@@ -100,22 +109,29 @@ export const COINS: Coin[] = [
   { slug: 'solana', name: 'Solana', ticker: 'SOL' },
 ]
 
-/** What we keep and what we do not, word for word the same on every page. */
-export const RECORDS: Array<{ key: string; label: string; kept: boolean; value: string }> = [
-  { key: 'email', label: 'Email address', kept: true, value: 'kept · it is your login' },
-  { key: 'gb_used', label: 'Gigabytes used', kept: true, value: 'kept · it is how we bill' },
-  { key: 'payments', label: 'Top-ups', kept: true, value: 'kept · amount, date and method' },
-  { key: 'sites_you_visit', label: 'Sites you visit', kept: false, value: 'not recorded' },
-  { key: 'id_documents', label: 'ID documents', kept: false, value: 'never asked for' },
+export interface Entry { key: string; label: string; short: string; detail: string }
+
+/**
+ * What an account leaves with us. The home page and /what-we-keep print this
+ * same list, and every line has to stay on it: without one of them the page
+ * would claim more privacy than there is.
+ */
+export const KEPT: Entry[] = [
+  { key: 'email', label: 'Your email', short: 'it is your login', detail: 'You sign in with it, and a new password is sent to it. Use one you can open.' },
+  { key: 'gigabytes', label: 'Gigabytes per line', short: 'it is the bill', detail: 'Every line has a counter with a total for each day. That count times your rate is what leaves the wallet.' },
+  { key: 'top_ups', label: 'Top-ups', short: 'amount, date and method', detail: 'So that the balance can be explained later. The payment company’s reference number stays with it.' },
+  { key: 'your_ips', label: 'IPs you came from', short: 'sign-up, sign-in, last use', detail: 'The address you had when you made the account, when you last signed in and when you last used the dashboard. A card top-up also keeps the one it was started from. They are there against stolen accounts and stolen cards.' },
+  { key: 'messages', label: 'Tickets and chat', short: 'what you write to us', detail: 'A ticket keeps its whole thread, and so does the chat in the dashboard. Leave passwords out of both.' },
+]
+export const NOT_KEPT: Entry[] = [
+  { key: 'sites', label: 'Sites you open', short: 'not recorded', detail: 'We keep no list of the addresses your traffic goes to.' },
+  { key: 'content', label: 'What you send', short: 'not recorded', detail: 'Requests, answers, form fields, files: nothing of it is stored here.' },
+  { key: 'id', label: 'ID and phone number', short: 'never asked for', detail: 'There is no verification step waiting at a higher amount. We do not have one.' },
 ]
 
 export const usd = (n: number) => `$${n.toFixed(2)}`
-export const topUp = (n: number) => (n === 0 ? 'any top-up' : `$${n.toLocaleString('en-US')}+`)
 
-/**
- * Residential IPs by country, the eight largest. Counts as reported for the
- * pool, in millions, rounded to one decimal. Update together with the pool.
- */
+/** Residential IPs by country, the eight largest, in millions (data/geo.ts, rounded). */
 export const TOP_COUNTRIES: Array<{ code: string; name: string; millions: number }> = [
   { code: 'US', name: 'United States', millions: 3.4 },
   { code: 'GB', name: 'United Kingdom', millions: 1.9 },
@@ -125,29 +141,4 @@ export const TOP_COUNTRIES: Array<{ code: string; name: string; millions: number
   { code: 'BR', name: 'Brazil', millions: 1.2 },
   { code: 'CA', name: 'Canada', millions: 1.1 },
   { code: 'IN', name: 'India', millions: 1.0 },
-]
-
-/** The questions asked first, shown on the home page as a manual page. */
-export const HOME_FAQS: Array<{ q: string; a: string }> = [
-  { q: 'Do you ask for ID?', a: 'No. You sign up with an email address and that is the whole form. There is no KYC step, whatever the size of your top-up.' },
-  { q: 'What do you log?', a: 'We count the gigabytes each line uses, because that is how billing works. We do not record the sites you visit or what you send to them.' },
-  { q: 'Rotating or sticky?', a: 'Rotating gives every request a new exit IP. Sticky keeps one IP for 1 to 120 minutes on residential, which is what a login or a checkout needs.' },
-  { q: 'Does my credit expire?', a: 'No. Credit stays in your wallet until you use it. There is no subscription and nothing renews on its own.' },
-  { q: 'Which protocols work?', a: 'HTTP, HTTPS and SOCKS5, with a username and a password. There is no IP allowlist mode.' },
-  { q: 'Is this a VPN?', a: 'No. A proxy handles the tool you point at it: a browser profile, a scraper, a script. You decide what goes through it and which country it leaves from.' },
-  { q: 'How do I reach support?', a: 'Through the ticket system in your dashboard. Open a ticket, a person answers it, and the whole exchange stays in that one thread.' },
-]
-
-/** What the service is and is not: the "about" of the site, in two lists. */
-export const IS_LIST = [
-  'A pool of 26M+ exit IPs that you rent by the gigabyte.',
-  'Three kinds of IP: home connections, phone carriers, datacenters.',
-  'Prepaid: a wallet, no subscription, credit that never expires.',
-  'Paid in crypto, or by card, with an email as the only thing you tell us.',
-]
-export const IS_NOT_LIST = [
-  'Not a VPN. It carries the tool you point at it, not your whole device.',
-  'Not a cloak. Your browser fingerprint and your logins stay yours.',
-  'Not a free trial. The way to try it is a $5 top-up.',
-  'Not a way around the acceptable-use policy. That still applies.',
 ]

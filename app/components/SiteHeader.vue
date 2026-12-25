@@ -4,22 +4,28 @@
  * served from an edge cache rendered without cookies, so the server and the
  * first client render must both show the signed-out links.
  */
+import { GUIDES } from '~/data/guides'
 import { MONEY_PAGES } from '~/data/money'
-import { POOLS, usd } from '~/data/site'
+import { FACTS, POOLS, SITE, usd } from '~/data/site'
 
 const localePath = useLocalePath()
 const auth = useAuthStore()
 const route = useRoute()
 const { floor } = usePricing()
 
-const open = ref(false)
-const proxiesOpen = ref(false)
+const open = ref(false)                                // the whole menu, small screens
+const drop = ref<'' | 'proxies' | 'guides'>('')        // the list under a word, large screens
 const mounted = ref(false)
-const menuRoot = ref<HTMLElement | null>(null)
+const nav = useTemplateRef<HTMLElement>('nav')
 function onDocClick(e: MouseEvent) {
-  if (proxiesOpen.value && menuRoot.value && !menuRoot.value.contains(e.target as Node)) proxiesOpen.value = false
+  if (drop.value && !nav.value?.contains(e.target as Node)) drop.value = ''
 }
-function onKey(e: KeyboardEvent) { if (e.key === 'Escape') proxiesOpen.value = false }
+function onKey(e: KeyboardEvent) {
+  if (e.key !== 'Escape') return
+  if (drop.value) nav.value?.querySelector<HTMLElement>(`[aria-controls="${drop.value}-menu"]`)?.focus()
+  drop.value = ''
+  open.value = false
+}
 onMounted(() => {
   mounted.value = true
   document.addEventListener('click', onDocClick)
@@ -29,56 +35,65 @@ onBeforeUnmount(() => {
   document.removeEventListener('click', onDocClick)
   document.removeEventListener('keydown', onKey)
 })
-watch(() => route.fullPath, () => { open.value = false; proxiesOpen.value = false })
+watch(() => route.fullPath, () => { open.value = false; drop.value = '' })
 const signedIn = computed(() => mounted.value && auth.isAuthenticated)
 
-const products = MONEY_PAGES.map(m => ({ to: `/${m.slug}`, label: m.h1, pool: POOLS.find(p => p.slug === m.pool)! }))
+const products = MONEY_PAGES.map(m => ({ to: `/${m.slug}`, pool: POOLS.find(p => p.slug === m.pool)! }))
 const links = [
   { to: '/pricing', label: 'Pricing' },
   { to: '/how-it-works', label: 'How it works' },
   { to: '/what-we-keep', label: 'What we keep' },
-  { to: '/crypto', label: 'Pay with crypto' },
+  { to: '/crypto', label: 'Crypto' },
 ]
+const inProxies = computed(() => products.some(p => p.to === route.path) || route.path === '/locations')
+const inGuides = computed(() => GUIDES.some(g => g.to === route.path))
 </script>
 
 <template>
-  <header class="sticky top-0 z-40 border-b-2 border-line bg-bg/95 backdrop-blur">
+  <header lang="en" dir="ltr" class="sticky top-0 z-40 border-b-2 border-line bg-bg/95 backdrop-blur">
     <div class="h-1 bg-term-amber" aria-hidden="true" />
     <div class="container-x flex h-[72px] items-center justify-between gap-4">
-      <NuxtLink :to="localePath('/')" class="flex shrink-0 items-center gap-3" aria-label="BurnerProxy home">
+      <NuxtLink :to="localePath('/')" class="flex shrink-0 items-center gap-3" :aria-label="`${SITE.name} home`">
         <LogoMark :size="36" />
-        <span class="font-term text-[22px] font-extrabold leading-none tracking-[-0.06em] text-fg">burnerproxy</span>
+        <span class="font-term text-[19px] font-extrabold leading-none tracking-[-0.06em] text-fg sm:text-[22px]">{{ SITE.wordmark }}</span>
       </NuxtLink>
 
-      <nav class="hidden items-center gap-7 lg:flex" aria-label="Main">
-        <div ref="menuRoot" class="relative">
+      <nav ref="nav" class="hidden items-center gap-6 min-[1080px]:flex" aria-label="Main">
+        <div class="relative">
           <button
-            type="button"
-            class="flex items-center gap-1.5 border-b-2 border-transparent py-2 text-base font-medium text-soft transition hover:text-fg"
-            :aria-expanded="proxiesOpen" aria-controls="proxies-menu"
-            @click="proxiesOpen = !proxiesOpen"
+            type="button" class="nav-word" :class="{ 'nav-here': inProxies }"
+            :aria-expanded="drop === 'proxies'" aria-controls="proxies-menu"
+            @click="drop = drop === 'proxies' ? '' : 'proxies'"
           >
             Proxies
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" :class="proxiesOpen ? 'rotate-180' : ''" class="transition"><path d="M6 9l6 6 6-6" /></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="transition" :class="{ 'rotate-180': drop === 'proxies' }"><path d="M6 9l6 6 6-6" /></svg>
           </button>
-          <div v-show="proxiesOpen" id="proxies-menu" class="absolute left-0 top-full mt-3 w-80 overflow-hidden rounded-lg border-2 border-line bg-surface shadow-glow-sm">
-            <NuxtLink
-              v-for="p in products" :key="p.to" :to="localePath(p.to)"
-              class="flex items-center justify-between gap-4 border-b border-line px-4 py-3.5 font-term transition hover:bg-surface-2"
-            >
+          <div v-show="drop === 'proxies'" id="proxies-menu" class="nav-list w-80">
+            <NuxtLink v-for="p in products" :key="p.to" :to="localePath(p.to)" class="nav-row border-b border-line">
               <span class="flex flex-col"><span class="text-[15px] font-extrabold tracking-[-0.04em] text-brand">{{ p.pool.dir }}</span><span class="text-xs text-muted">{{ p.pool.what }}</span></span>
               <span class="whitespace-nowrap text-xs font-semibold text-fg">from {{ usd(floor(p.pool.slug)) }}</span>
             </NuxtLink>
-            <NuxtLink :to="localePath('/locations')" class="flex items-center justify-between px-4 py-3 font-term text-sm text-soft transition hover:bg-surface-2 hover:text-fg">
-              <span>~/locations</span><span class="text-xs text-muted">180+ countries</span>
+            <NuxtLink :to="localePath('/locations')" class="nav-row text-sm text-soft hover:text-fg">
+              <span>~/locations</span><span class="text-xs text-muted">{{ FACTS.countries }} countries</span>
             </NuxtLink>
           </div>
         </div>
-        <NuxtLink
-          v-for="l in links" :key="l.to" :to="localePath(l.to)"
-          class="border-b-2 border-transparent py-2 text-base font-medium text-soft transition hover:border-brand hover:text-fg"
-          active-class="!border-brand !text-fg"
-        >{{ l.label }}</NuxtLink>
+        <div class="relative">
+          <button
+            type="button" class="nav-word" :class="{ 'nav-here': inGuides }"
+            :aria-expanded="drop === 'guides'" aria-controls="guides-menu"
+            @click="drop = drop === 'guides' ? '' : 'guides'"
+          >
+            Guides
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="transition" :class="{ 'rotate-180': drop === 'guides' }"><path d="M6 9l6 6 6-6" /></svg>
+          </button>
+          <div v-show="drop === 'guides'" id="guides-menu" class="nav-list w-[21rem]">
+            <NuxtLink v-for="(g, i) in GUIDES" :key="g.to" :to="localePath(g.to)" class="nav-row" :class="{ 'border-b border-line': i < GUIDES.length - 1 }">
+              <span class="flex flex-col"><span class="text-[15px] font-extrabold tracking-[-0.04em] text-brand">{{ g.label }}</span><span class="text-xs text-muted">{{ g.line }}</span></span>
+            </NuxtLink>
+          </div>
+        </div>
+        <NuxtLink v-for="l in links" :key="l.to" :to="localePath(l.to)" class="nav-word" active-class="nav-here">{{ l.label }}</NuxtLink>
       </nav>
 
       <div class="flex shrink-0 items-center gap-2">
@@ -87,11 +102,11 @@ const links = [
         </template>
         <template v-else>
           <NuxtLink :to="localePath('/login')" class="hidden rounded-lg px-3 py-2 text-base font-medium text-soft transition hover:text-fg sm:inline-flex">Log in</NuxtLink>
-          <NuxtLink :to="localePath('/register')" class="btn-term hidden !px-5 !py-3 sm:inline-flex">Get proxies</NuxtLink>
+          <NuxtLink :to="localePath('/register')" class="btn-term hidden !px-5 !py-3 sm:inline-flex">Get a proxy</NuxtLink>
         </template>
         <button
           type="button"
-          class="inline-flex h-11 w-11 items-center justify-center rounded-lg border-2 border-line text-fg lg:hidden"
+          class="inline-flex h-11 w-11 items-center justify-center rounded-lg border-2 border-line text-fg min-[1080px]:hidden"
           :aria-expanded="open" aria-controls="site-menu" :aria-label="open ? 'Close menu' : 'Open menu'"
           @click="open = !open"
         >
@@ -103,29 +118,42 @@ const links = [
       </div>
     </div>
 
-    <div v-show="open" id="site-menu" class="border-t-2 border-line bg-bg lg:hidden">
-      <nav class="container-x flex flex-col gap-1 py-3" aria-label="Main, small screens">
-        <span class="label px-3 pt-1">Proxies</span>
-        <NuxtLink
-          v-for="p in products" :key="p.to" :to="localePath(p.to)"
-          class="flex items-center justify-between rounded-lg px-3 py-3 font-term text-[15px] font-extrabold tracking-[-0.04em] text-brand hover:bg-surface"
-        >{{ p.pool.dir }}<span class="text-xs font-semibold tracking-normal text-fg">from {{ usd(floor(p.pool.slug)) }}</span></NuxtLink>
-        <NuxtLink :to="localePath('/locations')" class="rounded-lg px-3 py-3 font-term text-[15px] text-soft hover:bg-surface">~/locations</NuxtLink>
-        <span class="mt-2 border-t border-line" />
-        <NuxtLink
-          v-for="l in links" :key="l.to" :to="localePath(l.to)"
-          class="rounded-lg px-3 py-3 text-base font-medium text-fg hover:bg-surface"
-        >{{ l.label }}</NuxtLink>
-        <div class="mt-2 grid grid-cols-2 gap-2 border-t border-line pt-3">
+    <div v-show="open" id="site-menu" class="max-h-[calc(100vh-78px)] supports-[height:100dvh]:max-h-[calc(100dvh-78px)] overflow-y-auto border-t-2 border-line bg-bg min-[1080px]:hidden">
+      <nav class="container-x grid gap-x-8 gap-y-1 py-3 sm:grid-cols-2" aria-label="Main, small screens">
+        <div class="flex flex-col gap-1">
+          <span class="label px-3 pt-1">Proxies</span>
+          <NuxtLink
+            v-for="p in products" :key="p.to" :to="localePath(p.to)"
+            class="flex items-center justify-between rounded-lg px-3 py-2.5 font-term text-[15px] font-extrabold tracking-[-0.04em] text-brand hover:bg-surface"
+          >{{ p.pool.dir }}<span class="text-xs font-semibold tracking-normal text-fg">from {{ usd(floor(p.pool.slug)) }}</span></NuxtLink>
+          <NuxtLink :to="localePath('/locations')" class="rounded-lg px-3 py-2.5 font-term text-[15px] text-soft hover:bg-surface">~/locations</NuxtLink>
+          <span class="label px-3 pt-3">Guides</span>
+          <NuxtLink v-for="g in GUIDES" :key="g.to" :to="localePath(g.to)" class="rounded-lg px-3 py-2.5 text-base font-medium text-fg hover:bg-surface">{{ g.label }}</NuxtLink>
+        </div>
+        <div class="flex flex-col gap-1">
+          <span class="label px-3 pt-1">About</span>
+          <NuxtLink v-for="l in links" :key="l.to" :to="localePath(l.to)" class="rounded-lg px-3 py-2.5 text-base font-medium text-fg hover:bg-surface">{{ l.label }}</NuxtLink>
+          <NuxtLink :to="localePath('/contact')" class="rounded-lg px-3 py-2.5 text-base font-medium text-fg hover:bg-surface">Contact</NuxtLink>
+        </div>
+        <div class="mt-2 grid grid-cols-2 gap-2 border-t border-line pt-3 sm:col-span-2">
           <template v-if="signedIn">
             <NuxtLink :to="localePath('/dashboard')" class="btn-term col-span-2">Dashboard</NuxtLink>
           </template>
           <template v-else>
-            <NuxtLink :to="localePath('/login')" class="btn-term-ghost">Log in</NuxtLink>
-            <NuxtLink :to="localePath('/register')" class="btn-term">Get proxies</NuxtLink>
+            <NuxtLink :to="localePath('/login')" class="btn-term-ghost whitespace-nowrap !px-2">Log in</NuxtLink>
+            <NuxtLink :to="localePath('/register')" class="btn-term whitespace-nowrap !px-2">Get a proxy</NuxtLink>
           </template>
         </div>
       </nav>
     </div>
   </header>
 </template>
+
+<style scoped>
+.nav-word { @apply flex items-center gap-1.5 whitespace-nowrap border-b-2 border-transparent py-2 text-base font-medium text-soft transition; }
+.nav-word:hover { @apply text-fg; }
+.nav-here { @apply border-brand text-fg; }
+.nav-list { @apply absolute left-0 top-full mt-3 overflow-hidden rounded-lg border-2 border-line bg-surface shadow-glow-sm; }
+.nav-row { @apply flex items-center justify-between gap-4 px-4 py-3.5 font-term transition; }
+.nav-row:hover { @apply bg-surface-2; }
+</style>

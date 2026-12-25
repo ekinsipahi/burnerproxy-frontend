@@ -12,7 +12,8 @@
  *
  * A top-up is marked reported only when the Google tag is really on the page.
  * With an ad blocker the tag never loads; marking then would lose the sale for
- * good, so it stays pending for a browser that can report it.
+ * good, so it stays pending for a browser that can report it. A visitor whose
+ * visit meter is off (useVisitMeter.ts) reports nothing either.
  */
 import { API } from '~/config/api'
 
@@ -45,8 +46,10 @@ export function useConversions() {
   const api = useApi()
   const { track } = useGtag()
   const config = useRuntimeConfig()
+  const { runs, mustAsk } = useVisitMeter()
 
   async function once() {
+    if (!runs.value) return
     const data = await api.get<ConversionList>(API.billing.conversions)
     const pending = (data?.pending || []).filter(c => c && c.id && Number(c.value) > 0)
     if (!pending.length) return
@@ -62,7 +65,8 @@ export function useConversions() {
       if (c.first) track('first_topup', { ...common, offer: data.offer || undefined })
       // Optional native Google Ads conversion (NUXT_PUBLIC_GADS_PURCHASE =
       // "AW-XXXX/label"); the GA4 `purchase` above is what is imported by default.
-      if (adsPurchase) track('conversion', { ...common, send_to: adsPurchase })
+      // Not for visits that were asked first: the question names Analytics alone.
+      if (adsPurchase && !mustAsk.value) track('conversion', { ...common, send_to: adsPurchase })
       sent.push(c.id)
     }
     if (!sent.length) return

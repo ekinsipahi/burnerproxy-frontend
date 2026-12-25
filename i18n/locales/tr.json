@@ -564,5 +564,11 @@
     "statusPartlyRefunded": "Kısmen iade edildi",
     "note": "Bu makbuz, ön ödemeli {brand} cüzdanınıza yapılan bir ödemeyi onaylar. Cüzdandaki kredinin süresi dolmaz.",
     "notFound": "Bu makbuz bulunamadı."
+  },
+  "meter": {
+    "title": "Bu ziyaret sayılsın mı?",
+    "text": "Sayımı Google Analytics yapar. Çerez bırakır ve IP adresini alır. Site onsuz da aynı şekilde çalışır.",
+    "yes": "Evet, sayılsın",
+    "no": "Hayır, sayılmasın"
   }
 }

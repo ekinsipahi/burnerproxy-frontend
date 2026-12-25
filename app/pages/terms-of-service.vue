@@ -1,49 +1,127 @@
 <script setup lang="ts">
+import { FACTS } from '~/data/site'
+
+const localePath = useLocalePath()
+
 useSeoMeta({
-  title: 'Terms of Service | BurnerProxy',
-  description: 'The terms that govern your use of BurnerProxy proxy services — accounts, billing, acceptable use and liability. Plain-English and privacy-first.',
-  ogTitle: 'Terms of Service | BurnerProxy',
+  title: 'Terms of service: the contract in plain words | BurnerProxy',
+  description: 'Who the contract is with, what you pay for, what an account may not do, how far our liability goes, and how either side ends it.',
+  ogTitle: 'BurnerProxy terms of service',
+  ogDescription: 'The contract between you and BurnerProxy, in plain words.',
+  ogType: 'article',
 })
 </script>
 
 <template>
-  <div class="container-x py-20">
-    <div class="article-body mx-auto max-w-3xl">
-      <h1 class="text-3xl font-extrabold text-fg">Terms of Service</h1>
-      <p><strong>Last updated: July 2026.</strong> These Terms of Service (the "Terms") constitute a binding agreement between you ("you" or the "Customer") and the company that operates BurnerProxy, whose name, registration details and address are shown in your account dashboard ("BurnerProxy", "we", "us" or "our"), governing your access to and use of the BurnerProxy platform and proxy services (collectively, the "Service"). By registering for an account, accessing, or otherwise using the Service, you acknowledge that you have read and understood these Terms and agree to be bound by them, together with our incorporated
-        <NuxtLink to="/privacy-policy" class="text-brand underline">Privacy Notice</NuxtLink>,
-        <NuxtLink to="/refund-policy" class="text-brand underline">Refund Policy</NuxtLink> and
-        <NuxtLink to="/acceptable-use-policy" class="text-brand underline">Acceptable Use Policy</NuxtLink>, each of which forms part of this agreement. If you do not agree to these Terms, you must not use the Service.</p>
+  <LegalShell
+    to="/terms-of-service" headline="Terms of service"
+    lead="You load a wallet, we carry your traffic, and you answer for what you do with it. The rest of this page is the same thing with the details a contract needs."
+  >
+    <section>
+      <h2>1. Who the contract is between</h2>
+      <p>
+        These terms are a contract between you and the company that operates BurnerProxy. Once you are signed in, its name, its
+        registration and its address stand at the bottom of your dashboard. “We” is that company, “you” is whoever opens the account.
+      </p>
+      <p>
+        Three more pages belong to the contract: the <NuxtLink :to="localePath('/privacy-policy')">privacy policy</NuxtLink>, the
+        <NuxtLink :to="localePath('/refund-policy')">refund policy</NuxtLink> and the
+        <NuxtLink :to="localePath('/acceptable-use-policy')">acceptable use policy</NuxtLink>. By opening an account or using a line
+        you accept all four. If you do not want to, do not use the service.
+      </p>
+    </section>
 
-      <h2>1. The Service</h2>
-      <p>BurnerProxy furnishes access to residential, mobile and datacenter proxy connectivity on a prepaid, pay-as-you-go basis, made available strictly for lawful purposes. You are solely responsible for all activity conducted under your account, for maintaining the confidentiality and security of your credentials, and for any consequences arising from their use, whether or not such use was authorised by you.</p>
+    <section>
+      <h2>2. What you get</h2>
+      <p>
+        Residential, mobile and datacenter proxy lines, paid in advance, counted by the gigabyte, for lawful work. The login of a line
+        is yours. The exit IPs behind it are shared with other customers.
+      </p>
+    </section>
 
-      <h2>2. Eligibility</h2>
-      <p>You represent and warrant that you are at least eighteen (18) years of age and possess the legal capacity to enter into a binding contract. You further represent that your access to and use of the Service will not contravene any law, regulation or sanctions regime applicable to you or to us.</p>
+    <section>
+      <h2>3. Your account</h2>
+      <p>
+        You are at least 18 and allowed to sign a contract, and your use of the service breaks no law and no sanctions rule that
+        applies to you or to us.
+      </p>
+      <p>
+        Your password, the logins of your lines and your API keys are yours to guard. Whatever happens through the account counts as
+        done by you, and that includes the things somebody else does with a login that got out. If one did, change it and tell us.
+      </p>
+    </section>
 
-      <h2>3. Credit and billing</h2>
-      <p>The Service operates on a prepaid basis: you load credit to your account wallet and consume it per gigabyte at the rates displayed at the time of use. A minimum initial top-up may apply. Prepaid credit does not expire. Payments are processed by our third-party payment providers (including Stripe and NOWPayments), and by submitting payment you additionally accept the applicable provider's terms. All prices are stated in United States Dollars (USD) and are exclusive of any taxes, duties or levies that may apply in your jurisdiction, for which you remain responsible.</p>
+    <section>
+      <h2>4. Credit and prices</h2>
+      <p>
+        You load credit into a wallet, and every gigabyte takes its price out of it, at the rate your dashboard shows at that moment.
+        The smallest top-up is ${{ FACTS.minCrypto }} in crypto and ${{ FACTS.minCard }} by card. Credit does not expire.
+      </p>
+      <p>
+        Prices are in US dollars and do not contain taxes or duties. If your country adds any, they are yours to pay. Stripe handles
+        cards and NOWPayments handles crypto, and the terms of the one you use apply to the payment as well.
+      </p>
+    </section>
 
-      <h2>4. Acceptable use</h2>
-      <p>Your use of the Service is at all times subject to our <NuxtLink to="/acceptable-use-policy" class="text-brand underline">Acceptable Use Policy</NuxtLink>. We reserve the right, in our sole discretion and without prior notice, to suspend or terminate any account that we reasonably believe to be in breach of that policy or of applicable law. Bandwidth already consumed shall not be refunded in such circumstances.</p>
+    <section>
+      <h2>5. What an account may not do</h2>
+      <p>
+        That list is the <NuxtLink :to="localePath('/acceptable-use-policy')">acceptable use policy</NuxtLink>. When there are good
+        grounds to think that it was broken, or that the law was, we may suspend or close the account, also without a warning first.
+        Gigabytes it has already used are not paid back.
+      </p>
+    </section>
 
-      <h2>5. Refunds</h2>
-      <p>All refunds are governed exclusively by our <NuxtLink to="/refund-policy" class="text-brand underline">Refund Policy</NuxtLink>. Consumed bandwidth is non-refundable. Unused prepaid credit may be eligible for a refund solely to the extent, and subject to the conditions, set out in that policy.</p>
+    <section>
+      <h2>6. Money back</h2>
+      <p>
+        Used gigabytes are not refunded. Unused credit can be, on the conditions of the
+        <NuxtLink :to="localePath('/refund-policy')">refund policy</NuxtLink>, and no other page or message changes them.
+      </p>
+    </section>
 
-      <h2>6. Service availability and warranties</h2>
-      <p>The Service is provided on an "as is" and "as available" basis, without warranties of any kind, whether express, implied or statutory, to the fullest extent permitted by law. While we endeavour to maintain a high level of availability, we do not warrant that the Service will be uninterrupted, timely, secure or error-free, and we accept no liability for degradation or outages attributable to third-party or upstream network providers.</p>
+    <section>
+      <h2>7. What we do not promise</h2>
+      <p>
+        We work to keep the lines up. We do not promise that they are never interrupted, never slow, free of errors or safe against
+        everything. The service comes “as is” and “as available”, and as far as the law allows we give no warranty of any other kind,
+        written or implied.
+      </p>
+      <p>The lines also cross networks that belong to others. We are not liable when one of those fails or slows down.</p>
+    </section>
 
-      <h2>7. Limitation of liability</h2>
-      <p>To the maximum extent permitted by applicable law, our aggregate liability arising out of or in connection with the Service, whether in contract, tort (including negligence) or otherwise, shall not exceed the total amount paid by you to us during the three (3) months immediately preceding the event giving rise to the claim. In no event shall we be liable for any indirect, incidental, special, consequential or punitive damages, or for any loss of profits, data, revenue or goodwill.</p>
+    <section>
+      <h2>8. How far our liability goes</h2>
+      <p>
+        As far as the law allows, there is a ceiling on everything we can owe you because of the service, on any legal ground and for
+        negligence too: what you paid us during the three months before the claim arose. No claim covers indirect, special, incidental,
+        punitive or consequential damages, and none covers lost profit, income, data or goodwill.
+      </p>
+      <p>Rights that the law gives a consumer and that no contract can take away are not touched by this.</p>
+    </section>
 
-      <h2>8. Suspension and termination</h2>
-      <p>You may cease using the Service at any time. We may suspend, restrict or terminate your access, in whole or in part, where you are in breach of these Terms or the Acceptable Use Policy, where necessary to protect the integrity or security of the Service, or where required to do so by law or by a competent authority.</p>
+    <section>
+      <h2>9. Ending it</h2>
+      <p>
+        You can stop whenever you like. We can limit or end your access for three reasons: the terms or the acceptable use policy were
+        broken, the service needs protection, or the law requires it, be it through an authority.
+      </p>
+    </section>
 
-      <h2>9. Amendments</h2>
-      <p>We may revise these Terms from time to time. Material changes will be published on this page and, where appropriate, notified to you. Your continued use of the Service following the effective date of any revision constitutes your acceptance of the amended Terms.</p>
+    <section>
+      <h2>10. When these terms change</h2>
+      <p>
+        The new version appears here with a new date at the top. If the change is a big one, we may also write to you. Whoever uses the
+        service after that date has accepted the new version.
+      </p>
+    </section>
 
-      <h2>10. Entire agreement and contact</h2>
-      <p>These Terms, together with the policies incorporated by reference, constitute the entire agreement between you and us in respect of the Service and supersede any prior understanding. Any questions regarding these Terms may be directed to our support (<SupportLink />).</p>
-    </div>
-  </div>
+    <section>
+      <h2>11. The last points</h2>
+      <p>
+        These terms and the three policies are the whole agreement about the service. Anything said or written before them no longer
+        counts. Questions about them go to our support: <SupportLink />.
+      </p>
+    </section>
+  </LegalShell>
 </template>

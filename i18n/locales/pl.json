@@ -564,5 +564,11 @@
     "statusPartlyRefunded": "Częściowo zwrócono",
     "note": "To potwierdzenie dotyczy płatności na Twój przedpłacony portfel {brand}. Kredyt w portfelu nie wygasa.",
     "notFound": "Nie znaleziono tego potwierdzenia."
+  },
+  "meter": {
+    "title": "Dodać tę wizytę do statystyk?",
+    "text": "Zajmuje się tym Google Analytics: zapisuje pliki cookie i otrzymuje twój adres IP. Bez niego strona działa tak samo.",
+    "yes": "Tak, dodaj",
+    "no": "Nie, pomiń"
   }
 }

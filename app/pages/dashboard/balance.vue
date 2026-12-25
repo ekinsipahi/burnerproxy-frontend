@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { API } from '~/config/api'
+import { SITE } from '~/data/site'
 
 definePageMeta({ layout: 'dashboard', middleware: 'auth' })
 
@@ -164,7 +165,7 @@ function exportCsv() {
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' })
   const a = document.createElement('a')
   a.href = URL.createObjectURL(blob)
-  a.download = `burnerproxy-transactions-${new Date().toISOString().slice(0, 10)}.csv`
+  a.download = `${SITE.slug}-transactions-${new Date().toISOString().slice(0, 10)}.csv`
   a.click()
   URL.revokeObjectURL(a.href)
 }

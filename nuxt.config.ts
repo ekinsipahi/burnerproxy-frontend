@@ -1,26 +1,27 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { LAUNCHED_MARKETS } from './app/data/launched'
+import { PUBLIC_PAGES } from './app/data/pages'
+import { SITE } from './app/data/site'
 
 // Public pages are cached at the edge with stale-while-revalidate: the (Netlify
 // Function) SSR output is served from cache and refreshed in the background, so
-// crawlers and visitors never pay a cold function or backend round-trip. Only
-// PUBLIC paths are listed, each one by name, so dashboard, reseller and auth
-// pages are never matched and never cached.
+// crawlers and visitors never pay a cold function or backend round-trip. Every
+// public page is named (app/data/pages.ts), so dashboard, reseller and auth
+// pages are never matched and never cached. A launched language
+// (app/data/launched.ts) is cached by its '/<code>/**' prefix.
 const SWR = { swr: 3600 } // fresh for 1h, then revalidate in the background
-type PublicRule = typeof SWR & { headers?: Record<string, string> }
+type PublicRule = Partial<typeof SWR> & { headers?: Record<string, string> }
 function publicSwrRules(): Record<string, PublicRule> {
-  const paths = [
-    '/pricing', '/how-it-works', '/what-we-keep', '/crypto', '/contact',
-    '/terms-of-service', '/privacy-policy', '/refund-policy', '/acceptable-use-policy',
-    '/residential-proxies', '/mobile-proxies', '/datacenter-proxies', '/locations', '/locations/**',
-    // Native-language pages (/<market>/<slug>), one rule per market in app/data/intl.ts.
-    '/fi/**', '/no/**', '/da/**', '/lt/**', '/lv/**', '/sk/**', '/hr/**', '/sl/**', '/sq/**',
-  ]
   const rules: Record<string, PublicRule> = {}
-  for (const p of paths) rules[p] = SWR
+  for (const path of [...Object.keys(PUBLIC_PAGES), '/llms.txt', ...LAUNCHED_MARKETS.map(m => `/${m}/**`)]) rules[path] = SWR
   // The homepage (exact path only). Its server render reads no query, cookie or
   // account state, so one copy is right for every visitor; the cache key is
-  // narrowed so a referral's ?utm_source=… or ?ref=… does not miss it.
+  // narrowed so a referral's ?utm_source=… or ?ref=… does not miss it
+  // (app/plugins/shared-copy.server.ts keeps that query out of the copy).
   rules['/'] = { ...SWR, headers: { 'Netlify-Vary': 'query=offer' } }
+  // Reached from the password mail with a one-time token in the address, which must not
+  // travel on as "came from" when a link is opened in a new tab.
+  rules['/reset-password'] = { headers: { 'Referrer-Policy': 'strict-origin' } }
   return rules
 }
 
@@ -42,6 +43,12 @@ const SECURITY_HEADERS = {
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
 }
 
+// The backend, at this site's own address (LAUNCH.md says how that name is set
+// up). Compiled into the scripts (app/config/api.ts), because
+// runtimeConfig.public is printed into the HTML of every page.
+const API_BASE = process.env.NUXT_PUBLIC_API_BASE
+  || (process.env.NODE_ENV === 'production' ? 'https://api.burnerproxy.com/api' : 'http://localhost:8000/api')
+
 export default defineNuxtConfig({
   // Route rules merge: a page matched by '/**' and by its own rule gets both.
   routeRules: { '/**': { headers: SECURITY_HEADERS }, ...publicSwrRules() },
@@ -56,9 +63,7 @@ export default defineNuxtConfig({
     '@nuxtjs/color-mode',
   ],
 
-  // Sentry is not used on this site (it crashed Netlify cold starts on the
-  // sister site). The copied sentry.*.config.ts files, which pointed at the
-  // sister site's project, were removed so errors can never be sent there.
+  // Sentry is installed but not switched on: it crashed cold starts on Netlify.
 
   // flag-icons ships real SVG flags — emoji flags don't render on Windows at all.
   css: ['~/assets/css/main.css', 'flag-icons/css/flag-icons.min.css'],
@@ -67,28 +72,29 @@ export default defineNuxtConfig({
     classSuffix: '',          // adds `dark` / `light` class (not `dark-mode`)
     preference: 'dark',       // default theme
     fallback: 'dark',
-    storageKey: 'burnerproxy-theme',
+    storageKey: `${SITE.slug}-theme`,
   },
 
   runtimeConfig: {
+    // Server only: the sign-in forms ask /api/signin for these two.
+    // Turnstile is Cloudflare's bot check on register, login and password reset;
+    // empty = widget hidden and the forms work as before (the backend gate is
+    // also off until its secret is set).
+    signin: {
+      googleClientId: process.env.NUXT_PUBLIC_GOOGLE_CLIENT_ID || '',
+      turnstileSiteKey: process.env.NUXT_PUBLIC_TURNSTILE_SITE_KEY || '',
+    },
     public: {
-      // Django API base. Override with NUXT_PUBLIC_API_BASE in production.
-      apiBase: process.env.NUXT_PUBLIC_API_BASE || 'http://localhost:8000/api',
       // Canonical public origin for absolute SEO URLs (og:image, JSON-LD,
       // hreflang). Read it via useSiteURL() — never from the request: SWR-cached
       // renders strip the Host header and would bake "http://localhost" into
       // the cached HTML.
-      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://burnerproxy.com',
+      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || SITE.url,
       // Where support can be written to. Empty = the public pages and the legal
       // pages point at the ticket system in the dashboard instead of printing
       // an address nobody reads. NUXT_PUBLIC_SUPPORT_EMAIL / NUXT_PUBLIC_ABUSE_EMAIL.
       supportEmail: process.env.NUXT_PUBLIC_SUPPORT_EMAIL || '',
       abuseEmail: process.env.NUXT_PUBLIC_ABUSE_EMAIL || '',
-      googleClientId: process.env.NUXT_PUBLIC_GOOGLE_CLIENT_ID || '',
-      // Cloudflare Turnstile PUBLIC site key — the bot gate on register + login.
-      // Empty = widget hidden and the forms work as before (backend gate is also
-      // off until its secret is set). Set NUXT_PUBLIC_TURNSTILE_SITE_KEY to enable.
-      turnstileSiteKey: process.env.NUXT_PUBLIC_TURNSTILE_SITE_KEY || '',
       // Google Analytics 4 measurement id. OFF by default: nothing is loaded
       // until NUXT_PUBLIC_GA_ID is set (plugins/gtag.client.ts).
       gaId: process.env.NUXT_PUBLIC_GA_ID || '',
@@ -97,9 +103,8 @@ export default defineNuxtConfig({
       // property only (see plugins/gtag.client.ts, composables/useConversions.ts).
       gadsId: process.env.NUXT_PUBLIC_GADS_ID || '',
       gadsPurchase: process.env.NUXT_PUBLIC_GADS_PURCHASE || '',
-      // X (Twitter) Ads pixel id — its base code goes in the <head> of public
-      // pages (plugins/xpixel.ts). Conversions are sent by the backend, not from
-      // the browser. NUXT_PUBLIC_X_PIXEL_ID=off switches the pixel off.
+      // X (Twitter) Ads pixel id, off unless one is set (plugins/xpixel.ts).
+      // Conversions are sent by the backend, not from the browser.
       xPixelId: process.env.NUXT_PUBLIC_X_PIXEL_ID || 'off',
     },
   },
@@ -109,14 +114,14 @@ export default defineNuxtConfig({
     // server ALWAYS renders English: public pages are SWR-cached at the edge by
     // path only, so a server-picked locale would leak one visitor's language
     // into the cached HTML that Googlebot gets. The visitor's language is
-    // restored client-side (plugins/locale.client.ts). Search-facing localized
-    // copy lives on dedicated URLs instead: /<market>/<slug> (data/intlLandings).
+    // restored client-side (plugins/locale.client.ts). Pages written in another
+    // language have addresses of their own: /<market>/<slug> (data/intl.ts).
     strategy: 'no_prefix',
     defaultLocale: 'en',
     vueI18n: './i18n.config.ts',
     // Canonical origin: never fall back to localhost (a build without the env
     // var would ship localhost canonicals).
-    baseUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://burnerproxy.com',
+    baseUrl: process.env.NUXT_PUBLIC_SITE_URL || SITE.url,
     locales: [
       { code: 'en', language: 'en-US', name: 'English', file: 'en.json', dir: 'ltr' },
       { code: 'tr', language: 'tr-TR', name: 'Türkçe', file: 'tr.json', dir: 'ltr' },
@@ -157,6 +162,7 @@ export default defineNuxtConfig({
   },
 
   vite: {
+    define: { __API_BASE__: JSON.stringify(API_BASE) },
     optimizeDeps: {
       include: ['@vue/devtools-core', '@vue/devtools-kit'],
     },

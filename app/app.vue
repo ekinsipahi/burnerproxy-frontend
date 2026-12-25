@@ -5,11 +5,11 @@ import { SITE } from '~/data/site'
 
 const requestURL = useSiteURL()
 const localeHead = useLocaleHead()
+const { question } = useVisitMeter()
 
-// Dismiss the global "signing you in" overlay as soon as ANY post-auth
-// navigation lands — dashboard, reseller panel, or a ?next= target on the
-// default layout. Auth pages themselves are excluded so the overlay still
-// covers the click→arrival gap.
+// Dismiss the global "signing you in" overlay as soon as any post-auth
+// navigation lands: dashboard, reseller panel, or a ?next= target. The auth
+// pages themselves are excluded so that it covers the time until arrival.
 const router = useRouter()
 const authLoading = useAuthLoading()
 router.afterEach((to) => {
@@ -27,7 +27,7 @@ useHead(() => ({
 useSeoMeta({
   ogSiteName: SITE.name,
   ogImage: () => `${requestURL.origin}/og.png`,
-  ogImageAlt: 'BurnerProxy: new request, new IP',
+  ogImageAlt: 'BurnerProxy: your login, burner IPs',
   twitterCard: 'summary_large_image',
   twitterImage: () => `${requestURL.origin}/og.png`,
 })
@@ -61,4 +61,5 @@ useJsonLd(() => ({
   <NuxtLayout>
     <NuxtPage />
   </NuxtLayout>
+  <ClientOnly><LazyVisitMeter v-if="question" /></ClientOnly>
 </template>

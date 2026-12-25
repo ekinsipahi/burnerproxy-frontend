@@ -564,5 +564,11 @@
     "statusPartlyRefunded": "Delvis återbetald",
     "note": "Det här kvittot bekräftar en betalning till din förbetalda {brand}-plånbok. Krediten i plånboken går inte ut.",
     "notFound": "Det här kvittot hittades inte."
+  },
+  "meter": {
+    "title": "Ska det här besöket räknas?",
+    "text": "Det är Google Analytics som räknar. Det sätter kakor och får din IP-adress. Webbplatsen fungerar likadant utan det.",
+    "yes": "Ja, räkna det",
+    "no": "Nej, hoppa över"
   }
 }

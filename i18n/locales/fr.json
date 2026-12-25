@@ -564,5 +564,11 @@
     "statusPartlyRefunded": "Partiellement remboursé",
     "note": "Ce reçu confirme un paiement sur votre portefeuille prépayé {brand}. Le crédit du portefeuille n'expire pas.",
     "notFound": "Ce reçu est introuvable."
+  },
+  "meter": {
+    "title": "Ajouter cette visite aux statistiques ?",
+    "text": "C’est Google Analytics qui s’en charge : il dépose des cookies et reçoit votre adresse IP. Le site fonctionne de la même façon sans lui.",
+    "yes": "Oui, l’ajouter",
+    "no": "Non, la laisser de côté"
   }
 }

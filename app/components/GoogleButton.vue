@@ -1,6 +1,5 @@
 <script setup lang="ts">
 const { t } = useI18n()
-const config = useRuntimeConfig()
 const auth = useAuthStore()
 const localePath = useLocalePath()
 const router = useRouter()
@@ -19,7 +18,8 @@ function safeNext(): string | null {
 
 const loading = ref(false)
 const error = ref('')
-const clientId = config.public.googleClientId as string
+const { data: signin } = useSignin()
+const clientId = computed(() => signin.value?.googleClientId || '')
 
 let tokenClient: any = null
 
@@ -38,7 +38,7 @@ function loadGsi(): Promise<void> {
 
 async function signIn() {
   error.value = ''
-  if (!clientId) {
+  if (!clientId.value) {
     error.value = 'Google sign-in is not configured.'
     return
   }
@@ -46,7 +46,7 @@ async function signIn() {
   try {
     await loadGsi()
     tokenClient = (window as any).google.accounts.oauth2.initTokenClient({
-      client_id: clientId,
+      client_id: clientId.value,
       scope: 'email profile',
       callback: async (resp: any) => {
         try {
@@ -77,7 +77,7 @@ async function signIn() {
       error_callback: (err: any) => {
         loading.value = false
         if (err?.type === 'popup_failed_to_open') {
-          error.value = 'Popup was blocked — allow popups for this site and try again.'
+          error.value = 'The Google window was stopped by your browser. Allow pop-ups here, then press the button again.'
         }
         // popup_closed (user cancelled) → reset silently so they can retry instantly.
       },

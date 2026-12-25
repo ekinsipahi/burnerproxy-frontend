@@ -564,5 +564,11 @@
     "statusPartlyRefunded": "部分退款",
     "note": "此收據確認了對您的預付 {brand} 錢包的一筆付款。錢包中的額度不會過期。",
     "notFound": "找不到此收據。"
+  },
+  "meter": {
+    "title": "要把這次造訪列入統計嗎？",
+    "text": "統計由 Google Analytics 進行：它會寫入 Cookie，並取得您的 IP 位址。沒有它，網站一樣可以正常使用。",
+    "yes": "好，列入",
+    "no": "不，不要列入"
   }
 }

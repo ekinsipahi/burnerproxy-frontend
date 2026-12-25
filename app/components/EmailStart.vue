@@ -1,35 +1,38 @@
 <script setup lang="ts">
 /**
  * The call to action of the public site: a shell prompt that takes an email
- * and starts sign-up. It is a real form; the address is carried to /register,
- * which fills it in. `big` is the closing version, with the full prompt.
- * `label` and `cta` carry the native words on a native-language page.
+ * and starts sign-up. It is a real form; /register finds the email in the state
+ * 'start-email' and fills it in. It never goes into the address: Analytics and
+ * the server's logs would read it there. For the same reason the field has no name:
+ * pressed before the script has loaded, the form only opens /register. `big` is the
+ * closing version, with the full prompt. `label` and `cta` carry the native words on
+ * a native-language page.
  */
-const props = withDefaults(defineProps<{ id: string; big?: boolean; label?: string; cta?: string }>(), { big: false, label: 'Start with your email', cta: 'Get proxies' })
+const props = withDefaults(defineProps<{ id: string; big?: boolean; label?: string; cta?: string }>(), { big: false, label: 'Your email opens the account', cta: 'Get a proxy' })
 const localePath = useLocalePath()
+const carried = useState('start-email', () => '')
 const email = ref('')
 
 async function go() {
-  const value = email.value.trim()
-  await navigateTo({ path: localePath('/register'), query: value ? { email: value } : {} })
+  carried.value = email.value.trim()
+  await navigateTo(localePath('/register'))
 }
 </script>
 
 <template>
-  <form class="flex w-full flex-col gap-2" @submit.prevent="go">
-    <label :for="props.id" class="native-plain font-term text-xs text-muted">{{ props.label }}</label>
+  <form :action="localePath('/register')" class="flex w-full flex-col gap-2" @submit.prevent="go">
+    <label :for="props.id" class="native-plain text-[15px] text-soft">{{ props.label }}</label>
     <div
-      class="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border-2 bg-term-panel py-2 pl-4 pr-2 font-term text-term-fg"
-      :class="props.big ? 'border-term-amber text-base shadow-glow' : 'border-[#5C4E33] text-sm'"
+      class="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border-2 bg-term-panel p-2 font-term text-term-fg transition focus-within:border-term-amber sm:pl-4"
+      :class="props.big ? 'border-term-amber shadow-glow' : 'border-[#6A5A3B]'"
     >
-      <span v-if="props.big" class="hidden text-term-muted sm:inline" aria-hidden="true">guest@burnerproxy:~</span>
-      <span class="text-term-amber" aria-hidden="true">$</span>
-      <span class="text-term-soft" aria-hidden="true">{{ props.big ? 'signup --email' : 'signup' }}</span>
+      <span v-if="props.big" class="hidden text-sm text-term-muted lg:inline" aria-hidden="true">guest@burnerproxy:~</span>
+      <span class="hidden text-sm text-term-amber sm:inline" aria-hidden="true">$ <span class="text-term-soft">{{ props.big ? 'signup --email' : 'signup' }}</span></span>
       <input
         :id="props.id" v-model="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"
-        class="min-h-[44px] min-w-0 flex-1 basis-32 border-0 border-b-2 border-dashed border-[#5C4E33] bg-transparent px-1 py-2 text-term-fg outline-none placeholder:text-term-muted focus:border-term-amber"
+        class="min-h-[46px] min-w-0 flex-1 basis-full rounded-none border-0 border-b-2 border-dashed border-[#6A5A3B] bg-transparent px-2 text-base text-term-fg outline-none placeholder:text-term-muted sm:basis-40 sm:px-1"
       >
-      <button type="submit" class="btn-term" :class="props.big ? '!px-6 !py-3 !text-[15px]' : '!px-5 !py-2.5 !text-sm'">{{ props.cta }}</button>
+      <button type="submit" class="btn-term min-h-[46px] w-full !px-5 !text-[14.5px] !font-bold sm:w-auto">{{ props.cta }}</button>
     </div>
   </form>
 </template>

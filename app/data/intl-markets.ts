@@ -3,12 +3,12 @@
  * needs around its copy. Kept apart from the pages themselves (intl.ts and
  * intl-pages/): the footer and the page view import this file, so a visitor's
  * browser never downloads the text of every page in every language.
- * BurnerProxy's languages (2026-12-06, second pass): Finnish, Norwegian
- * Bokmål, Danish, Lithuanian, Latvian, Slovak, Croatian, Slovenian and
- * Albanian, a family none of the owner's other sites (ipsterr included) uses.
- * All are Latin script: the site's own faces carry them (latin-ext subsets).
+ * Finnish, Norwegian Bokmål, Danish, Lithuanian, Latvian, Slovak, Croatian,
+ * Slovenian and Albanian are written; data/launched.ts says which of them are
+ * served. All are Latin script: the site's own faces carry them (latin-ext).
  * Imports are relative so server routes can read this file.
  */
+import { LAUNCHED_MARKETS } from './launched'
 import type { PoolSlug } from './site'
 
 export interface IntlUi {
@@ -68,7 +68,7 @@ export interface IntlPage {
   faqs: IntlFaq[]
 }
 
-export const INTL_MARKETS: IntlMarket[] = [
+const WRITTEN_MARKETS: IntlMarket[] = [
   {
     code: 'fi', home: 'osta-proxy', name: 'Finnish', nativeName: 'Suomi', dir: 'ltr', hreflang: 'fi', systemType: false,
     ui: {
@@ -223,6 +223,9 @@ export const INTL_MARKETS: IntlMarket[] = [
     },
   },
 ]
+
+/** The languages that are served. */
+export const INTL_MARKETS: IntlMarket[] = WRITTEN_MARKETS.filter(m => LAUNCHED_MARKETS.includes(m.code))
 
 /** English page each group maps to (x-default); a group without one has no English twin. */
 export const GROUP_EN: Record<string, string> = {

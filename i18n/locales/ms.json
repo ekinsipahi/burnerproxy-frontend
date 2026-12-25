@@ -564,5 +564,11 @@
     "statusPartlyRefunded": "Dikembalikan sebahagian",
     "note": "Resit ini mengesahkan pembayaran ke dompet prabayar {brand} anda. Kredit dalam dompet tidak luput tempoh.",
     "notFound": "Resit ini tidak ditemui."
+  },
+  "meter": {
+    "title": "Masukkan lawatan ini ke dalam statistik?",
+    "text": "Google Analytics yang melakukannya: ia menyimpan kuki dan menerima alamat IP anda. Tanpanya, laman ini tetap berfungsi seperti biasa.",
+    "yes": "Ya, masukkan",
+    "no": "Tidak, abaikan"
   }
 }

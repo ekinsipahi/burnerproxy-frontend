@@ -1,36 +1,52 @@
 <script setup lang="ts">
-import { RECORDS } from '~/data/site'
+/**
+ * /what-we-keep: the privacy policy in plain words. It prints the same list as
+ * the home page (KEPT and NOT_KEPT in data/site.ts) and adds what stands around
+ * it. If the backend stores something new about a customer, it belongs here, in
+ * the privacy policy and in that list on the same day.
+ */
+import { KEPT, NOT_KEPT } from '~/data/site'
 
 const localePath = useLocalePath()
 
 useSeoMeta({
-  title: 'What We Keep and What We Do Not | BurnerProxy',
-  description: 'The records behind a BurnerProxy account, in plain words: an email, the gigabytes you used and your top-ups. No ID, and no record of the sites you visit.',
-  ogTitle: 'What BurnerProxy keeps, and what it does not',
-  ogDescription: 'An email, a gigabyte count and your top-ups. No ID. No record of where your traffic went.',
+  title: 'No log proxy? The whole list of what we keep | BurnerProxy',
+  description: 'Proxy privacy without the slogan: the five things an account leaves with us, the three it does not, who else is on the way, and what a proxy never hides.',
+  ogTitle: 'Proxy privacy: what we write down, and what we do not',
+  ogDescription: 'Five things an account leaves with us, three it does not, and what a proxy never hides.',
   ogType: 'article',
 })
 
-const detail: Record<string, string> = {
-  email: 'You log in with it and password resets go to it. It is the only thing the sign-up form asks for.',
-  gb_used: 'Each line has a counter of the gigabytes that went through it. Billing is that counter times your rate.',
-  payments: 'For each top-up we keep the amount, the date and whether it came in as crypto or by card, so your balance can be explained.',
-  sites_you_visit: 'We do not record the addresses you connect to, what you send or what comes back.',
-  id_documents: 'There is no verification step. We do not ask for a passport, a selfie or a phone number, at any top-up size.',
-}
+const words = [
+  { k: 'true here', title: 'No activity logs', body: 'We keep no record of the sites you open, of what you send or of what comes back. There is no such list here to look at, to lose or to hand over.' },
+  { k: 'not true here', title: 'No records at all', body: 'A service that bills by the gigabyte has to count gigabytes, and one with a login has to know the login. So there are records, and they are the ones on this page.' },
+  { k: 'worth knowing', title: 'We are not alone on the way', body: 'The networks that carry the lines see the address you come from and the address a connection goes to, as every network in the middle does. For an https page they do not see what is inside.' },
+]
 
 const around = [
-  { k: 'checkout', title: 'What the checkout sees', body: 'Crypto top-ups run on a hosted checkout: the payment processor sees the transaction, we receive the amount and the confirmation. Card top-ups run on a card processor’s page: the card number never reaches our servers.' },
-  { k: 'website', title: 'What our website sees', body: 'Like every website, ours sees the IP address you reach it from when you sign in or pay. It is used for rate limits and to stop card abuse. It is not attached to your proxy traffic.' },
-  { k: 'support', title: 'What support sees', body: 'A ticket holds what you write in it. Do not put passwords in a ticket; we never ask for them.' },
+  { k: 'checkout', title: 'What a payment shows', body: 'You pay on the payment company’s page, not on ours. With crypto we get the amount, the coin and a reference. With a card the company sees your name and your card, and the number never reaches our servers. If a card is refused, we keep a code that stands for it, so that somebody with a stack of stolen cards is noticed.' },
+  { k: 'account', title: 'The small things', body: 'A display name if you set one, the language of your dashboard, the settings of your lines and the lists you saved, the link or campaign that brought you here, and when you last signed in.' },
+  { k: 'chat', title: 'Who reads the chat', body: 'An assistant answers first. It sees what you write and a short summary of your account: name, balance, top-ups, lines. A ticket goes to a person.' },
+  { k: 'website', title: 'Counting visits', body: 'If we count visits to these pages, Google Analytics does it. In Europe it asks you first, and the link at the bottom of every page changes your answer.' },
 ]
 
 const limits = [
-  { title: 'Your browser still looks like your browser', body: 'Screen size, fonts, time zone and dozens of other details make a fingerprint. A proxy does not change any of them.' },
-  { title: 'An account is still an account', body: 'If you log in to a site, that site knows which account it is, whatever IP the request left from.' },
-  { title: 'Browsers can leak', body: 'WebRTC can reveal your own IP from inside a browser, and DNS lookups can leave from your own connection unless they are sent through the proxy.' },
-  { title: 'The rules still apply', body: 'What you may do through the proxies is set out in the acceptable-use policy. A different IP does not change the law.' },
+  { title: 'Your browser stays your browser', body: 'Screen size, fonts, time zone and a dozen other details make a fingerprint. Not one of them changes with the IP.' },
+  { title: 'An account stays an account', body: 'Sign in somewhere and that site knows who you are, wherever the connection came from.' },
+  { title: 'A browser can talk past the proxy', body: 'WebRTC can show your own IP, and a name lookup can leave through your own connection. Switch the first off and use socks5h:// for the second.' },
+  { title: 'The rules stay the rules', body: 'What you may run through the lines stands in the acceptable use policy. Another IP does not change the law.' },
 ]
+
+const faqs = [
+  { q: 'Is this a no log proxy?', a: 'It is a proxy without activity logs: the sites you open and the data you send are not recorded. Your email, your gigabytes, your top-ups, the IPs you came from and what you write to us are.' },
+  { q: 'Will you ask for an ID later?', a: 'No. There is no verification step at any amount, because there is no verification.' },
+  { q: 'Can you tell me which sites I opened last week?', a: 'No, and nobody here can. The dashboard shows gigabytes per line and day, and that is all there is.' },
+]
+useJsonLd(() => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+}))
 </script>
 
 <template>
@@ -39,78 +55,97 @@ const limits = [
       <div class="container-x grid items-center gap-x-14 gap-y-10 py-14 md:py-20 lg:grid-cols-[1.1fr_0.9fr]">
         <div class="flex flex-col items-start gap-6">
           <span class="eyebrow">~/retention.conf</span>
-          <h1 class="h-display text-[clamp(2.25rem,5vw,4rem)]">What we keep, and <span class="glow-amber text-brand">what we do not</span></h1>
-          <p class="max-w-xl text-xl leading-relaxed text-soft">Enough to log you in and bill you. Nothing about where your traffic went.</p>
+          <h1 class="h-display text-[clamp(2rem,4.6vw,3.6rem)]">Proxy privacy: what we write down, <span class="glow-amber text-brand">and what we do not</span></h1>
+          <p class="max-w-xl text-xl leading-relaxed text-soft">Ask for a no log proxy and most answers are two words long. Here is the whole list instead.</p>
         </div>
         <TermWindow title="retention.conf">
           <div class="term-dim"># kept</div>
-          <div v-for="r in RECORDS.filter(x => x.kept)" :key="r.key" class="grid grid-cols-[minmax(0,8.5rem)_minmax(0,1fr)] gap-x-3"><span class="term-amber">{{ r.key }}</span><span>= kept</span></div>
+          <div v-for="r in KEPT" :key="r.key" class="grid grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)] gap-x-3"><span class="term-amber">{{ r.key }}</span><span>= {{ r.short }}</span></div>
           <div class="term-dim mt-3"># not kept</div>
-          <div v-for="r in RECORDS.filter(x => !x.kept)" :key="r.key" class="grid grid-cols-[minmax(0,8.5rem)_minmax(0,1fr)] gap-x-3"><span class="term-amber">{{ r.key }}</span><span>= {{ r.key === 'id_documents' ? 'never' : 'off' }}</span></div>
+          <div v-for="r in NOT_KEPT" :key="r.key" class="grid grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)] gap-x-3"><span class="term-amber">{{ r.key }}</span><span>= {{ r.short }}</span></div>
         </TermWindow>
       </div>
     </section>
 
     <!-- Every record, one row each -->
-    <section class="container-x py-16">
-      <dl class="flex flex-col">
-        <div v-for="r in RECORDS" :key="r.key" class="grid gap-x-10 gap-y-2 border-t-2 border-line py-7 md:grid-cols-[15rem_11rem_minmax(0,1fr)]">
-          <dt class="font-term text-lg font-extrabold tracking-[-0.05em]">{{ r.label }}</dt>
-          <dd>
-            <span
-              class="inline-block rounded border-2 px-2.5 py-1 font-term text-xs font-extrabold uppercase tracking-[0.08em]"
-              :class="r.kept ? 'border-line text-soft' : 'border-brand text-brand'"
-            >{{ r.kept ? 'kept' : (r.key === 'id_documents' ? 'never asked' : 'not recorded') }}</span>
-          </dd>
-          <dd class="text-lg text-soft">{{ detail[r.key] }}</dd>
-        </div>
-      </dl>
-    </section>
-
-    <!-- The parts around the proxy -->
-    <section class="border-y-2 border-line bg-surface">
-      <div class="container-x grid items-start gap-x-14 gap-y-10 py-20 lg:grid-cols-[0.8fr_1.2fr]">
-        <div class="flex flex-col gap-3">
-          <span class="eyebrow">~/around</span>
-          <h2 class="h-section">The parts around the proxy</h2>
-          <p class="text-[15px] text-muted">
-            The legal version of this page is the
-            <NuxtLink :to="localePath('/privacy-policy')" class="text-brand underline underline-offset-2">privacy policy</NuxtLink>.
-          </p>
-        </div>
+    <section class="container-x grid gap-12 py-14 md:py-16">
+      <div v-for="part in [{ h: 'What an account leaves with us', rows: KEPT, mark: 'kept' }, { h: 'What it does not', rows: NOT_KEPT, mark: 'not kept' }]" :key="part.h">
+        <h2 class="h-section mb-6">{{ part.h }}</h2>
         <dl class="flex flex-col">
-          <div v-for="a in around" :key="a.k" class="grid gap-x-6 gap-y-1 border-t-2 border-line py-5 first:border-t-0 first:pt-0 sm:grid-cols-[5.5rem_minmax(0,1fr)]">
-            <span class="font-term text-sm font-semibold text-brand" aria-hidden="true">{{ a.k }}</span>
-            <div class="flex flex-col gap-1.5">
-              <dt class="text-xl font-semibold leading-snug">{{ a.title }}</dt>
-              <dd class="text-soft">{{ a.body }}</dd>
-            </div>
+          <div v-for="r in part.rows" :key="r.key" class="grid gap-x-10 gap-y-2 border-t-2 border-line py-6 md:grid-cols-[14rem_7.5rem_minmax(0,1fr)]">
+            <dt class="font-term text-[17px] font-extrabold leading-snug tracking-[-0.05em]">{{ r.label }}</dt>
+            <dd>
+              <span
+                class="inline-block whitespace-nowrap rounded border-2 px-2.5 py-1 font-term text-xs font-bold"
+                :class="part.mark === 'kept' ? 'border-line text-soft' : 'border-brand text-brand'"
+              >{{ part.mark }}</span>
+            </dd>
+            <dd class="text-lg text-soft">{{ r.detail }}</dd>
           </div>
         </dl>
       </div>
     </section>
 
-    <!-- The limits, said plainly -->
-    <section class="container-x flex flex-col gap-10 py-20">
-      <div class="flex flex-col gap-3">
-        <span class="eyebrow">~/limits</span>
-        <h2 class="h-section">What a proxy does not do</h2>
-        <p class="max-w-2xl text-lg text-soft">A proxy changes the IP a site sees. That is a real change and it is the only one. The rest is up to you.</p>
+    <!-- What the slogan can mean -->
+    <section class="border-y-2 border-line bg-surface">
+      <div class="container-x grid gap-9 py-16 md:py-20">
+        <div class="grid max-w-3xl gap-4">
+          <h2 class="h-section">“Proxy, no logs”: what the words can mean</h2>
+          <p class="text-lg text-soft">Two different promises hide behind them. Only one can be kept by a shop that sends a bill.</p>
+        </div>
+        <div class="grid gap-4 md:grid-cols-3">
+          <div v-for="w in words" :key="w.title" class="grid content-start gap-2 rounded-xl border-2 border-line bg-bg p-6">
+            <span class="font-term text-[13px] font-semibold text-brand">{{ w.k }}</span>
+            <h3 class="font-term text-lg font-bold leading-snug tracking-[-0.045em]">{{ w.title }}</h3>
+            <p class="text-soft">{{ w.body }}</p>
+          </div>
+        </div>
       </div>
-      <ul class="grid gap-x-14 gap-y-8 md:grid-cols-2">
-        <li v-for="l in limits" :key="l.title" class="flex gap-4">
-          <span class="font-term text-xl font-extrabold leading-7 text-[#E9957F]" aria-hidden="true">-</span>
-          <span class="flex flex-col gap-1.5">
-            <span class="text-xl font-semibold leading-snug">{{ l.title }}</span>
-            <span class="text-soft">{{ l.body }}</span>
-          </span>
-        </li>
-      </ul>
-      <NuxtLink :to="localePath('/acceptable-use-policy')" class="self-start font-term text-sm text-brand underline underline-offset-4">Read the acceptable-use policy</NuxtLink>
     </section>
 
-    <ClosingPrompt id="start-keep" note="no ID, at any top-up size">
-      An email <em>is the whole form.</em>
+    <!-- The parts around the proxy -->
+    <section class="container-x grid items-start gap-x-14 gap-y-10 py-16 md:py-20 lg:grid-cols-[0.8fr_1.2fr]">
+      <div class="flex flex-col gap-3">
+        <h2 class="h-section">The parts around the proxy</h2>
+        <p class="text-soft">
+          The full version, with retention times and your rights, is the
+          <NuxtLink :to="localePath('/privacy-policy')" class="text-brand underline underline-offset-2">privacy policy</NuxtLink>.
+        </p>
+      </div>
+      <dl class="flex flex-col">
+        <div v-for="a in around" :key="a.k" class="grid gap-x-6 gap-y-1 border-t-2 border-line py-5 first:border-t-0 first:pt-0 sm:grid-cols-[5.5rem_minmax(0,1fr)]">
+          <span class="font-term text-sm font-semibold text-brand" aria-hidden="true">{{ a.k }}</span>
+          <div class="flex flex-col gap-1.5">
+            <dt class="text-xl font-semibold leading-snug">{{ a.title }}</dt>
+            <dd class="text-soft">{{ a.body }}</dd>
+          </div>
+        </div>
+      </dl>
+    </section>
+
+    <!-- The limits, said plainly -->
+    <section class="border-y-2 border-line bg-surface">
+      <div class="container-x flex flex-col gap-10 py-16 md:py-20">
+        <div class="grid max-w-3xl gap-4">
+          <h2 class="h-section">What no proxy hides</h2>
+          <p class="text-lg text-soft">The IP is what changes. Everything below stays as it was, proxy or not.</p>
+        </div>
+        <ul class="grid gap-x-14 gap-y-8 md:grid-cols-2">
+          <li v-for="l in limits" :key="l.title" class="grid content-start gap-1.5">
+            <h3 class="text-xl font-semibold leading-snug">{{ l.title }}</h3>
+            <p class="text-soft">{{ l.body }}</p>
+          </li>
+        </ul>
+        <NuxtLink :to="localePath('/acceptable-use-policy')" class="self-start font-term text-sm text-brand underline underline-offset-4">Read the acceptable use policy</NuxtLink>
+      </div>
+    </section>
+
+    <section class="container-x py-16 md:py-20">
+      <FaqMan :faqs="faqs" section="Asked often" />
+    </section>
+
+    <ClosingPrompt id="start-keep" note="no ID, at any amount">
+      An email <em>is the whole form</em>
     </ClosingPrompt>
   </div>
 </template>

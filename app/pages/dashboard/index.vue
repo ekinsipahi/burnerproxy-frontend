@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { API } from '~/config/api'
+import { SITE } from '~/data/site'
 
 definePageMeta({ layout: 'dashboard', middleware: 'auth' })
 
@@ -79,7 +80,7 @@ function checkTierClimb() {
   const idx = tiers.value?.tier_index
   if (!idx) return
   const uid = String(auth.user?.id || auth.user?.email || 'anon')
-  const key = `ps-tier-seen:${uid}`
+  const key = `${SITE.slug}-tier-seen:${uid}`
   const prevRaw = localStorage.getItem(key)
   const prev = prevRaw == null ? null : Number(prevRaw)
   if (prev != null && Number.isFinite(prev) && idx > prev) {

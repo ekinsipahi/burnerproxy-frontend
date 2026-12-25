@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia'
 import { API } from '~/config/api'
+import { SESSION } from '~/data/site'
 
 interface User {
   id: string
@@ -14,11 +15,11 @@ export const useAuthStore = defineStore('auth', () => {
   // The access cookie is short-lived by design; useApi silently swaps it for a
   // fresh one via the refresh cookie, so the refresh cookie's life IS the session
   // length (30 days — matches SIMPLE_JWT.REFRESH_TOKEN_LIFETIME on the backend).
-  const accessCookie = useCookie<string | null>('ps_access', { maxAge: 60 * 60 })
-  const refreshCookie = useCookie<string | null>('ps_refresh', { maxAge: 60 * 60 * 24 * 30 })
+  const accessCookie = useCookie<string | null>(SESSION.access, { maxAge: 60 * 60 })
+  const refreshCookie = useCookie<string | null>(SESSION.refresh, { maxAge: 60 * 60 * 24 * 30 })
   // ...but useState is the *synchronous* source of truth (cookie writes are
   // async, which otherwise makes the token unavailable right after login).
-  const token = useState<string | null>('ps_token', () => accessCookie.value ?? null)
+  const token = useState<string | null>('auth_token', () => accessCookie.value ?? null)
   const user = useState<User | null>('auth_user', () => null)
 
   // Holding a refresh token still counts as signed in: the access token expires

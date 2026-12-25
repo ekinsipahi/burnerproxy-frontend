@@ -564,5 +564,11 @@
     "statusPartlyRefunded": "Parcialmente reembolsado",
     "note": "Este recibo confirma um pagamento na sua carteira pré-paga {brand}. O crédito da carteira não expira.",
     "notFound": "Este recibo não foi encontrado."
+  },
+  "meter": {
+    "title": "Somar esta visita às estatísticas?",
+    "text": "Quem faz isso é o Google Analytics: ele grava cookies e recebe seu endereço IP. O site funciona do mesmo jeito sem ele.",
+    "yes": "Sim, somar",
+    "no": "Não, deixar de fora"
   }
 }

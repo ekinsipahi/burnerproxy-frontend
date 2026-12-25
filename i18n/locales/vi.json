@@ -564,5 +564,11 @@
     "statusPartlyRefunded": "Hoàn tiền một phần",
     "note": "Biên lai này xác nhận một khoản thanh toán vào ví trả trước {brand} của bạn. Tín dụng trong ví không hết hạn.",
     "notFound": "Không tìm thấy biên lai này."
+  },
+  "meter": {
+    "title": "Tính lượt truy cập này vào thống kê?",
+    "text": "Việc này do Google Analytics thực hiện: công cụ lưu cookie và nhận địa chỉ IP của bạn. Không có nó, trang web vẫn hoạt động như thường.",
+    "yes": "Có, hãy tính",
+    "no": "Không, đừng tính"
   }
 }

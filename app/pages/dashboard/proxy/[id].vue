@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { API } from '~/config/api'
 import { ALL_COUNTRIES } from '~/data/countries'
+import { SITE } from '~/data/site'
 
 definePageMeta({ layout: 'dashboard', middleware: 'auth' })
 
@@ -299,7 +300,7 @@ const copyFormats = computed(() => {
 
 // Restore a complete configuration before enabling cascading watchers. This
 // prevents an async country/region response from wiping the saved city.
-const PREF_KEY = `ps-builder:${id}`
+const PREF_KEY = `${SITE.slug}-builder:${id}`
 let initialized = false
 onMounted(() => {
   watch(account, async (a) => {
@@ -484,7 +485,7 @@ function downloadList() {
   const blob = new Blob([proxies.value.join('\n')], { type: 'text/plain' })
   const a = document.createElement('a')
   a.href = URL.createObjectURL(blob)
-  a.download = `burnerproxy-${account.value?.proxy_type}-${sessionMode.value}.txt`
+  a.download = `${SITE.slug}-${account.value?.proxy_type}-${sessionMode.value}.txt`
   a.click()
   URL.revokeObjectURL(a.href)
 }

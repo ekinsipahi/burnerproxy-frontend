@@ -1,33 +1,66 @@
 <script setup lang="ts">
+const localePath = useLocalePath()
+
 useSeoMeta({
-  title: 'Acceptable Use Policy | BurnerProxy',
-  description: 'What you can and can’t do with BurnerProxy proxies. Our acceptable use policy keeps the network clean, legal and reliable for everyone.',
-  ogTitle: 'Acceptable Use Policy | BurnerProxy',
+  title: 'Acceptable use: what may not run through a line | BurnerProxy',
+  description: 'Bots, scripts and scrapers are welcome. Fraud, attacks, spam and anything unlawful are not. What we do about abuse and how to report it.',
+  ogTitle: 'BurnerProxy acceptable use policy',
+  ogDescription: 'Bots are welcome, harm is not. The list, what we do about it, and how to report abuse.',
+  ogType: 'article',
 })
 </script>
 
 <template>
-  <div class="container-x py-20">
-    <div class="article-body mx-auto max-w-3xl">
-      <h1 class="text-3xl font-extrabold text-fg">Acceptable Use Policy</h1>
-      <p><strong>Last updated: July 2026.</strong> This Acceptable Use Policy (the "Policy") forms part of, and is incorporated into, our
-        <NuxtLink to="/terms-of-service" class="text-brand underline">Terms of Service</NuxtLink>. It defines the conduct that is prohibited when using the BurnerProxy Service. BurnerProxy exists to protect privacy and to enable legitimate data work; the restrictions below preserve the integrity of the network for every user.</p>
-
-      <h2>1. Prohibited conduct</h2>
-      <p>You must not use the Service to engage in, facilitate, or attempt any of the following:</p>
+  <LegalShell
+    to="/acceptable-use-policy" headline="Acceptable use policy"
+    lead="Bots, scripts and scrapers are what this service is for. Harm to other people is not. Here is where the one ends and the other begins."
+  >
+    <section>
+      <h2>Not through our lines</h2>
+      <p>You may not use the service for any of this, try it, or help somebody else do it:</p>
       <ul>
-        <li>any activity that is unlawful under the laws applicable to you, or to the target system or its jurisdiction;</li>
-        <li>fraud, phishing, the distribution of malware, or unauthorised access to — or interference with — any system, network or account;</li>
-        <li>the accessing, hosting, transmission or solicitation of child sexual abuse material (CSAM), which is subject to a strict zero-tolerance policy and will be reported to the competent authorities;</li>
-        <li>denial-of-service attacks or the generation of abusive or disproportionate load against any third party;</li>
-        <li>the transmission of spam or bulk unsolicited communications.</li>
+        <li>Whatever the law forbids: the law where you are, or the law where the site and its people are.</li>
+        <li>Fraud, phishing and malware.</li>
+        <li>Getting into accounts, systems or networks without permission, or disturbing them.</li>
+        <li>
+          Material that shows the sexual abuse of children: opening it, storing it, sending it or asking for it. There is no second
+          chance here, and we report it to the authorities.
+        </li>
+        <li>Attacks that take a service down, and traffic so heavy that a site suffers from it.</li>
+        <li>Spam, and any other messages in bulk that nobody asked for.</li>
       </ul>
+    </section>
 
-      <h2>2. Enforcement</h2>
-      <p>We may investigate suspected violations and may suspend or terminate any account found to be in breach of this Policy, without refund of consumed bandwidth. We will cooperate with lawful requests from competent authorities where we are required to do so.</p>
+    <section>
+      <h2>A bot with manners</h2>
+      <p>
+        Automation alone is no abuse. Let your script wait between requests, let it stop when a site answers 429 or 503, and do not
+        fetch the same page twice when once is enough. A loop that hammers a small server falls under the list above, even if nobody
+        meant it that way.
+      </p>
+    </section>
 
-      <h2>3. Reporting</h2>
-      <p>Suspected abuse of the Service may be reported to our support (<SupportLink kind="abuse" />). Privacy is a right, and its abuse undermines it for everyone — please use BurnerProxy responsibly.</p>
-    </div>
-  </div>
+    <section>
+      <h2>What we do about abuse</h2>
+      <p>
+        When something points to it, we look into it, and we may ask you, because we keep no record of the sites a line opens. An
+        account that breaks these rules can be suspended or closed, and the gigabytes it used are not paid back.
+      </p>
+      <p>
+        If an authority asks in the way the law requires, we answer with the records we have.
+        <NuxtLink :to="localePath('/what-we-keep')">What we keep</NuxtLink> lists them.
+      </p>
+    </section>
+
+    <section>
+      <h2>Report something</h2>
+      <p>
+        Did abuse reach you from one of our exit IPs? Tell us the IP, the time with its time zone, and what happened. This is where to
+        write: <SupportLink kind="abuse" />.
+      </p>
+      <p>
+        This policy belongs to the <NuxtLink :to="localePath('/terms-of-service')">terms of service</NuxtLink>.
+      </p>
+    </section>
+  </LegalShell>
 </template>

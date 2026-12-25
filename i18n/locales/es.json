@@ -564,5 +564,11 @@
     "statusPartlyRefunded": "Reembolso parcial",
     "note": "Este recibo confirma un pago a tu monedero prepago de {brand}. El crédito del monedero no caduca.",
     "notFound": "No se encontró este recibo."
+  },
+  "meter": {
+    "title": "¿Sumamos esta visita a las estadísticas?",
+    "text": "Lo haría Google Analytics: guarda cookies y recibe tu dirección IP. El sitio funciona igual sin él.",
+    "yes": "Sí, sumarla",
+    "no": "No, dejarla fuera"
   }
 }

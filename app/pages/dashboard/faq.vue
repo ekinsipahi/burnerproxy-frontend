@@ -21,7 +21,7 @@ const items = [
       </details>
     </div>
 
-    <!-- Escalation: FAQ didn't cut it → ticket or Telegram -->
+    <!-- Escalation: FAQ didn't cut it → ticket -->
     <div class="card mt-8 flex max-w-2xl flex-wrap items-center justify-between gap-4">
       <div>
         <div class="font-semibold text-fg">{{ t('support.title') }}</div>
@@ -29,7 +29,6 @@ const items = [
       </div>
       <div class="flex gap-2">
         <NuxtLink :to="useLocalePath()('/dashboard/support')" class="btn-primary">💬 {{ t('support.newTicket') }}</NuxtLink>
-        <a href="https://t.me/sterrtech" target="_blank" rel="noopener" class="btn-ghost inline-flex items-center gap-2"><TelegramIcon class="h-4 w-4 text-[#229ED9]" /> Telegram</a>
       </div>
     </div>
   </div>

@@ -10,8 +10,8 @@
 const emit = defineEmits<{ 'update:modelValue': [value: string] }>()
 defineProps<{ modelValue?: string }>()
 
-const config = useRuntimeConfig()
-const siteKey = config.public.turnstileSiteKey as string
+const { data: signin } = useSignin()
+const siteKey = computed(() => signin.value?.turnstileSiteKey || '')
 const el = ref<HTMLElement | null>(null)
 let widgetId: string | null = null
 
@@ -37,7 +37,7 @@ function loadScript(): Promise<void> {
 }
 
 async function renderWidget() {
-  if (!siteKey || !el.value) return
+  if (!siteKey.value || !el.value) return
   try {
     await loadScript()
   } catch {
@@ -46,7 +46,7 @@ async function renderWidget() {
   const ts = (window as any).turnstile
   if (!ts || !el.value) return
   widgetId = ts.render(el.value, {
-    sitekey: siteKey,
+    sitekey: siteKey.value,
     theme: 'auto',
     callback: (token: string) => emit('update:modelValue', token),
     'expired-callback': () => emit('update:modelValue', ''),
@@ -63,6 +63,8 @@ function reset() {
 }
 
 onMounted(renderWidget)
+// The key normally comes with the page; if it lands later, draw the widget then.
+watch(siteKey, (key) => { if (key && widgetId === null) nextTick(renderWidget) })
 onBeforeUnmount(() => {
   const ts = (window as any).turnstile
   if (ts && widgetId !== null) {

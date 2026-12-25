@@ -11,6 +11,7 @@
  * the sparkle when a new reply lands (even on a backgrounded tab). Sending is optimistic.
  */
 import { API } from '~/config/api'
+import { SITE } from '~/data/site'
 
 interface ChatMessage { role: 'user' | 'assistant' | 'owner'; content: string; created_at?: string }
 interface ChatConv { id: string | null; status: string; owner_joined: boolean; messages: ChatMessage[]; unread: number }
@@ -293,7 +294,7 @@ onBeforeUnmount(() => {
       <!-- Header -->
       <div class="flex items-center gap-2.5 border-b border-line bg-surface-2 px-4 py-3">
         <span class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-brand/10 ring-1 ring-brand/25">
-          <LogoMark :size="22" alt="BurnerProxy" />
+          <LogoMark :size="22" :alt="SITE.name" />
         </span>
         <div class="flex-1">
           <div class="text-sm font-bold leading-none text-fg">{{ t('assistant.title') }}</div>

@@ -26,7 +26,7 @@ const current = computed(() => available.value.find(l => l.code === locale.value
 const FLAG: Record<string, string> = {
   en: 'us', tr: 'tr', es: 'es', pt: 'br', fr: 'fr', de: 'de', it: 'it',
   ru: 'ru', zh: 'cn', ja: 'jp', hi: 'in', ar: 'sa', uk: 'ua', fa: 'ir',
-  'zh-TW': 'tw', vi: 'vn', ko: 'kr', sv: 'se', el: 'gr', he: 'il', ms: 'my',
+  'zh-TW': 'tw', vi: 'vn', ko: 'kr', sv: 'se', el: 'gr', cs: 'cz', he: 'il', ms: 'my',
 }
 const flagOf = (code: string) => FLAG[code] ?? code
 </script>

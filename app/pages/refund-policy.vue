@@ -1,38 +1,71 @@
 <script setup lang="ts">
+const localePath = useLocalePath()
+
 useSeoMeta({
-  title: 'Refund Policy | BurnerProxy',
-  description: 'BurnerProxy refund policy for prepaid proxy credit — when refunds apply, how unused credit works, and how to reach support. Credit never expires.',
-  ogTitle: 'Refund Policy | BurnerProxy',
+  title: 'Refund policy: unused credit, within 14 days | BurnerProxy',
+  description: 'You can ask for unused credit back up to 14 days after a top-up. Used gigabytes stay used. What counts, what is taken off, and how to ask.',
+  ogTitle: 'BurnerProxy refund policy',
+  ogDescription: 'You can ask for unused credit back up to 14 days after a top-up. Used gigabytes stay used.',
+  ogType: 'article',
 })
 </script>
 
 <template>
-  <div class="container-x py-20">
-    <div class="article-body mx-auto max-w-3xl">
-      <h1 class="text-3xl font-extrabold text-fg">Refund Policy</h1>
-      <p><strong>Last updated: July 2026.</strong> This Refund Policy forms part of, and is incorporated into, our
-        <NuxtLink to="/terms-of-service" class="text-brand underline">Terms of Service</NuxtLink>. It sets out the circumstances in which refunds are, and are not, available in respect of the BurnerProxy Service. The company that operates BurnerProxy is named in your account dashboard; refund requests go to <SupportLink />.</p>
+  <LegalShell
+    to="/refund-policy" headline="Refund policy"
+    lead="Credit you have not used can go back to you for 14 days after the top-up. Gigabytes that went through a line cannot."
+  >
+    <section>
+      <h2>What can go back</h2>
+      <p>
+        Credit that is still in your wallet, if you ask <strong>within 14 days</strong> of the top-up it came from. The money returns by
+        the method you paid with. What the payment company keeps of the payment and does not give back to us may be taken off.
+      </p>
+      <p>
+        The extra credit of a first top-up belongs to that payment and leaves with it. If the whole payment goes back, a lower rate
+        that came with it ends too.
+      </p>
+      <p>Credit does not expire, so nothing forces you to decide early. After the 14 days it stays in the wallet for you to use.</p>
+    </section>
 
-      <h2>1. Prepaid credit</h2>
-      <p>The Service operates on prepaid wallet credit. You load credit to your account and consume it per gigabyte (GB) as you use our proxy services. Prepaid credit does not expire.</p>
+    <section>
+      <h2>What cannot</h2>
+      <p>
+        Gigabytes you have used: that traffic has been carried. The dashboard shows how much it was, per line and day.
+      </p>
+    </section>
 
-      <h2>2. Refund of unused credit</h2>
-      <p>You may request a refund of the <strong>unused</strong> portion of your wallet balance within <strong>fourteen (14) days</strong> of the top-up that generated it, provided that balance remains unconsumed. Approved refunds are returned to the original payment method. We reserve the right to deduct any non-recoverable payment-processing fees incurred.</p>
+    <section>
+      <h2>When the fault was ours</h2>
+      <p>
+        If something broke on our side and kept you from using what you paid for, tell us before 14 days have passed. We check it in
+        good faith, and if the fault was ours, you get the amount back as credit or as a refund.
+      </p>
+    </section>
 
-      <h2>3. Consumed bandwidth</h2>
-      <p>Bandwidth that has already been consumed is <strong>non-refundable</strong>, as it represents a service already rendered. Consumption is metered and displayed in your account dashboard.</p>
+    <section>
+      <h2>When we say no</h2>
+      <p>
+        We can hold back or refuse a refund in a case of fraud or chargeback abuse, or when the account broke the
+        <NuxtLink :to="localePath('/acceptable-use-policy')">acceptable use policy</NuxtLink>.
+      </p>
+    </section>
 
-      <h2>4. Service faults</h2>
-      <p>Where a technical fault attributable to us prevented you from using a service for which you paid, you should contact support within fourteen (14) days. We will investigate in good faith and, where the fault is confirmed, credit or refund the affected amount as appropriate.</p>
+    <section>
+      <h2>How to ask</h2>
+      <p>
+        Write from the account that holds the credit, and name the top-up: its date, the amount, coins or card. This is where to
+        write: <SupportLink />. We aim to answer within three business days.
+      </p>
+    </section>
 
-      <h2>5. Fraud and abuse</h2>
-      <p>We may withhold or decline refunds where we detect fraud, chargeback abuse, or a breach of our
-        <NuxtLink to="/acceptable-use-policy" class="text-brand underline">Acceptable Use Policy</NuxtLink>.</p>
-
-      <h2>6. How to request a refund</h2>
-      <p>To request a refund, contact our support (<SupportLink />) from the account concerned, quoting the relevant order details. We aim to respond within three (3) business days.</p>
-
-      <p class="text-muted">Nothing in this policy limits or excludes any non-waivable statutory rights you may have as a consumer under applicable law.</p>
-    </div>
-  </div>
+    <section>
+      <h2>The law where you live</h2>
+      <p>
+        If it gives you more as a consumer than this page does, and does not allow a contract to change that, it counts and this page
+        does not. This policy belongs to the <NuxtLink :to="localePath('/terms-of-service')">terms of service</NuxtLink>, and the company
+        behind both is named at the bottom of your dashboard.
+      </p>
+    </section>
+  </LegalShell>
 </template>

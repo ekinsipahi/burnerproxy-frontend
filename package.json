@@ -8,6 +8,7 @@
     "generate": "node node_modules/nuxt/bin/nuxt.mjs generate",
     "preview": "node node_modules/nuxt/bin/nuxt.mjs preview",
     "postinstall": "node node_modules/nuxt/bin/nuxt.mjs prepare",
+    "test": "node tests/public-pages.test.mjs && node tests/crawl-log.test.mjs && node tests/visit-meter.test.mjs",
     "test:builder": "node tests/proxy-builder.test.mjs && node tests/proxy-builder-lifetime.test.mjs"
   },
   "dependencies": {

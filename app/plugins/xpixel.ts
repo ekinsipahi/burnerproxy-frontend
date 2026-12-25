@@ -1,18 +1,17 @@
 /**
- * X (Twitter) Ads pixel — X's base code, in the <head> of every PUBLIC page
- * (rendered on the server, so it is in the HTML an ad visitor receives). It lets
- * X Ads recognise the visitors its ads sent and build audiences from them.
+ * X (Twitter) Ads pixel, off unless NUXT_PUBLIC_X_PIXEL_ID holds an id. It lets
+ * X Ads recognise the visitors its ads sent.
  *
  * Conversions are NOT sent from here: a sign-up and a top-up are reported to X
- * by the backend (apps/accounts/x_ads.py), so nothing depends on this script.
+ * by the backend, so nothing depends on this script.
  *
- * Deliberately not loaded on:
- *   - /reset-password, /forgot-password — the reset link carries a one-time
- *     token in its URL, and the pixel reports the page URL to X;
- *   - /dashboard and /reseller (the signed-in panels) — a third-party script
- *     has no business inside a customer's account, and no conversion needs it.
- * The pixel id is public (it is in the page source). Set NUXT_PUBLIC_X_PIXEL_ID
- * to change it, or to an empty-looking value such as "off" to switch it off.
+ * Browser only, and not loaded on:
+ *   - /reset-password and /forgot-password: the reset link carries a one-time
+ *     token in its address, and the pixel reports the address to X;
+ *   - /dashboard and /reseller: a third-party script has no business inside a
+ *     customer's account;
+ *   - visits that are asked first (composables/useVisitMeter.ts): the question
+ *     names Google Analytics, not X. Extend it before changing that.
  */
 const NO_PIXEL = /^\/(?:dashboard|reseller|reset-password|forgot-password)(?:\/|$)/
 
@@ -23,11 +22,11 @@ a=t.getElementsByTagName(n)[0],a.parentNode.insertBefore(u,a))}(window,document,
 twq('config','__PIXEL_ID__');`
 
 export default defineNuxtPlugin(() => {
+  if (import.meta.server) return
   const id = String(useRuntimeConfig().public.xPixelId || '')
   // Letters and digits only: the id is written into an inline script.
   if (!/^[a-z0-9]{5,12}$/i.test(id) || id.toLowerCase() === 'off') return
-  if (NO_PIXEL.test(useRoute().path)) return
-  useHead({
-    script: [{ key: 'x-pixel-base', innerHTML: BASE_CODE.replace('__PIXEL_ID__', id), tagPosition: 'head' }],
-  })
+  const { runs, mustAsk } = useVisitMeter()
+  if (mustAsk.value || !runs.value || NO_PIXEL.test(useRoute().path)) return
+  useHead({ script: [{ key: 'x-pixel-base', innerHTML: BASE_CODE.replace('__PIXEL_ID__', id) }] })
 })

@@ -564,5 +564,11 @@
     "statusPartlyRefunded": "Rambursat parțial",
     "note": "Această chitanță confirmă o plată în portofelul tău preplătit {brand}. Creditul din portofel nu expiră.",
     "notFound": "Această chitanță nu a fost găsită."
+  },
+  "meter": {
+    "title": "Adăugăm această vizită la statistici?",
+    "text": "De asta se ocupă Google Analytics: salvează cookie-uri și primește adresa ta IP. Fără el, site-ul funcționează la fel.",
+    "yes": "Da, adaugă",
+    "no": "Nu, las-o afară"
   }
 }

@@ -564,5 +564,11 @@
     "statusPartlyRefunded": "Rimborsato in parte",
     "note": "Questa ricevuta conferma un pagamento sul tuo portafoglio prepagato {brand}. Il credito del portafoglio non scade.",
     "notFound": "Questa ricevuta non è stata trovata."
+  },
+  "meter": {
+    "title": "Aggiungiamo questa visita alle statistiche?",
+    "text": "Lo farebbe Google Analytics: salva cookie e riceve il tuo indirizzo IP. Il sito funziona allo stesso modo anche senza.",
+    "yes": "Sì, aggiungila",
+    "no": "No, lasciala fuori"
   }
 }

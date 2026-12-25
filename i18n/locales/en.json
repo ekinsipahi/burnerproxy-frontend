@@ -568,5 +568,11 @@
     "statusPartlyRefunded": "Partly refunded",
     "note": "This receipt confirms a payment to your prepaid {brand} wallet. Credit on the wallet does not expire.",
     "notFound": "This receipt was not found."
+  },
+  "meter": {
+    "title": "Count this visit?",
+    "text": "Google Analytics would do the counting. It sets cookies and gets your IP address. The site works the same without it.",
+    "yes": "Yes, count it",
+    "no": "No, leave it out"
   }
 }

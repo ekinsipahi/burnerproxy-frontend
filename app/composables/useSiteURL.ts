@@ -12,10 +12,12 @@
  * Returns the same shape pages previously consumed from the request URL
  * (`origin`, `href`, `pathname`), so call sites only swapped the composable.
  */
+import { SITE } from '~/data/site'
+
 export function useSiteURL() {
   const config = useRuntimeConfig()
   const route = useRoute()
-  const origin = String(config.public.siteUrl || 'https://burnerproxy.com').replace(/\/+$/, '')
+  const origin = String(config.public.siteUrl || SITE.url).replace(/\/+$/, '')
   return {
     origin,
     pathname: route.path,

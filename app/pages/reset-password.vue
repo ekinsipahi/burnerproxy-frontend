@@ -13,7 +13,7 @@ const loading = ref(false)
 const done = ref(false)
 const error = ref('')
 
-useSeoMeta({ title: () => `${t('auth.resetTitle')} — ${t('brand')}`, robots: 'noindex, follow' })
+useSeoMeta({ title: () => `${t('auth.resetTitle')} | ${t('brand')}`, robots: 'noindex, follow' })
 
 async function submit() {
   error.value = ''
@@ -30,30 +30,18 @@ async function submit() {
 </script>
 
 <template>
-  <div class="container-x flex justify-center py-24">
-    <div class="card w-full max-w-md">
-      <h1 class="text-2xl font-bold text-fg">{{ t('auth.resetTitle') }}</h1>
-
-      <p v-if="!validLink" class="mt-6 text-sm text-red-400">{{ t('auth.resetInvalid') }}</p>
-
-      <p v-else-if="done" class="mt-6 rounded-xl border border-brand/30 bg-brand/10 p-4 text-sm text-brand">
-        {{ t('auth.resetDone') }}
-      </p>
-
-      <form v-else class="mt-6 space-y-4" @submit.prevent="submit">
-        <div>
-          <label class="text-sm text-muted">{{ t('auth.newPassword') }}</label>
-          <input v-model="password" type="password" required minlength="8" class="mt-1 w-full rounded-xl border border-line bg-bg px-4 py-3 text-fg outline-none focus:border-brand" />
-        </div>
-        <p v-if="error" class="text-sm text-red-400">{{ error }}</p>
-        <button type="submit" :disabled="loading" class="btn-primary w-full disabled:opacity-60">
-          {{ loading ? '…' : t('auth.resetCta') }}
-        </button>
-      </form>
-
-      <p class="mt-5 text-sm text-muted">
-        <NuxtLink :to="localePath('/login')" class="text-brand hover:underline">← {{ t('auth.backToLogin') }}</NuxtLink>
-      </p>
-    </div>
-  </div>
+  <AuthCard command="passwd" :title="t('auth.resetTitle')">
+    <p v-if="!validLink" role="alert" class="mt-6 text-red-600 dark:text-red-400">{{ t('auth.resetInvalid') }}</p>
+    <p v-else-if="done" role="status" class="mt-6 rounded-lg border-2 border-brand px-4 py-3.5 text-fg">{{ t('auth.resetDone') }}</p>
+    <form v-else class="mt-6 grid gap-4" @submit.prevent="submit">
+      <AuthField id="reset-password" v-model="password" :label="t('auth.newPassword')" type="password" autocomplete="new-password" required minlength="8" />
+      <p v-if="error" role="alert" class="text-[15px] text-red-600 dark:text-red-400">{{ error }}</p>
+      <button type="submit" :disabled="loading" class="btn-term min-h-[50px] w-full disabled:opacity-60">
+        {{ loading ? '…' : t('auth.resetCta') }}
+      </button>
+    </form>
+    <p class="mt-6 text-[15px]">
+      <NuxtLink :to="localePath('/login')" class="font-semibold text-brand underline underline-offset-2">{{ t('auth.backToLogin') }}</NuxtLink>
+    </p>
+  </AuthCard>
 </template>

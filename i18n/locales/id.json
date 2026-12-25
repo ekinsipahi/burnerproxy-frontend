@@ -564,5 +564,11 @@
     "statusPartlyRefunded": "Dikembalikan sebagian",
     "note": "Kwitansi ini mengonfirmasi pembayaran ke dompet prabayar {brand} Anda. Kredit di dompet tidak kedaluwarsa.",
     "notFound": "Kwitansi ini tidak ditemukan."
+  },
+  "meter": {
+    "title": "Catat kunjungan ini dalam statistik?",
+    "text": "Pencatatannya memakai Google Analytics, yang menyimpan cookie dan menerima alamat IP Anda. Situs tetap berfungsi sama tanpanya.",
+    "yes": "Ya, catat",
+    "no": "Tidak, jangan dicatat"
   }
 }

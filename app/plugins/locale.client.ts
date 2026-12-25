@@ -1,3 +1,5 @@
+import { SITE } from '~/data/site'
+
 /**
  * Client-side UI language. The server always renders English (see the i18n
  * block in nuxt.config.ts). After hydration we apply the visitor's saved choice
@@ -15,7 +17,7 @@ export default defineNuxtPlugin((nuxtApp) => {
     setLocale: (code: string) => Promise<void>
   }
   const router = useRouter()
-  const saved = useCookie<string | null>('burnerproxy_lang', { maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+  const saved = useCookie<string | null>(`${SITE.slug}_lang`, { maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
   const codes = () => i18n.locales.value.map(l => l.code)
 
   function fromBrowser(): string | null {
