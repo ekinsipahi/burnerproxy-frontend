@@ -7,7 +7,7 @@ const requestURL = useSiteURL()
 
 useSeoMeta({
   title: 'Proxy locations by country, with the IPs in each | BurnerProxy',
-  description: `Where a connection can leave from: ${COUNTRIES.length} of the ${FACTS.countries} countries by region, with the number of residential IPs in each. You choose the country per line, often the city too.`,
+  description: `Where a connection can leave from: ${COUNTRIES.length} of the ${FACTS.countries} countries by region, with the number of residential IPs in each. Pick the country, often the city too.`,
   ogTitle: `Proxy locations: exit from ${FACTS.countries} countries`,
   ogDescription: 'Countries by region, the largest first, with the number of residential IPs in each.',
   ogType: 'website',
