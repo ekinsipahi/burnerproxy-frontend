@@ -24,8 +24,8 @@ const words = [
 ]
 
 const around = [
-  { k: 'checkout', title: 'What a payment shows', body: 'You pay on the payment company’s page, not on ours. With crypto we get the amount, the coin and a reference. With a card the company sees your name and your card, and the number never reaches our servers. If a card is refused, we keep a code that stands for it, so that somebody with a stack of stolen cards is noticed.' },
-  { k: 'account', title: 'The small things', body: 'A display name if you set one, the language of your dashboard, the settings of your lines and the lists you saved, the link or campaign that brought you here, and when you last signed in.' },
+  { k: 'checkout', title: 'What a payment shows', body: 'You pay on the payment company’s page, not on ours. With crypto we get the amount, the coin and a reference. With a card the company sees your name and your card, and the number never reaches our servers. If a card is refused, we keep a code that stands for it, the IP and the email, so that somebody with a stack of stolen cards is noticed.' },
+  { k: 'account', title: 'The small things', body: 'A display name if you set one, the language of your dashboard, the settings of your lines and the lists you saved, the link, the campaign or the customer who brought you here, and when you last signed in. The Google button adds your name, the ID Google has for you and the address of your profile picture.' },
   { k: 'chat', title: 'Who reads the chat', body: 'An assistant answers first. It sees what you write and a short summary of your account: name, balance, top-ups, lines. A ticket goes to a person.' },
   { k: 'website', title: 'Counting visits', body: 'If we count visits to these pages, Google Analytics does it. In Europe it asks you first, and the link at the bottom of every page changes your answer.' },
 ]

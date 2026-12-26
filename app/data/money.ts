@@ -208,7 +208,7 @@ HOST:PORT:USER-2:PASS
   {
     slug: 'backconnect-proxies',
     title: 'Backconnect proxy: buy rotating proxies, not lists | BurnerProxy',
-    description: `Buy rotating proxies behind one backconnect address: home, mobile or server IPs in ${FACTS.countries} countries, a new exit with each connection. From ${from('datacenter')}.`,
+    description: `Buy rotating proxies behind one backconnect address: home IPs in ${FACTS.countries} countries, mobile or server IPs, a new exit with each connection. From ${from('datacenter')}.`,
     h1: 'Backconnect rotating proxy: your script stops carrying a list',
     lead: 'A backconnect proxy is an address that never changes, in front of a pool that always does. Your script keeps a single HOST:PORT. Behind it every connection gets its own way out: a home, a phone network or a server.',
     aside: 'diff',
@@ -263,13 +263,13 @@ HOST:PORT:USER-2:PASS
         steps: [
           'Give an email address and make up a password.',
           `Fill the wallet, with $${minCrypto} or more in crypto or $${minCard} or more by card. The first time you get ${bonus} extra.`,
-          `Pick a pool and open a line. It takes about 1 GB of credit, and $${minCrypto} is enough in all three. They share the wallet, so you can change your mind tomorrow.`,
+          `Pick a pool and open a line. It takes about 1 GB of credit, and $${minCrypto} is enough in all three. An open line keeps that gigabyte of credit set aside. If you change your mind tomorrow and the rest is too little for the next pool, delete the first line, and what it has not used is free again.`,
           'Copy the address. It is the only rotating proxy server you will have to type in, and it does not change when the exits do.',
         ],
         after: ['For a rotating proxy, buy traffic and not ports. Shops that let you buy rotating proxy servers in packs of ten count slots. This one counts bytes.'],
         spec: [
           ['behind it', 'homes, phones or servers, IPv4'],
-          ['where', `${FACTS.countries} countries, one setting`],
+          ['where', `${FACTS.countries} countries on home lines, fewer on mobile`],
           ['one IP', 'until the connection closes, or on hold'],
           ['speaks', 'HTTP, HTTPS, SOCKS5'],
           login,
@@ -480,7 +480,7 @@ HOST:PORT:USER-2:PASS
           'Job done? Delete the line. What is left in the wallet is still yours.',
         ],
         code: { file: 'request', body: API_OPEN },
-        after: ['The datacenter proxy API is the same one as for the other pools. You make the key in the dashboard, after your first top-up. If the wallet does not cover about 1 GB for the new line, the answer is a 402 and nothing is opened. [What else the API does](/#api)'],
+        after: ['The datacenter proxy API is the same one as for the other pools. You make the key in the dashboard, after your first top-up. The address that belongs in place of `$API` stands on the same page. If the wallet does not cover about 1 GB for the new line, the answer is a 402 and nothing is opened. [What else the API does](/#api)'],
         spec: [
           ['ips', 'hosting companies, IPv4'],
           ['where', 'by country, no choice of city'],
@@ -581,7 +581,7 @@ HOST:PORT:USER-2:PASS
           ['speaks', 'SOCKS5 and HTTP, one login'],
           ['carries', 'web traffic over TCP'],
           ['exits', 'homes, phones or servers, IPv4'],
-          ['where', `${FACTS.countries} countries`],
+          ['where', `${FACTS.countries} countries on home lines, fewer on mobile`],
           ['one IP', 'new per connection, or on hold'],
           ['billing', `per GB, from ${from('datacenter')}`],
           smallest,

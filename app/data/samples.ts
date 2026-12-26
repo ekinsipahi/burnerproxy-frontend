@@ -127,7 +127,8 @@ def fetch(url, tries=4):
                 return r
         except (requests.ConnectionError, requests.Timeout):
             pass                   # the exit went away: the next try gets another one
-        time.sleep(2 ** n)         # 1, 2, 4 seconds
+        if n < tries - 1:
+            time.sleep(2 ** n)     # 1, 2, 4 seconds
     raise RuntimeError(f"no answer from {url}")`
 
 export const PY_SOCKS = `# pip install "requests[socks]"

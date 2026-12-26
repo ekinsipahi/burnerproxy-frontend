@@ -39,7 +39,7 @@ const goodFor = {
 const faqs = [
   { q: 'How to buy proxy server access for a single day?', a: `Load the smallest amount, $${FACTS.minCrypto} in crypto, use it and leave. There is no month to cancel, and what is left over is still in the wallet when you come back.` },
   { q: 'Where can I buy proxies with a card?', a: `Here, from $${FACTS.minCard}. Step two offers a card next to the coins. The card page is run by Stripe, and it has a PayPal button wherever Stripe offers one.`, link: { to: '/crypto#card', label: 'What the card page asks for' } },
-  { q: 'Can I change the pool or the country later?', a: 'Yes. The country and the hold time belong to an entry, so you make a new entry and paste that one. Another pool is another line. Both lines draw on the same wallet.' },
+  { q: 'Can I change the pool or the country later?', a: 'Yes. The country and the hold time belong to an entry, so you make a new entry and paste that one. Another pool is another line. Both draw on the same wallet, and each open line keeps about 1 GB of credit set aside, so a second one needs that much on top.' },
   { q: 'What if my tool only takes a list?', a: 'Then build one. The dashboard writes up to 3,000 entries at once, one per line, in the order your tool reads. A list does not cost more than a single entry.' },
 ]
 

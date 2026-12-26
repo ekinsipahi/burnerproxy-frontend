@@ -407,7 +407,7 @@ useJsonLd(() => ({
     <section id="api" class="container-x band scroll-mt-20">
       <div class="grid max-w-3xl gap-[18px]">
         <h2 class="h-section">Proxy server API: lines, lists and usage from code</h2>
-        <p class="text-[19px] leading-[1.6] text-soft">The proxy API does the parts you would script: open a line, build a list, read the meter, close the line again. This is the proxy list API at work: three entries in the US that hold their IP for 30 minutes.</p>
+        <p class="text-[19px] leading-[1.6] text-soft">The proxy API does the parts you would script: open a line, build a list, read the meter, close the line again. This is the proxy list API at work on a residential line: three entries in the US that hold their IP for 30 minutes.</p>
       </div>
       <div class="mt-8 grid items-start gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
         <CodeBlock :code="API_LIST" lang="shell" title="request" />
@@ -417,7 +417,7 @@ useJsonLd(() => ({
         Set <code class="code-chip">session_mode</code> to <code class="code-chip">rotating</code> and the same call is a rotating
         proxy API: one entry is enough then, and every new connection through it gets another exit.
       </p>
-      <p class="mt-3 max-w-[70ch] text-[15px] text-muted">Up to 3,000 entries at once, 120 calls a minute. You can create a key after your first top-up.</p>
+      <p class="mt-3 max-w-[70ch] text-[15px] text-muted">API is the base address on the API page of your dashboard, KEY your key, LINE the id of the line. Up to 3,000 entries at once, 120 calls a minute. You can create a key after your first top-up.</p>
     </section>
 
     <!-- What we end up knowing -->

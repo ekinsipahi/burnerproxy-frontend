@@ -21,7 +21,7 @@ useSeoMeta({
 })
 
 const rules = [
-  { k: 'rate', title: 'Your largest single top-up sets the rate', body: 'Load more in one go and a gigabyte costs less. The rate counts for every gigabyte from then on, also after smaller top-ups.' },
+  { k: 'rate', title: 'Your largest single top-up sets the rate', body: 'Load more in one go and a gigabyte costs less. The rate counts for every gigabyte from then on, also after smaller top-ups. Once a single top-up was $1,000 or more, everything you have ever paid in counts together.' },
   { k: 'lock', title: 'It does not go back up', body: 'There is no month after which the rate resets, and no volume you have to keep up.' },
   { k: 'table', title: 'The whole table is in your dashboard', body: 'Here you see the lowest rate of each pool. After you sign up you see every step, for every pool, before you pay for anything.' },
   { k: 'credit', title: 'Credit stays until you use it', body: 'Nothing renews and nothing runs out at the end of a month.' },
@@ -58,7 +58,7 @@ const faqs = computed(() => [
   { q: 'Are there cheap premium proxies?', a: 'There are cheap proxies with that word in front. It has no definition, so ask a cheap proxy provider for the two things that have one: the price of a gigabyte and the kind of IP.' },
   { q: 'Is there a trial?', a: `No. The smallest way to test is a $${FACTS.minCrypto} top-up in crypto. Your first one gets ${FACTS.firstTopUpBonusPct}% on top, and unused credit does not expire.` },
   { q: 'What counts as a gigabyte?', a: 'Everything that goes through the line: pages, headers, pictures, and the tries that came back as an error. The dashboard shows what each line used on each day, and that amount times your rate leaves the wallet.' },
-  { q: 'How much credit opens a line?', a: `About 1 GB at your rate, in any pool. A $${FACTS.minCrypto} top-up covers that.` },
+  { q: 'How much credit opens a line?', a: `About 1 GB at your rate, in any pool. A $${FACTS.minCrypto} top-up covers that. Every open line keeps its own gigabyte set aside, so a second line needs about 1 GB of credit on top.` },
   { q: 'Do rotation, hold time or SOCKS5 cost extra?', a: 'No. The pool and your rate make the price of a gigabyte. How you use the line does not change it.' },
   { q: 'Do I get leftover credit back?', a: 'Credit you have not used is covered by the refund policy.', link: { to: '/refund-policy', label: 'When and how' } },
 ])
@@ -112,7 +112,7 @@ useJsonLd(() => ({
       <div class="container-x grid items-start gap-x-14 gap-y-10 py-16 md:py-20 lg:grid-cols-[0.8fr_1.2fr]">
         <div class="flex flex-col gap-4">
           <h2 class="h-section">How to buy cheap proxies cheaper</h2>
-          <p class="text-lg text-soft">One thing only: how much you load at once.</p>
+          <p class="text-lg text-soft">Up to $1,000 one thing counts: how much you load at once.</p>
         </div>
         <dl class="flex flex-col">
           <div v-for="r in rules" :key="r.k" class="grid gap-x-6 gap-y-1 border-t-2 border-line py-5 first:border-t-0 first:pt-0 sm:grid-cols-[5.5rem_minmax(0,1fr)]">

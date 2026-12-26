@@ -69,7 +69,7 @@ const errors: Fix[] = [
         <p>
           Inside the address, <code class="code-chip">@</code>, <code class="code-chip">:</code> and <code class="code-chip">/</code>
           already have a job, so a password that contains one has to be encoded: @ becomes %40, : becomes %3A, / becomes %2F. Forget
-          it, and curl takes the rest of the password for a port number.
+          it for @ or /, and curl takes a piece of the password for the host or the port.
         </p>
         <p>
           <code class="code-chip">-U</code> takes every sign as it is. The single quotes keep the shell away from
@@ -87,8 +87,8 @@ const errors: Fix[] = [
           proxy a bare IP.
         </p>
         <p>
-          HTTP and SOCKS5 are two different conversations. Use an entry that was built for SOCKS5: the same login on an HTTP port will
-          not answer.
+          HTTP and SOCKS5 are two different conversations. Use an entry that was built for SOCKS5. On residential and mobile lines it
+          has a port of its own, and the HTTP port does not answer to SOCKS5. On a datacenter line one port takes both.
         </p>
       </section>
 
