@@ -4,7 +4,8 @@ Public site and customer dashboard for BurnerProxy: rotating residential, mobile
 and datacenter proxies for people who point scripts, bots and browsers at a
 proxy. Paid per GB from a prepaid wallet. The public pages, the look and the copy
 are this shop's own; dashboard and reseller panel are shared code. It talks to a
-backend that serves several shops.
+backend that serves several shops. It runs as a Node server on Render, which
+releases every push to `main`.
 
 What has to be done on the day the domain exists is in [LAUNCH.md](LAUNCH.md).
 
@@ -14,7 +15,8 @@ What has to be done on the day the domain exists is in [LAUNCH.md](LAUNCH.md).
 npm install
 npm run dev      # http://localhost:3000
 npm run build    # production build
-npm test         # page list, crawl log, visit meter: Node 22.18 or newer, no packages needed
+npm start        # the built server, as Render starts it (PORT, HOST)
+npm test         # page list, server, visit meter: Node 22.18 or newer, no packages needed
 npm run test:builder   # the proxy builder of the dashboard, needs the packages
 ```
 
@@ -40,7 +42,9 @@ to `.env`; every name is explained there.
 | Sitemap, `llms.txt`; robots.txt and the manifest are static | `server/routes/`, `public/` |
 | The question before Google Analytics | `app/data/visit-meter.ts`, `app/composables/useVisitMeter.ts`, `app/components/VisitMeter.vue` |
 | Sign-in ids and the company line, asked for by the browser instead of printed into every page | `server/api/signin.get.ts`, `operator.get.ts` |
-| Crawler visits, reported to the admin that collects them | `netlify/edge-functions/crawl-log.js` |
+| How Render builds and starts the shop; the Node version | `render.yaml`, `.node-version` |
+| One kept copy per public page, Render's own name closed to Google, patient connections | `nuxt.config.ts`, `server/plugins/own-server.ts` |
+| Crawler visits, reported to the admin that collects them | `server/utils/crawl-log.ts`, `server/plugins/crawl-log.ts` |
 | Colours, type, classes of the public site | `app/assets/css/main.css`, `tailwind.config.js` |
 | Dashboard and reseller panel (shared code, 27 languages) | `app/pages/dashboard/`, `app/pages/reseller/`, `i18n/locales/` |
 

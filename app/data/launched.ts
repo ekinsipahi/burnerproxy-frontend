@@ -3,7 +3,7 @@
  *
  * The texts of nine wait in data/intl-pages/: fi, no, da, lt, lv, sk, hr, sl, sq.
  * To open one, add its code here, for example ['fi']. Its pages then answer,
- * are cached at the edge, stand in the sitemap, name each other as hreflang and
+ * are kept as one copy, stand in the sitemap, name each other as hreflang and
  * appear in the footer; nothing else has to be changed. Until then an address
  * like /fi/osta-proxy is a 404.
  *

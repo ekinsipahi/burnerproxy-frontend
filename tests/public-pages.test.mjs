@@ -69,11 +69,11 @@ assert.equal(JSON.parse(read('public/site.webmanifest')).name, SITE.name)
 const llms = (await serve('llms.txt')).body
 for (const path of every) assert.ok(llms.includes(`(${base}${path})`), `${path} is not in llms.txt`)
 
-// Each page is kept at the edge by name. Nothing behind a login is, and no address is sent with a noindex header
+// Each page is kept as one copy, by name. Nothing behind a login is, and no address is sent with a noindex header
 for (const path of [...every, '/llms.txt']) assert.equal(routeRules[path]?.swr, 3600, `${path} has no cache rule`)
-assert.deepEqual(sorted(Object.keys(routeRules)), sorted([...every, '/**', '/llms.txt', '/reset-password']))
-assert.equal(routeRules['/'].headers['Netlify-Vary'], 'query=offer')
-assert.deepEqual(sorted(Object.keys(routeRules['/**'].headers)), ['Content-Security-Policy', 'Permissions-Policy', 'Referrer-Policy', 'X-Frame-Options'])
+assert.deepEqual(sorted(Object.keys(routeRules)), sorted([...every, '/**', '/fonts/**', '/llms.txt', '/reset-password']))
+assert.deepEqual(routeRules['/'], { swr: 3600 })
+assert.deepEqual(sorted(Object.keys(routeRules['/**'].headers)), ['Content-Security-Policy', 'Permissions-Policy', 'Referrer-Policy', 'Strict-Transport-Security', 'X-Content-Type-Options', 'X-Frame-Options'])
 assert.ok(!/noindex/i.test(JSON.stringify(routeRules)))
 
 // Nor does a page say it itself: "noindex" stands in the sign-in pages and in the error page only

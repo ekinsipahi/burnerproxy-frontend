@@ -1,7 +1,8 @@
 # BurnerProxy: from a bought domain to a live shop
 
-The site is finished and passes the Netlify trial. It waits for a domain, a repository, a Netlify site and a few
-changes in the shared backend. Do the steps in this order: each one needs the one before it.
+The site is finished. It is released by Render and by nothing else: `render.yaml` holds the settings, a push to `main`
+is a release. It waits for a domain, a repository, the service on Render and a few changes in the shared backend. Do
+the steps in this order: each one needs the one before it.
 
 Backend file names and lines below are from commit `8c4ebbb`. Nothing was changed there.
 
@@ -14,40 +15,59 @@ Backend file names and lines below are from commit `8c4ebbb`. Nothing was change
 | May mails to BurnerProxy customers say BurnerProxy? | Today every customer mail goes out in the name of one other shop, with links to it | The first "new password" mail leads the customer to another shop |
 | Own Google project, own Turnstile widget, own Analytics property? | Google's sign-in window shows the name of the project. A shared Turnstile key can be seen in the page and ties the shops together | Google sign-in and Analytics stay off. Turnstile cannot wait, see step 6 |
 
-## 1. Domain and DNS
+## 1. Domain and Cloudflare
 
-1. Buy `burnerproxy.com`, with the owner's data hidden in the public register.
-2. Add these records where the DNS is kept:
+1. Buy `burnerproxy.com`, with the owner's data hidden in the public register, and add it to Cloudflare as a new site.
+2. SSL/TLS: "Full".
+3. The records. Each one starts as "DNS only" (grey cloud): Render makes its certificate only while it is grey.
 
-| Name | Type | Value |
-|---|---|---|
-| `@` | ALIAS, ANAME or flattened CNAME | `apex-loadbalancer.netlify.com` (only if none of the three is possible: A `75.2.60.5`) |
-| `www` | CNAME | `<name of the Netlify site>.netlify.app` |
-| `api` | CNAME | the `….onrender.com` name of the backend service |
-| `@` | TXT | the line Search Console gives in step 8 |
+| Name | Type | Value | When |
+|---|---|---|---|
+| `api` | CNAME | the `….onrender.com` name of the backend service | with step 5 |
+| `@` | CNAME (Cloudflare flattens it) | the `….onrender.com` name of this shop's service | with step 3 |
+| `www` | CNAME | the same | with step 3 |
+| `@` | TXT | the line Search Console gives | with step 8 |
 
-No AAAA record for `api`. If the shop gets a mail address of its own, the mail service names three more records
-(SPF, DKIM, DMARC).
+No AAAA records: Render has no IPv6. When Render shows a valid certificate for both names, switch `@` and `www` to
+"Proxied" (orange cloud).
+
+4. Security > Settings, filter "Bot traffic": the policies for AI crawlers and agents stay on "Allow", all three. Customers
+   come from the answers of AI assistants, and a blocked assistant cannot name the shop.
+5. If a mail address is printed on the site one day: switch "Email Address Obfuscation" off. It rewrites the page.
 
 ## 2. Repository
 
 A new private repository, then from this folder: `git remote add origin <address>` and `git push -u origin main`.
 Only `main`. The entry in `git stash` stays on the computer.
 
-## 3. Netlify site
+Before every push the trial has to end with "exit 0". It builds the shop with Render's commands, starts it with the
+memory of the small instance and walks every page:
+`bash seo-audits/denemeler/sira.sh bash seo-audits/render-denemesi.sh burnerproxy`.
 
-1. New site from that repository. Build command, folder and Node version come from `netlify.toml`.
-2. Set the variables of step 4 **before** the first build: some of them are compiled into the scripts.
-3. Domain management: add `burnerproxy.com` as the primary domain. Netlify adds `www` itself and sends it to the main
-   name. Wait for the certificate.
-4. Look at Deploys. If the account has no credits left, nothing is released, and nobody gets a message about it.
+## 3. Render
 
-## 4. Variables on Netlify (names only; `.env.example` explains each)
+1. New > Blueprint > this repository. Name, region, commands, health check and domain come from `render.yaml`. It asks
+   for one value, `NUXT_PUBLIC_TURNSTILE_SITE_KEY` (step 6).
+2. The first build takes a few minutes. Then the shop answers under its `….onrender.com` name.
+3. The service, Settings, Custom Domains: `burnerproxy.com` stands there already and `www` was added by Render, which
+   sends it to the main name. Set the records of step 1 and press Verify.
+4. When the domain opens the shop: same place, "Render Subdomain", Disabled. Until then the pages carry a "noindex"
+   under that name, so Google does not get to see the shop twice.
+5. **The plan.** `plan: free` costs nothing, but the shop falls asleep after 15 quiet minutes and needs about a minute to
+   wake up. No customer waits for that, and neither does Googlebot. Before step 8 and before the first customer, write
+   `plan: 0.5c-512mb` into `render.yaml` ($7 a month in December 2026) and push. Two domains of a small workspace are
+   free, each further one costs $0.25 a month.
+
+## 4. Variables on Render (names only; `.env.example` explains each)
+
+`render.yaml` sets the first two, asks for the third and lists `HOST`. The others are added under Environment when they
+exist. After every change: "Save, rebuild, and deploy", because some of them are compiled into the scripts. What stands
+in `render.yaml` is changed there, not in the dashboard.
 
 | Name | On day one | Without it |
 |---|---|---|
-| `NUXT_PUBLIC_SITE_URL` | yes | the built-in `https://burnerproxy.com` is used, which is right |
-| `NUXT_PUBLIC_API_BASE` | yes | the built-in `https://api.burnerproxy.com/api` is used: right if step 5 is done |
+| `NUXT_PUBLIC_SITE_URL` | in `render.yaml` | the built-in `https://burnerproxy.com` is used, which is right |
+| `NUXT_PUBLIC_API_BASE` | in `render.yaml` | the built-in `https://api.burnerproxy.com/api` is used: right if step 5 is done |
 | `NUXT_PUBLIC_TURNSTILE_SITE_KEY` | yes, if the backend checks | **nobody can sign up or sign in with a password** |
 | `NUXT_PUBLIC_GOOGLE_CLIENT_ID` | when step 7 is done | the Google button is not shown |
 | `NUXT_PUBLIC_SUPPORT_EMAIL`, `NUXT_PUBLIC_ABUSE_EMAIL` | when there is a mailbox | tickets only |
@@ -94,8 +114,8 @@ The backend knows one secret (`TURNSTILE_SECRET_KEY`), so all shops use the same
 
 1. A Google Cloud project of its own, with "BurnerProxy" as the app name on the consent screen, scopes email and profile.
 2. An OAuth client of the type "Web application" with the origins `https://burnerproxy.com` and `https://www.burnerproxy.com`.
-3. Its client id goes to Netlify (`NUXT_PUBLIC_GOOGLE_CLIENT_ID`) and into `GOOGLE_ALLOWED_CLIENT_IDS` on Render. That
-   variable replaces the built-in list, so the id the other shops use has to stand in it as well.
+3. Its client id goes to this shop's service (`NUXT_PUBLIC_GOOGLE_CLIENT_ID`) and into `GOOGLE_ALLOWED_CLIENT_IDS` of the
+   backend service. That variable replaces the built-in list, so the id the other shops use has to stand in it as well.
 
 ## 8. Search Console, Bing, Analytics, crawl log
 
@@ -105,7 +125,7 @@ The backend knows one secret (`TURNSTILE_SECRET_KEY`), so all shops use the same
    `/buy-socks5-proxies`, `/pricing`, `/crypto`, `/how-it-works` and `/locations`. Search Console takes about ten a day,
    so the three guides and `/what-we-keep` follow on the second.
 2. Bing Webmaster Tools: import from Search Console. The key file for IndexNow lies in `public/`.
-3. Analytics: a property of its own, its id to `NUXT_PUBLIC_GA_ID`, new build. Visitors in Europe are asked first, that is built in.
+3. Analytics: a property of its own, its id to `NUXT_PUBLIC_GA_ID`, "Save, rebuild, and deploy". Visitors in Europe are asked first, that is built in.
 4. Crawl log: the collecting admin knows three shops. Add `burnerproxy` in `sterr-agency`: `apps/crawl/views.py` (`SENDERS`),
    `apps/crawl/models.py` (`SITES`, with a migration if Django asks for one) and `apps/crawl/report.py` (`SITEMAPS`). Until then its answer is an error, and
    the pages do not notice.
@@ -123,6 +143,7 @@ The backend knows one secret (`TURNSTILE_SECRET_KEY`), so all shops use the same
    They were checked against the backend's code, not run.
 7. Dashboard, foot of the page: the company line stands there. The legal pages refer to it.
 8. `curl -sI -A crawl-log-test https://burnerproxy.com/ | grep -i x-crawl-log` answers `200`.
+9. "Your IP right now" on the site shows your own address and country, and with a phone on mobile data another one.
 
 ## What stays off, and where the switch is
 

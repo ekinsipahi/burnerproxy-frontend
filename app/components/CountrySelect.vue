@@ -54,7 +54,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onClickOutside))
       class="mt-1 flex w-full items-center gap-2 rounded-xl border border-line bg-bg px-3 py-3 text-left text-fg outline-none focus:border-brand"
       @click="toggle"
     >
-      <span v-if="selected" :class="`fi fi-${selected.code.toLowerCase()}`" class="shrink-0 rounded-[2px] shadow-sm" />
+      <FlagIcon v-if="selected" :code="selected.code" class="shrink-0 rounded-[2px] shadow-sm" />
       <span v-else class="shrink-0">🌐</span>
       <span class="flex-1 truncate">{{ selected ? `${selected.name} (${selected.code})` : (anyLabel || 'Any country') }}</span>
       <span class="shrink-0 text-muted transition" :class="open ? 'rotate-180' : ''">▾</span>
@@ -91,7 +91,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onClickOutside))
           :class="c.code === modelValue ? 'font-semibold text-brand' : 'text-fg'"
           @click="pick(c.code)"
         >
-          <span :class="`fi fi-${c.code.toLowerCase()}`" class="shrink-0 rounded-[2px] shadow-sm" />
+          <FlagIcon :code="c.code" class="shrink-0 rounded-[2px] shadow-sm" />
           <span class="flex-1 truncate">{{ c.name }}</span>
           <span class="shrink-0 text-xs text-muted">{{ c.code }}</span>
         </button>

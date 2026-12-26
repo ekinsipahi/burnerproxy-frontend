@@ -1,33 +1,36 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { fileURLToPath } from 'node:url'
 import { LAUNCHED_MARKETS } from './app/data/launched'
 import { PUBLIC_PAGES } from './app/data/pages'
 import { SITE } from './app/data/site'
 
-// Public pages are cached at the edge with stale-while-revalidate: the (Netlify
-// Function) SSR output is served from cache and refreshed in the background, so
-// crawlers and visitors never pay a cold function or backend round-trip. Every
-// public page is named (app/data/pages.ts), so dashboard, reseller and auth
-// pages are never matched and never cached. A launched language
-// (app/data/launched.ts) is cached by its '/<code>/**' prefix.
+// The server keeps a rendered public page in its memory and hands out that copy:
+// after an hour the next visitor still gets it at once, and a new one is made in
+// the background. So crawlers and visitors never wait for a render or for the
+// backend. Every public page is named (app/data/pages.ts), so dashboard, reseller
+// and auth pages are never matched and never kept. A launched language
+// (app/data/launched.ts) is kept by its '/<code>/**' prefix. Nothing in a public
+// page reads a query, cookie or account while it is rendered, so one copy is
+// right for every visitor; server/plugins/own-server.ts keeps it under the plain
+// address, and a restart begins with an empty memory.
 const SWR = { swr: 3600 } // fresh for 1h, then revalidate in the background
 type PublicRule = Partial<typeof SWR> & { headers?: Record<string, string> }
+const FOR_A_YEAR = { 'Cache-Control': 'public, max-age=31536000, immutable' }
 function publicSwrRules(): Record<string, PublicRule> {
   const rules: Record<string, PublicRule> = {}
   for (const path of [...Object.keys(PUBLIC_PAGES), '/llms.txt', ...LAUNCHED_MARKETS.map(m => `/${m}/**`)]) rules[path] = SWR
-  // The homepage (exact path only). Its server render reads no query, cookie or
-  // account state, so one copy is right for every visitor; the cache key is
-  // narrowed so a referral's ?utm_source=… or ?ref=… does not miss it
-  // (app/plugins/shared-copy.server.ts keeps that query out of the copy).
-  rules['/'] = { ...SWR, headers: { 'Netlify-Vary': 'query=offer' } }
+  // A changed font gets a new file name, so a browser may keep the one it has.
+  // (The files in /_nuxt/ carry this header already.)
+  rules['/fonts/**'] = { headers: FOR_A_YEAR }
   // Reached from the password mail with a one-time token in the address, which must not
   // travel on as "came from" when a link is opened in a new tab.
   rules['/reset-password'] = { headers: { 'Referrer-Policy': 'strict-origin' } }
   return rules
 }
 
-// Sent with every response: server-rendered pages get them from Nitro, static
-// files from the Netlify _headers file Nitro writes at build. Netlify already
-// adds HSTS and nosniff; these close what was missing.
+// Sent with every response, pages and files alike: the server that renders the
+// pages also hands out the files.
+//  - Browsers come back by https only, and take a file for what we say it is.
 //  - No other site may put ours in a frame (clickjacking). Frames WE embed
 //    (Turnstile, Google sign-in) are not affected.
 //  - The referrer rule is today's browser default, pinned.
@@ -37,6 +40,8 @@ function publicSwrRules(): Record<string, PublicRule> {
 // analytics and the inline JSON-LD would each need allow-listing, and one miss
 // breaks login or checkout.
 const SECURITY_HEADERS = {
+  'Strict-Transport-Security': 'max-age=31536000',
+  'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'SAMEORIGIN',
   'Content-Security-Policy': "frame-ancestors 'self'",
   'Referrer-Policy': 'strict-origin-when-cross-origin',
@@ -53,6 +58,15 @@ export default defineNuxtConfig({
   // Route rules merge: a page matched by '/**' and by its own rule gets both.
   routeRules: { '/**': { headers: SECURITY_HEADERS }, ...publicSwrRules() },
 
+  // A Node server of our own: Render starts it (render.yaml). Named here, so that
+  // no other host is guessed from its variables at build time.
+  nitro: {
+    preset: 'node-server',
+    // Flags are pictures at /flags/<code>.svg, fetched one by one (components/FlagIcon.vue).
+    // Emoji flags do not render on Windows at all.
+    publicAssets: [{ baseURL: '/flags', dir: fileURLToPath(new URL('./node_modules/flag-icons/flags/4x3', import.meta.url)), maxAge: 60 * 60 * 24 * 30 }],
+  },
+
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
 
@@ -63,10 +77,9 @@ export default defineNuxtConfig({
     '@nuxtjs/color-mode',
   ],
 
-  // Sentry is installed but not switched on: it crashed cold starts on Netlify.
+  // Sentry is installed but not switched on.
 
-  // flag-icons ships real SVG flags — emoji flags don't render on Windows at all.
-  css: ['~/assets/css/main.css', 'flag-icons/css/flag-icons.min.css'],
+  css: ['~/assets/css/main.css'],
 
   colorMode: {
     classSuffix: '',          // adds `dark` / `light` class (not `dark-mode`)
@@ -111,9 +124,9 @@ export default defineNuxtConfig({
 
   i18n: {
     // 27 UI languages (dashboard + site chrome). Strategy is no_prefix and the
-    // server ALWAYS renders English: public pages are SWR-cached at the edge by
-    // path only, so a server-picked locale would leak one visitor's language
-    // into the cached HTML that Googlebot gets. The visitor's language is
+    // server ALWAYS renders English: one rendered copy of a public page goes to
+    // everybody, so a server-picked locale would leak one visitor's language
+    // into the HTML that Googlebot gets. The visitor's language is
     // restored client-side (plugins/locale.client.ts). Pages written in another
     // language have addresses of their own: /<market>/<slug> (data/intl.ts).
     strategy: 'no_prefix',

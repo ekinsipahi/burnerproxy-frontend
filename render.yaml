@@ -1,0 +1,27 @@
+# How Render builds and runs this shop. In Render: New > Blueprint > this repository. It asks for the value marked
+# "sync: false" and starts the service. A push to main releases the next version.
+# The other variables are added in the dashboard when they exist (Environment). Render keeps those, but whatever stands
+# in this file wins over a change in the dashboard. Meaning of each name: .env.example. Before and after: LAUNCH.md.
+services:
+  - type: web
+    name: burnerproxy
+    runtime: node                 # version: .node-version
+    region: virginia              # cannot be changed later. Most buyers and Googlebot come from America
+    plan: free                    # sleeps after 15 quiet minutes. Before the first customer: 0.5c-512mb (always on)
+    branch: main
+    autoDeployTrigger: commit
+    buildCommand: npm ci && npm run build
+    startCommand: node .output/server/index.mjs
+    healthCheckPath: /robots.txt
+    maxShutdownDelaySeconds: 30
+    domains:                      # Render adds www by itself and sends it to this one
+      - burnerproxy.com
+    envVars:
+      - key: HOST                 # listen for Render, not for this machine only
+        value: 0.0.0.0
+      - key: NUXT_PUBLIC_SITE_URL
+        value: https://burnerproxy.com
+      - key: NUXT_PUBLIC_API_BASE # compiled into the scripts: a change needs "Save, rebuild, and deploy"
+        value: https://api.burnerproxy.com/api
+      - key: NUXT_PUBLIC_TURNSTILE_SITE_KEY
+        sync: false

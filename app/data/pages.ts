@@ -1,6 +1,6 @@
 /**
  * Every public English page by its address, with the day its text last changed.
- * Three readers: the edge cache rules (nuxt.config.ts), the sitemap
+ * Three readers: the cache rules (nuxt.config.ts), the sitemap
  * (server/routes/sitemap-list.xml.ts) and tests/public-pages.test.mjs, which
  * compares this list with the page files.
  * Move a date only when the text of that page changed: a date that is always

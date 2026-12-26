@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * Public header. Signed-in state is read after mount only: public pages are
- * served from an edge cache rendered without cookies, so the server and the
+ * one shared copy, rendered without cookies, so the server and the
  * first client render must both show the signed-out links.
  */
 import { GUIDES } from '~/data/guides'

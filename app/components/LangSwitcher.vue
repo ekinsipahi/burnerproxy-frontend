@@ -34,7 +34,7 @@ const flagOf = (code: string) => FLAG[code] ?? code
 <template>
   <div class="relative">
     <button class="btn-ghost flex items-center gap-2 px-3 py-2 text-sm" @click="open = !open">
-      <span v-if="current" :class="`fi fi-${flagOf(current.code)}`" class="rounded-[2px] shadow-sm" />
+      <FlagIcon v-if="current" :code="flagOf(current.code)" class="rounded-[2px] shadow-sm" />
       <!-- the flag is enough on a phone; the name stays for screen readers -->
       <span class="sr-only sm:not-sr-only">{{ current?.name ?? locale }}</span>
       <span class="text-xs opacity-60">▾</span>
@@ -47,7 +47,7 @@ const flagOf = (code: string) => FLAG[code] ?? code
         :class="{ 'text-brand': l.code === locale }"
         @click="choose(l.code)"
       >
-        <span :class="`fi fi-${flagOf(l.code)}`" class="shrink-0 rounded-[2px] shadow-sm" />
+        <FlagIcon :code="flagOf(l.code)" class="shrink-0 rounded-[2px] shadow-sm" />
         {{ l.name }}
       </button>
     </div>
