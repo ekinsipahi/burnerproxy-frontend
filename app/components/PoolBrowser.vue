@@ -4,14 +4,14 @@
  * for on the right. Public pages show the "from" price only; the full rate
  * table by top-up size lives in the dashboard (owner's decision).
  */
+import { productOf } from '~/data/products'
 import { POOLS, usd, type PoolSlug } from '~/data/site'
-import { MONEY_PAGES } from '~/data/money'
 
 const localePath = useLocalePath()
 const { floor } = usePricing()
 const picked = ref<PoolSlug>('residential')
 const pool = computed(() => POOLS.find(p => p.slug === picked.value)!)
-const page = computed(() => MONEY_PAGES.find(m => m.pool === picked.value))
+const page = computed(() => productOf(picked.value))
 </script>
 
 <template>
@@ -48,7 +48,7 @@ const page = computed(() => MONEY_PAGES.find(m => m.pool === picked.value))
       </dl>
       <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
         <NuxtLink :to="localePath('/register')" class="btn-term !text-[13px]">Open a {{ pool.slug }} line</NuxtLink>
-        <NuxtLink v-if="page" :to="localePath(`/${page.slug}`)" class="font-term text-sm text-brand underline underline-offset-4">More about {{ pool.name.toLowerCase() }} proxies</NuxtLink>
+        <NuxtLink :to="localePath(`/${page.slug}`)" class="font-term text-sm text-brand underline underline-offset-4">Read on: {{ page.name }}</NuxtLink>
       </div>
     </div>
   </div>

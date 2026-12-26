@@ -5,7 +5,7 @@ const localePath = useLocalePath()
 
 useSeoMeta({
   title: 'Terms of service: the contract in plain words | BurnerProxy',
-  description: 'Who the contract is with, what you pay for, what an account may not do, how far our liability goes, and how either side ends it.',
+  description: 'The contract behind a BurnerProxy account: who it is with, what you pay for, what you may not do, how far our liability goes, and how either side ends it.',
   ogTitle: 'BurnerProxy terms of service',
   ogDescription: 'The contract between you and BurnerProxy, in plain words.',
   ogType: 'article',

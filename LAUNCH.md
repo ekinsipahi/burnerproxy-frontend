@@ -100,7 +100,10 @@ The backend knows one secret (`TURNSTILE_SECRET_KEY`), so all shops use the same
 ## 8. Search Console, Bing, Analytics, crawl log
 
 1. Search Console: a new property of the type "Domain", confirmed with the TXT record. Send the sitemap
-   `https://burnerproxy.com/sitemap.xml`. Ask for indexing of `/`, the three pool pages and the three guides.
+   `https://burnerproxy.com/sitemap.xml`. Ask for indexing on the first day of the ten pages people buy from: `/`,
+   `/rotating-residential-proxies`, `/backconnect-proxies`, `/4g-mobile-proxies`, `/rotating-datacenter-proxies`,
+   `/buy-socks5-proxies`, `/pricing`, `/crypto`, `/how-it-works` and `/locations`. Search Console takes about ten a day,
+   so the three guides and `/what-we-keep` follow on the second.
 2. Bing Webmaster Tools: import from Search Console. The key file for IndexNow lies in `public/`.
 3. Analytics: a property of its own, its id to `NUXT_PUBLIC_GA_ID`, new build. Visitors in Europe are asked first, that is built in.
 4. Crawl log: the collecting admin knows three shops. Add `burnerproxy` in `sterr-agency`: `apps/crawl/views.py` (`SENDERS`),
@@ -109,12 +112,15 @@ The backend knows one secret (`TURNSTILE_SECRET_KEY`), so all shops use the same
 
 ## 9. Try it, in this order
 
-1. `python3 …/seo-audits/denemeler/haritalar.py burnerproxy`: 17 pages, no problems.
+1. `python3 …/seo-audits/denemeler/haritalar.py burnerproxy`: 19 pages, no problems.
 2. `https://www.burnerproxy.com/pricing` ends at the address without www, `/fi/osta-proxy` and `/locations/germany` answer 404.
 3. Sign up with a fresh address, sign out, ask for a new password, follow the link in the mail. It has to lead back here.
 4. Top up $5 in crypto and $15 by card. Both have to come back to `burnerproxy.com/dashboard/balance`.
 5. Open a line in each pool and send one request through it: `curl -x http://USER:PASS@HOST:PORT https://ifconfig.me/ip`.
-6. Make an API key and run the calls of the home page with it. They were checked against the backend's code, not run.
+   Look at the countries in the list builder of the mobile line: the ones with a * on `/locations` have to be missing there
+   (`HOMES_ONLY` in `app/pages/locations/index.vue`).
+6. Make an API key and run the two calls printed on the site with it (`API_OPEN` and `API_LIST` in `app/data/samples.ts`).
+   They were checked against the backend's code, not run.
 7. Dashboard, foot of the page: the company line stands there. The legal pages refer to it.
 8. `curl -sI -A crawl-log-test https://burnerproxy.com/ | grep -i x-crawl-log` answers `200`.
 

@@ -2,7 +2,7 @@
 const localePath = useLocalePath()
 
 useSeoMeta({
-  title: 'Refund policy: unused credit, within 14 days | BurnerProxy',
+  title: 'Refunds: getting money back out of the wallet | BurnerProxy',
   description: 'You can ask for unused credit back up to 14 days after a top-up. Used gigabytes stay used. What counts, what is taken off, and how to ask.',
   ogTitle: 'BurnerProxy refund policy',
   ogDescription: 'You can ask for unused credit back up to 14 days after a top-up. Used gigabytes stay used.',

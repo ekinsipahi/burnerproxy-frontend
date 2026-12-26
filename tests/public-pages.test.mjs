@@ -25,6 +25,7 @@ const { INTL_PAGES } = await import('../app/data/intl.ts')
 const { LAUNCHED_MARKETS } = await import('../app/data/launched.ts')
 const { MONEY_PAGES } = await import('../app/data/money.ts')
 const { PUBLIC_PAGES } = await import('../app/data/pages.ts')
+const { PRODUCTS } = await import('../app/data/products.ts')
 const { SITE } = await import('../app/data/site.ts')
 const { routeRules } = (await import('../nuxt.config.ts')).default
 const serve = async (route) => { const event = {}; return { body: (await import(`../server/routes/${route}.ts`)).default(event), type: event['Content-Type'] } }
@@ -33,7 +34,7 @@ const read = file => fs.readFileSync(file, 'utf8')
 const code = file => read(file).replace(/(^|\s)\/\/.*$/gm, '$1').replace(/\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->/g, '') // without the comments
 const files = (folder, ending) => fs.readdirSync(folder, { recursive: true }).map(name => `${folder}/${name}`.replaceAll('\\', '/')).filter(name => ending.test(name))
 
-// One list, one page file for each address: the page files that are not sign-in pages, and the pool pages
+// One list, one page file for each address: the page files that are not sign-in pages, and the product pages
 const SIGN_IN = ['login', 'register', 'forgot-password', 'reset-password']
 const single = fs.readdirSync('app/pages').filter(name => name.endsWith('.vue') && !name.startsWith('[')).map(name => name.slice(0, -4)).filter(name => !SIGN_IN.includes(name))
 const every = Object.keys(PUBLIC_PAGES)
@@ -41,6 +42,10 @@ const fileOf = { '/locations': 'app/pages/locations/index.vue', ...Object.fromEn
 assert.deepEqual(sorted(every), sorted([...Object.keys(fileOf), ...MONEY_PAGES.map(m => `/${m.slug}`)]), 'data/pages.ts and the page files name the same pages')
 const today = new Date().toISOString().slice(0, 10)
 for (const [path, day] of Object.entries(PUBLIC_PAGES)) assert.ok(/^20\d\d-[01]\d-[0-3]\d$/.test(day) && day <= today, `${path}: ${day}`)
+
+// The product pages stand in two files: their text in money.ts, their name, menu row and pools in products.ts, which every page loads
+assert.deepEqual(PRODUCTS.map(p => p.slug), MONEY_PAGES.map(m => m.slug), 'products.ts and money.ts name the same pages in the same order')
+for (const m of MONEY_PAGES) if (m.pool) assert.deepEqual(PRODUCTS.find(p => p.slug === m.slug).pools, [m.pool], `/${m.slug} stands for one pool`)
 
 // A country has no page of its own: the only file below /locations answers 404
 assert.deepEqual(sorted(fs.readdirSync('app/pages/locations')), ['[country].vue', 'index.vue'])
@@ -75,9 +80,10 @@ assert.ok(!/noindex/i.test(JSON.stringify(routeRules)))
 const sources = files('app', /\.(vue|ts)$/)
 assert.deepEqual(sorted(sources.filter(file => /noindex/i.test(code(file)))), sorted(['app/error.vue', ...SIGN_IN.map(name => `app/pages/${name}.vue`)]))
 
-// Every page is one click away from every other: header or footer names it
-const frame = code('app/components/SiteHeader.vue') + code('app/components/SiteFooter.vue')
-const linked = new Set(['/', ...GUIDES.map(g => g.to), ...MONEY_PAGES.map(m => `/${m.slug}`), ...[...frame.matchAll(/'(\/[a-z0-9-]*)'/g)].map(([, path]) => path)])
+// Every page is one click away from every other: header or footer names it, and both carry all the product pages
+const frames = ['app/components/SiteHeader.vue', 'app/components/SiteFooter.vue'].map(code), frame = frames.join('\n')
+for (const source of frames) assert.match(source, /\bin PRODUCTS\b|\bPRODUCTS\.map\(/, 'header and footer list the product pages')
+const linked = new Set(['/', ...GUIDES.map(g => g.to), ...PRODUCTS.map(p => `/${p.slug}`), ...[...frame.matchAll(/'(\/[a-z0-9-]*)'/g)].map(([, path]) => path)])
 assert.deepEqual(every.filter(path => !linked.has(path)), [], 'pages that neither header nor footer links')
 
 // Titles, descriptions and headings: each page has them, no two pages share one
@@ -105,15 +111,21 @@ const OTHERS = /ipsterr|proxysterr|maskaproxy|qualproxy|proxypal/i
 for (const file of [...sources, ...files('server', /\.ts$/), ...files('i18n', /\.json$/), 'nuxt.config.ts', 'public/robots.txt', 'public/site.webmanifest']) {
   assert.ok(!OTHERS.test(read(file)), `${file} names another shop`)
 }
-const PROMISES = /\b(guaranteed?|undetectable|unblockable|never blocked|ban[- ]proof|zero[- ]logs?|uptime|24\/7|clean ips?|unlimited|fastest|cheapest)\b/i
+const PROMISES = /\b(guaranteed?|undetectable|unblockable|never blocked|ban[- ]proof|zero[- ]logs?|uptime|24\/7|clean ips?)\b/i
+// Words buyers type. A page may ask about them and answer; it may not say them of this shop, and "unlimited" has its no close by
+const OURSELVES = /\b(we|our|ours|burnerproxy)\b[^.?!]{0,60}\b(unlimited|unmetered|cheapest|fastest|best)\b/i
+const SAYS_NO = /\b(not|no|never|nobody|nothing|without|limits?|slows?)\b/i
 const components = fs.readdirSync('app/components').map(name => name.slice(0, -4))
 const publicText = ['app/pages/[slug].vue', ...Object.values(fileOf), ...SIGN_IN.map(name => `app/pages/${name}.vue`), 'app/layouts/default.vue', 'app/app.vue', 'app/error.vue']
 for (const file of publicText) { // grows while it is read: a page brings its components, and those bring theirs
   for (const name of components) if (new RegExp(`<(Lazy)?${name}[ />\\n]`).test(read(file)) && !publicText.includes(`app/components/${name}.vue`)) publicText.push(`app/components/${name}.vue`)
 }
-publicText.push('app/data/money.ts', 'app/data/samples.ts', 'app/data/site.ts', 'app/data/guides.ts', 'server/routes/llms.txt.ts')
+publicText.push('app/data/money.ts', 'app/data/products.ts', 'app/data/samples.ts', 'app/data/site.ts', 'app/data/guides.ts', 'server/routes/llms.txt.ts')
 for (const file of publicText) {
   assert.ok(!PROMISES.test(code(file)), `${file}: ${code(file).match(PROMISES)?.[0]}`)
+  assert.ok(!OURSELVES.test(code(file)), `${file}: ${code(file).match(OURSELVES)?.[0]}`)
+  const lines = code(file).split('\n')
+  lines.forEach((line, i) => assert.ok(!/\b(unlimited|unmetered)\b/i.test(line) || SAYS_NO.test(lines.slice(i, i + 4).join(' ')), `${file} says "unlimited" and leaves it at that: ${line.trim()}`))
   assert.ok(!code(file).includes('—'), `${file} has an em dash`)
   assert.ok(!/HOST["']?[:,] ?["']?\d/.test(code(file)), `${file} prints a port of the gateway, write PORT`)
 }

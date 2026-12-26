@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { GUIDES } from '~/data/guides'
 import { INTL_MARKETS } from '~/data/intl-markets'
+import { PRODUCTS } from '~/data/products'
 import { SITE } from '~/data/site'
 
 const localePath = useLocalePath()
@@ -13,9 +14,7 @@ const groups: Array<{ title: string; links: Array<{ to: string; label: string }>
   {
     title: 'Proxies',
     links: [
-      { to: '/residential-proxies', label: 'Residential' },
-      { to: '/mobile-proxies', label: 'Mobile 4G/5G' },
-      { to: '/datacenter-proxies', label: 'Datacenter' },
+      ...PRODUCTS.map(p => ({ to: `/${p.slug}`, label: p.name })),
       { to: '/locations', label: 'Countries' },
       { to: '/pricing', label: 'Pricing' },
     ],
@@ -50,7 +49,7 @@ const legal = [
 
 <template>
   <footer lang="en" dir="ltr" class="border-t-2 border-line bg-surface">
-    <div class="container-x grid grid-cols-2 gap-x-8 gap-y-11 py-14 md:grid-cols-4 lg:grid-cols-[1.5fr_0.8fr_1.2fr_0.9fr_0.9fr] lg:gap-x-12">
+    <div class="container-x grid grid-cols-2 gap-x-8 gap-y-11 py-14 md:grid-cols-4 lg:grid-cols-[1.4fr_1.32fr_1.05fr_0.83fr_0.75fr] lg:gap-x-12">
       <div class="col-span-full flex max-w-sm flex-col gap-4 lg:col-span-1">
         <NuxtLink :to="localePath('/')" class="flex items-center gap-3" :aria-label="`${SITE.name} home`">
           <LogoMark :size="44" />

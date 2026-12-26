@@ -230,9 +230,9 @@ export const INTL_MARKETS: IntlMarket[] = WRITTEN_MARKETS.filter(m => LAUNCHED_M
 /** English page each group maps to (x-default); a group without one has no English twin. */
 export const GROUP_EN: Record<string, string> = {
   home: '/',
-  residential: '/residential-proxies',
-  mobile: '/mobile-proxies',
-  datacenter: '/datacenter-proxies',
+  residential: '/rotating-residential-proxies',
+  mobile: '/4g-mobile-proxies',
+  datacenter: '/rotating-datacenter-proxies',
 }
 
 export function findMarket(code: string): IntlMarket | undefined {

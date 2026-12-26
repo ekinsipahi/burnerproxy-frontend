@@ -3,7 +3,7 @@ const localePath = useLocalePath()
 
 useSeoMeta({
   title: 'Acceptable use: what may not run through a line | BurnerProxy',
-  description: 'Bots, scripts and scrapers are welcome. Fraud, attacks, spam and anything unlawful are not. What we do about abuse and how to report it.',
+  description: 'Bots, scripts and scrapers are welcome. Fraud, attacks, spam and anything unlawful are not. What BurnerProxy does about abuse, and how to report it.',
   ogTitle: 'BurnerProxy acceptable use policy',
   ogDescription: 'Bots are welcome, harm is not. The list, what we do about it, and how to report abuse.',
   ogType: 'article',

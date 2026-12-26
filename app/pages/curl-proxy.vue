@@ -5,7 +5,7 @@ import { CHECKED, CURL_CHECK, CURL_ENV, CURL_EXITS, CURL_FILE, CURL_FILE_USE, CU
 import { FACTS } from '~/data/site'
 
 const localePath = useLocalePath()
-const description = 'How to send curl through a proxy: the -x flag, a login with odd signs in it, SOCKS5 and who looks the name up, settings from a file, and what each error code means.'
+const description = 'How to send curl through a proxy: the -x flag, a login with odd signs, SOCKS5 and who looks the name up, settings from a file, and what each error code means.'
 useSeoMeta({
   title: 'curl proxy: the flags that matter and what breaks | BurnerProxy',
   description,

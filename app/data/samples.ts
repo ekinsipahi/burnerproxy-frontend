@@ -5,6 +5,7 @@
  * CHECKED with the versions named there; after a change, run it again and move
  * the day. Two pieces were not run: the API calls (they need an account) and
  * the Android line, which is the form Google's emulator documentation gives.
+ * What the product pages added a day later has its own day, CHECKED_POOLS.
  */
 export const CHECKED = {
   day: '25 December 2026',
@@ -295,7 +296,91 @@ async def main():
 
 asyncio.run(main())`
 
-/* ---- The pool pages ---- */
+/* ---- The product pages ---- */
+
+/**
+ * ROTATOR, EXITS, TWO_PASS, SSH_SOCKS, SOCKS_CHECK and the table in SocksTools.vue
+ * were run on this day against a test proxy on one computer: with a
+ * login, a new exit for each connection, and a site that refuses some of them.
+ */
+export const CHECKED_POOLS = { day: '26 December 2026', iso: '2026-12-26' } as const
+
+/**
+ * The same script before and after, as a diff: ' ' stays, '-' goes, '+' is new.
+ * The lines without '+' are a script that runs, and so are the lines without '-'.
+ * Lines stay under 40 signs and are indented with tabs, so that RotatorDiff.vue can fit them on a phone.
+ */
+export const ROTATOR: ReadonlyArray<readonly [' ' | '-' | '+', string]> = [
+  [' ', 'import requests'],
+  ['-', 'from itertools import cycle'],
+  [' ', ''],
+  ['-', 'pool = open("list.txt").read().split()'],
+  ['-', 'ring, dead = cycle(pool), set()'],
+  ['+', 'proxy = "http://USER:PASS@HOST:PORT"'],
+  [' ', ''],
+  [' ', 'def get(url):'],
+  ['-', '\tfor proxy in ring:'],
+  ['-', '\t\tif len(dead) == len(pool):'],
+  ['-', '\t\t\traise SystemExit("all dead")'],
+  ['-', '\t\tif proxy in dead:'],
+  ['-', '\t\t\tcontinue'],
+  ['+', '\tfor attempt in range(3):'],
+  [' ', '\t\tway = {"http": proxy,'],
+  [' ', '\t\t\t"https": proxy}'],
+  [' ', '\t\ttry:'],
+  [' ', '\t\t\treturn requests.get('],
+  [' ', '\t\t\t\turl, proxies=way, timeout=20)'],
+  [' ', '\t\texcept requests.RequestException:'],
+  ['-', '\t\t\tdead.add(proxy)'],
+  ['+', '\t\t\tpass  # next try, another exit'],
+  ['+', '\traise SystemExit("no exit answered")'],
+]
+
+/** Thirty connections, counted by exit IP. */
+export const EXITS = `for i in $(seq 30); do
+  curl -sS -w '\\n' -x http://USER:PASS@HOST:PORT \\
+    https://ifconfig.me/ip
+done | sort | uniq -c | sort -rn`
+
+/** Every page over server IPs first, then the refused ones over home lines. */
+export const TWO_PASS = `import requests
+
+SERVERS = "http://USER:PASS@HOST:PORT"       # a datacenter line
+HOMES = "http://USER2:PASS2@HOST2:PORT2"     # a residential line
+
+def load(url, line):
+    proxies = {"http": line, "https": line}
+    return requests.get(url, proxies=proxies, timeout=30)
+
+pages, refused = {}, []
+
+for url in open("urls.txt").read().split():
+    r = load(url, SERVERS)
+    if r.ok:
+        pages[url] = r.text
+    elif r.status_code in (403, 429):
+        refused.append(url)
+
+for url in refused:  # only these go over home lines
+    r = load(url, HOMES)
+    if r.ok:
+        pages[url] = r.text
+
+print(len(pages), "loaded,", len(refused), "asked twice")`
+
+export const SSH_SOCKS = `# a SOCKS5 port on your computer, the exit is your server
+ssh -N -D 1080 you@your-server
+
+# in a second terminal
+curl -x socks5h://127.0.0.1:1080 https://ifconfig.me/ip`
+
+/** Two commands, and in the last line what curl says when the server refuses the login. */
+export const SOCKS_CHECK = `# the right login prints the exit IP
+curl -x socks5h://USER:PASS@HOST:PORT https://ifconfig.me/ip
+
+# a wrong password must not
+curl -x socks5h://USER:WRONG@HOST:PORT https://ifconfig.me/ip
+# curl: (97) User was rejected by the SOCKS5 server (1 1).`
 
 /** Twenty answers, counted: is this pool enough for this site? */
 export const TALLY = `for i in $(seq 20); do

@@ -5,7 +5,8 @@
  * found and selected without any script. A terminal in both themes.
  */
 type Lang = 'python' | 'js' | 'shell' | 'json' | 'output'
-const props = withDefaults(defineProps<{ code: string; lang?: Lang; title?: string }>(), { lang: 'python', title: '' })
+/** `wrap`: on a phone a long line breaks instead of running out of the box. For text to read, not for code to copy. */
+const props = withDefaults(defineProps<{ code: string; lang?: Lang; title?: string; wrap?: boolean }>(), { lang: 'python', title: '', wrap: false })
 
 const QUOTED = String.raw`"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'`
 const COLOURED: Record<Lang, RegExp | null> = {
@@ -52,7 +53,7 @@ onBeforeUnmount(() => clearTimeout(timer))
         <span aria-live="polite">{{ label }}</span>
       </button>
     </figcaption>
-    <pre class="cb-code" :class="{ 'cb-output': props.lang === 'output' }" tabindex="0"><code><template v-for="(p, i) in parts" :key="i"><span v-if="p.kind" :class="p.kind">{{ p.text }}</span><template v-else>{{ p.text }}</template></template></code></pre>
+    <pre class="cb-code" :class="{ 'cb-output': props.lang === 'output', 'cb-wrap': props.wrap }" tabindex="0"><code><template v-for="(p, i) in parts" :key="i"><span v-if="p.kind" :class="p.kind">{{ p.text }}</span><template v-else>{{ p.text }}</template></template></code></pre>
   </figure>
 </template>
 
@@ -78,6 +79,7 @@ onBeforeUnmount(() => clearTimeout(timer))
 }
 .cb-code code { font: inherit; }
 .cb-output { color: #D2C9B6; }
+@media (max-width: 639px) { .cb-wrap { white-space: pre-wrap; overflow-wrap: anywhere; } }
 .cb-string { color: #FFB000; }
 .cb-comment { color: #A89F8B; }
 .cb-code:focus-visible { outline: 2px solid #FFB000; outline-offset: -2px; }

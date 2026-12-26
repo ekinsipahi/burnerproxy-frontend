@@ -30,7 +30,8 @@ to `.env`; every name is explained there.
 | Every public page with the day its text last changed. Cache rules, sitemap, legal pages and the test read it | `app/data/pages.ts` |
 | "From" prices from the API, with the static fallback | `app/composables/usePricing.ts` |
 | Home, pricing, how it works, records, crypto, contact, countries | `app/pages/*.vue`, `app/pages/locations/index.vue` |
-| The three pool pages | `app/data/money.ts`, `app/pages/[slug].vue` |
+| The five product pages | `app/data/money.ts`, `app/pages/[slug].vue` |
+| Their names, menu rows and pools, for menu, footer, home, 404 page and `llms.txt` | `app/data/products.ts` |
 | The three guides and their frame | `app/pages/curl-proxy.vue`, `python-proxy.vue`, `407-proxy-authentication-required.vue`, `app/components/GuideShell.vue` |
 | Every code sample, and the day it was last run | `app/data/samples.ts` |
 | Legal pages and their frame | `app/pages/*-policy.vue`, `terms-of-service.vue`, `app/components/LegalShell.vue` |
@@ -53,6 +54,7 @@ to `.env`; every name is explained there.
 - Public pages show "from" prices, always from the constants, written like `$0.99`.
 - Write `HOST:PORT`, never a gateway's name.
 - One search, one page. No page per country, city or language made from a template.
+- Words buyers type, like best, cheapest or unlimited: ask and answer them. Never say them of this shop; the page test looks.
 - A code sample goes into `samples.ts` and is run before it is printed.
 - Changed the text of a page? Move its date in `app/data/pages.ts`. Do not touch the others.
 - Something new is stored about a customer? Then `KEPT` in `site.ts`, `/what-we-keep`

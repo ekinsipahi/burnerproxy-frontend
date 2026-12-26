@@ -1,10 +1,12 @@
 <script setup lang="ts">
 /**
- * Home: the private and backconnect proxy page of this shop, for people who
- * point scripts, bots and browsers at a proxy. The three guides and the pool
- * pages go deeper into their own subject; here each gets a few lines and a link.
+ * Home: the private proxy service page of this shop, and the first stop for
+ * somebody who typed "buy proxy" or "proxy provider": what is sold, what it
+ * costs, how to buy, what is not sold, how to judge a shop. The product pages
+ * and the guides go deeper into their own subject; here each gets a few lines
+ * and a link.
  */
-import { MONEY_PAGES } from '~/data/money'
+import { PRODUCTS, productOf } from '~/data/products'
 import { API_LIST, API_LIST_ANSWER } from '~/data/samples'
 import { COINS, FACTS, KEPT, NOT_KEPT, POOLS, usd } from '~/data/site'
 
@@ -14,13 +16,40 @@ await useIntlAlternates('home')
 const lowest = computed(() => usd(Math.min(...POOLS.map(p => floor(p.slug)))))
 
 useSeoMeta({
-  title: 'Private proxy service: your login, burner IPs | BurnerProxy',
-  description: () => `Private proxy service for bots and scripts. The login is yours alone, the ${FACTS.pool} exit IPs are shared and change with every new connection. From ${lowest.value}/GB.`,
+  title: 'Private proxy service: buy proxies, burn the IPs | BurnerProxy',
+  description: () => `Buy proxies by the gigabyte: the login is private, the exit IPs are shared and change with every new connection. Home, phone and server IPs from ${lowest.value}/GB.`,
   ogTitle: 'Private proxy service: the login is yours, the IPs are burners',
   ogDescription: () => `One address and one login in your script, ${FACTS.pool} exit IPs behind it. Pay by the gigabyte, from ${lowest.value}.`,
   ogType: 'website',
 })
 
+/* What is sold, with the page of each pool */
+const about = {
+  residential: 'IPs on home internet lines. A site sees a household.',
+  mobile: 'IPs of phone carriers, for apps and social platforms.',
+  datacenter: 'Server IPs, and a site that looks can tell. The lowest rate of the three, made for big jobs.',
+}
+const prices = POOLS.map(p => ({ ...p, page: productOf(p.slug), about: about[p.slug] }))
+const [backconnect, socks] = ['backconnect-proxies', 'buy-socks5-proxies'].map(s => PRODUCTS.find(p => p.slug === s)!)
+
+const steps: Array<[string, string]> = [
+  ['An email', 'It opens the account. No ID, no phone number.'],
+  ['A top-up', `$${FACTS.minCrypto} is enough in crypto, a card starts at $${FACTS.minCard}. Even the smallest one is at least a gigabyte, in every pool.`],
+  ['A line', 'Residential, mobile or datacenter, a country, and whether the IP changes or stays for a while.'],
+  ['Four strings', 'HOST, PORT, username, password. Paste them wherever a tool asks for a proxy. They work from any machine, there is no IP to register first.'],
+]
+/** A command that does not exist, with answers that hold. */
+const wishes: Array<[string, string]> = [
+  ['buy proxy --http', 'yes. HTTP, HTTPS and SOCKS5 are on every line.'],
+  ['buy proxy --ipv4', 'yes, every exit. IPv6 is not sold.'],
+  ['buy proxy --private', 'the login, yes. an IP for you alone, no.'],
+  ['buy proxy --unlimited', 'no. gigabytes are counted, new IPs are not.'],
+]
+
+/** The minus sign of what is missing, readable on both grounds. */
+const NO_SIGN = 'text-[#B54D31] dark:text-[#E9957F]'
+
+/* What "private" covers */
 const split = [
   {
     sign: '+', title: 'Yours alone', lines: [
@@ -33,6 +62,7 @@ const split = [
     sign: '~', title: 'Shared', lines: [
       'The exit IPs. Everyone on a pool draws from the same addresses.',
       'An address you just left can carry somebody else’s request next.',
+      'When you buy shared proxy traffic, the neighbours come with it.',
     ],
   },
   {
@@ -42,44 +72,36 @@ const split = [
     ],
   },
 ]
-
-const specs: Array<[string, string]> = [
-  ['Protocols', 'HTTP(S) and SOCKS5'],
-  ['Exit IPs', 'IPv4'],
-  ['Targeting', 'country, often city'],
-  ['Login', 'username and password'],
+/* Four questions for any shop */
+const askThem = [
+  { q: 'Is the price on the page?', bad: '“Contact sales.” On a proxy service website that means: it depends on who is asking.', here: 'The lowest rate of each pool is. The rest of the table opens with your account.' },
+  { q: 'What is the smallest bill?', bad: 'A month, or a bundle with an end date.', here: `$${FACTS.minCrypto} with a coin, $${FACTS.minCard} with a card. Whatever is left over waits for you.` },
+  { q: 'What if an exit goes offline?', bad: '“That does not happen.”', here: 'It happens. The line moves on to another one, and an IP you were holding is gone.' },
+  { q: 'Who answers when it breaks?', bad: 'A page of frequently asked questions.', here: 'A person, on a ticket. In the chat an assistant answers first.' },
 ]
-
-const prices = POOLS.map(p => ({
-  ...p,
-  to: `/${MONEY_PAGES.find(m => m.pool === p.slug)?.slug}`,
-  about: {
-    residential: 'IPs on home internet lines. A site sees an ordinary visitor.',
-    mobile: 'IPs of phone carriers, for apps and social platforms.',
-    datacenter: 'Server IPs, and a site that looks can tell. The lowest rate of the three, made for big jobs.',
-  }[p.slug],
-}))
-
-const calls: Array<[string, string]> = [
-  ['POST /proxies', 'Opens a line: residential, mobile or datacenter.'],
-  ['POST /proxies/{id}/list', 'The proxy list API. Up to 3,000 entries at once, by country and city, HTTP or SOCKS5.'],
-  ['GET /proxies/{id}/usage', 'Gigabytes per day for one line.'],
-  ['GET /account', 'Your balance and the rates you pay right now.'],
-  ['DELETE /proxies/{id}', 'Closes a line you no longer need.'],
-]
-
-const stuck = [
-  { h: 'The login never left your tool', p: 'Chrome takes no login in its proxy setting. It asks for one in a window instead, and a script cannot see that window.' },
-  { h: 'A sign in the password broke the address', p: 'Inside a proxy address, write @ as %40 and : as %3A. Or hand the login over in a field of its own.' },
-  { h: 'You are looking for an IP allowlist', p: 'There is none. The login travels with the connection, so it works from any machine you own.' },
+/** Run against a local proxy: 200 200, 200 403, 200 429, 407 000 and 000 000 are what curl 8.5 prints. */
+const TWENTY = `# twenty requests to the page you need, answers counted
+for i in $(seq 20); do
+  curl -s -o /dev/null -m 20 \\
+    -w '%{http_connect} %{http_code}\\n' \\
+    -x http://USER:PASS@HOST:PORT https://example.com/
+done | sort | uniq -c`
+const answers: Array<[string, string]> = [
+  ['200 200', 'The page came back.'],
+  ['200 403, 200 429', 'The proxy worked, the site said no.'],
+  ['407 000', 'The login is wrong.'],
+  ['000 000', 'Nothing answered at that address.'],
 ]
 
 const faqs = [
+  { q: 'Do I buy proxy servers by the piece?', a: 'No. Nobody has to buy proxy IP address by address here. Stop counting proxy servers, buy gigabytes, and every new connection brings another IP. There is no single proxy for sale, and no pack of fifty either.' },
+  { q: 'Do you sell bulk proxies?', a: 'Not as a pack. People buy cheap private proxies by the hundred to have enough addresses; here one line draws on the whole pool. A tool that insists on a list gets one: up to 3,000 entries, at no extra charge.' },
+  { q: 'Will somebody call me if I buy a proxy service online?', a: 'No. Nobody calls you, and there is no form for a quote. You buy proxies online here the way you top up a phone.' },
+  { q: 'Which is the best proxy website for a small job?', a: `One that takes a small payment and lets the rest wait. Here that is $${FACTS.minCrypto}, and credit does not expire. A good proxy service also puts its “no” on the page. Ours is further up, under “Not sold here”.` },
+  { q: 'What is a good proxy?', a: 'One the site still answers. It does not have to be fast, foreign or expensive. Good proxies for a price monitor are the lowest-priced ones that get the page. The best proxy server for a picky app may be a phone.' },
   { q: 'Is this a VPN?', a: 'No. A VPN moves the whole machine. This carries the one tool you point at it.' },
   { q: 'Can I keep one IP for good?', a: `No. ${FACTS.stickyMaxMinutes} minutes is the longest hold, on a residential line, and it ends sooner if that home goes offline. After that the pool hands you another one.` },
   { q: 'Can I test it first?', a: `There is no trial. The smallest test is a $${FACTS.minCrypto} top-up in crypto, which is at least a gigabyte in every pool. What is left over waits in the wallet.` },
-  { q: 'Do I have to register the IP I connect from?', a: 'No. Username and password are enough, so a script can move to another server without a change on our side.' },
-  { q: 'Who answers when something breaks?', a: 'A person, if you open a ticket from the dashboard. In the chat next to it an assistant answers first.' },
 ]
 useJsonLd(() => ({
   '@context': 'https://schema.org',
@@ -103,69 +125,23 @@ useJsonLd(() => ({
           </p>
           <div class="max-w-[560px]">
             <EmailStart id="start-top" />
-            <p class="mt-2.5 text-[15px] text-muted">From {{ lowest }} a GB. Crypto from ${{ FACTS.minCrypto }}. An email, no ID.</p>
+            <p class="mt-2.5 text-[15px] text-muted">Home, phone and server IPs, from {{ lowest }} a GB. Crypto from ${{ FACTS.minCrypto }}. An email, no ID.</p>
           </div>
           <p class="max-w-[52ch] text-sm text-muted">
-            Press the yellow key on the phone: every new connection burns one IP. Sample output, the last part of each address is hidden.
+            Press the yellow key on the phone: every new connection burns one IP. Sample output, with the end of every address blacked out.
           </p>
         </div>
         <BurnerPhone />
       </div>
     </section>
 
-    <!-- What "private" covers -->
-    <section class="container-x band">
-      <div class="grid max-w-3xl gap-[18px]">
-        <h2 class="h-section">Private proxy server: what is yours, what is shared</h2>
-        <p class="text-[19px] leading-[1.6] text-soft">“Private” gets stretched a lot in this trade. Here is the split, before you pay for anything.</p>
-      </div>
-      <div class="mt-9 grid gap-4 md:grid-cols-3">
-        <div
-          v-for="(s, i) in split" :key="s.title" class="grid content-start gap-3.5 rounded-2xl border-2 p-6"
-          :class="i === 0 ? 'border-term-amber bg-term-amber text-term-bg' : 'border-line'"
-        >
-          <h3 class="flex items-center gap-3 font-term text-[19px] font-bold tracking-[-0.045em]">
-            <span class="text-[28px] font-extrabold leading-none" :class="['text-term-bg', 'text-brand', 'text-[#C4573A] dark:text-[#E9957F]'][i]" aria-hidden="true">{{ s.sign }}</span>{{ s.title }}
-          </h3>
-          <ul class="grid gap-3" :class="{ 'text-soft': i }"><li v-for="l in s.lines" :key="l">{{ l }}</li></ul>
-        </div>
-      </div>
-      <div class="mt-14 grid items-center gap-x-16 gap-y-9 lg:grid-cols-2 lg:pt-4">
-        <div class="grid gap-[18px]">
-          <h2 class="h-section !text-[clamp(1.4rem,2.3vw,1.9rem)]">Want a private proxy? Buy the login, pick the country</h2>
-          <p class="text-lg text-soft">
-            A private proxy, US or elsewhere, is a setting here and not another product: choose the country on the line and every
-            connection leaves from there. The United States is the largest part of the pool, and a residential line can often be
-            narrowed down to a city.
-          </p>
-          <NuxtLink :to="localePath('/locations')" class="arrow-link">The countries, with the number of IPs in each</NuxtLink>
-        </div>
-        <CountryBars />
-      </div>
-    </section>
-
-    <!-- Backconnect, drawn -->
-    <section class="border-y-2 border-line bg-surface">
-      <div class="container-x band">
-        <div class="grid max-w-3xl gap-[18px]">
-          <h2 class="h-section">Backconnect proxy service: one address in, {{ FACTS.pool }} IPs out</h2>
-          <p class="text-[19px] leading-[1.6] text-soft">
-            What is a backconnect proxy? One gateway you connect to, with a whole pool behind it. Your side never changes, the exit
-            does. So there is no list of a thousand IPs to load, test and weed out.
-          </p>
-        </div>
-        <BackconnectFan class="mt-10" />
-        <dl class="mt-9 grid gap-x-8 gap-y-4 border-t-2 border-line pt-6 sm:grid-cols-2 lg:grid-cols-4">
-          <div v-for="s in specs" :key="s[0]"><dt class="text-[15px] text-muted">{{ s[0] }}</dt><dd class="font-term text-[15.5px] font-bold tracking-[-0.045em]">{{ s[1] }}</dd></div>
-        </dl>
-        <p class="mt-6 max-w-[64ch] text-soft">Backconnect proxies go by other names too: rotating proxies, gateway proxies. The idea is the same.</p>
-      </div>
-    </section>
-
-    <!-- Prices, loud -->
+    <!-- What is sold and what it costs, loud -->
     <section class="band-amber">
       <div class="container-x band">
-        <h2 class="h-section">Buy backconnect proxy traffic by the gigabyte</h2>
+        <div class="grid max-w-3xl gap-[18px]">
+          <h2 class="h-section">Buy proxy service like prepaid phone credit</h2>
+          <p class="text-[19px] leading-[1.6]">Load the wallet, burn gigabytes, load it again when it is empty. Nothing renews, and nothing is charged per IP or per port. Three kinds of IP, three rates:</p>
+        </div>
         <div class="mt-8 grid border-t-[3px] border-term-bg md:grid-cols-3">
           <div v-for="(p, i) in prices" :key="p.slug" class="grid content-start gap-2.5 border-b-[3px] border-term-bg py-7 md:px-5 lg:px-7" :class="i ? 'md:border-l-[3px]' : 'md:!pl-0'">
             <h3 class="font-term text-[17px] font-bold tracking-[-0.045em]">{{ p.name }}</h3>
@@ -175,16 +151,21 @@ useJsonLd(() => ({
               <span class="font-term text-base font-bold tracking-[-0.04em]">a GB</span>
             </p>
             <p>{{ p.about }}</p>
-            <NuxtLink :to="localePath(p.to)" class="justify-self-start font-semibold">More about the {{ p.slug }} pool</NuxtLink>
+            <NuxtLink :to="localePath(`/${p.page.slug}`)" class="justify-self-start font-semibold">{{ p.page.name }}</NuxtLink>
           </div>
         </div>
-        <div class="mt-7 grid items-center gap-x-12 gap-y-5 lg:grid-cols-2">
-          <p class="text-lg">
-            With a backconnect proxy, buy data, not addresses: nothing is charged per IP or per port. The more you top up at once,
-            the lower your rate, and it does not go back up. Crypto starts at ${{ FACTS.minCrypto }}, a card at ${{ FACTS.minCard }}, and your
-            first top-up gets {{ FACTS.firstTopUpBonusPct }}% on top. Nothing renews. Credit waits in the wallet until you use it.
-            <NuxtLink :to="localePath('/pricing')" class="font-semibold">How the rates work</NuxtLink>
-          </p>
+        <div class="mt-7 grid items-start gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)]">
+          <div class="grid gap-3 text-lg">
+            <p>
+              Two more ways to spend the same gigabytes:
+              <NuxtLink :to="localePath(`/${backconnect.slug}`)" class="font-semibold">{{ backconnect.name }}</NuxtLink>, one address with a whole pool behind it, and
+              <NuxtLink :to="localePath(`/${socks.slug}`)" class="font-semibold">{{ socks.name }}</NuxtLink>, for programs that do not speak HTTP.
+            </p>
+            <p>
+              The more you top up at once, the lower your rate, and it does not go back up. Your first top-up gets {{ FACTS.firstTopUpBonusPct }}%
+              on top. <NuxtLink :to="localePath('/pricing')" class="font-semibold">How the rates work</NuxtLink>
+            </p>
+          </div>
           <ul class="flex flex-wrap gap-2.5" aria-label="Coins you can pay with">
             <li v-for="c in COINS" :key="c.slug" class="flex items-center gap-2 rounded-full bg-term-bg py-1.5 pl-2 pr-3.5 font-term text-sm font-semibold tracking-[-0.03em] text-term-fg">
               <CoinIcon :slug="c.slug" class="h-6 w-6" />{{ c.name }}
@@ -194,29 +175,125 @@ useJsonLd(() => ({
       </div>
     </section>
 
-    <!-- Rotation or hold -->
-    <section class="container-x band grid items-center gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)]">
-      <div class="grid gap-[18px]">
-        <h2 class="h-section">Rotate IP address by address, or hold one for up to two hours</h2>
-        <p class="text-[19px] leading-[1.6] text-soft">How to rotate proxies without writing your own IP rotator: leave it to the gateway. You only set the rhythm.</p>
-        <div class="mt-1 grid gap-5">
-          <div>
-            <h3 class="h-small">Change IP address automatically</h3>
-            <p class="text-soft">The default. Each new connection gets a new exit. Keep the IP rotating for pages that have nothing to do with each other: listings, prices, stock.</p>
+    <!-- How to buy, and the command that does not exist -->
+    <section class="container-x band">
+      <h2 class="h-section max-w-3xl">Buy HTTP proxy access in four steps, SOCKS5 included</h2>
+      <div class="mt-9 grid items-start gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+        <div class="grid gap-6">
+          <ol class="grid gap-4">
+            <li v-for="(s, i) in steps" :key="s[0]" class="grid grid-cols-[2.4rem_minmax(0,1fr)] gap-x-3">
+              <span class="font-term text-[22px] font-extrabold leading-tight text-brand" aria-hidden="true">{{ i + 1 }}</span>
+              <span><b class="font-term text-[17px] tracking-[-0.045em]">{{ s[0] }}.</b> <span class="text-soft">{{ s[1] }}</span></span>
+            </li>
+          </ol>
+          <NuxtLink :to="localePath('/how-it-works')" class="arrow-link">The long version, up to the first answer</NuxtLink>
+        </div>
+        <figure class="m-0 grid gap-3.5">
+          <TermWindow title="if it were one command">
+            <dl class="grid gap-3.5 py-1">
+              <div v-for="w in wishes" :key="w[0]" class="grid gap-0.5">
+                <dt class="font-semibold"><span class="term-amber" aria-hidden="true">$ </span>{{ w[0] }}</dt>
+                <dd class="term-dim">{{ w[1] }}</dd>
+              </div>
+            </dl>
+          </TermWindow>
+          <figcaption class="text-[15px] text-muted">There is no such command. The answers hold anyway.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- What "private" covers -->
+    <section id="private" class="scroll-mt-20 border-y-2 border-line bg-surface">
+      <div class="container-x band">
+        <div class="grid max-w-3xl gap-[18px]">
+          <h2 class="h-section">Private proxy server: what is yours, what is shared</h2>
+          <p class="text-[19px] leading-[1.6] text-soft">“Private” gets stretched a lot in this trade. Here is the split, before you pay for anything.</p>
+        </div>
+        <div class="mt-9 grid gap-4 md:grid-cols-3">
+          <div
+            v-for="(s, i) in split" :key="s.title" class="grid content-start gap-3.5 rounded-2xl border-2 p-6"
+            :class="i === 0 ? 'border-term-amber bg-term-amber text-term-bg' : 'border-line bg-bg'"
+          >
+            <h3 class="flex items-center gap-3 font-term text-[19px] font-bold tracking-[-0.045em]">
+              <span class="text-[28px] font-extrabold leading-none" :class="['text-term-bg', 'text-brand', NO_SIGN][i]" aria-hidden="true">{{ s.sign }}</span>{{ s.title }}
+            </h3>
+            <ul class="grid gap-3" :class="{ 'text-soft': i }"><li v-for="l in s.lines" :key="l">{{ l }}</li></ul>
           </div>
-          <div>
-            <h3 class="h-small">Same IP for a while</h3>
-            <p class="text-soft">For logins, carts and anything else with a session. On residential you choose {{ FACTS.stickyMinMinutes }} to {{ FACTS.stickyMaxMinutes }} minutes. Mobile moves on after about a minute, datacenter after about ten.</p>
+        </div>
+        <div class="mt-14 grid items-start gap-x-16 gap-y-10 lg:grid-cols-2">
+          <div class="grid gap-7">
+            <div>
+              <h3 class="h-small">Best private proxy service: which “private” do you need?</h3>
+              <p class="text-soft">
+                “Best private proxies” is the name of two different goods. If the IP has to be yours alone, buy the IP itself, by the month, from
+                a shop that rents them. If it may be a shared proxy, buy traffic: your own login, and a new address for each connection, or one that you hold for up to two hours.
+              </p>
+            </div>
+            <div>
+              <h3 class="h-small">The cheapest private proxies are billed while you sleep</h3>
+              <p class="text-soft">
+                A private proxy server paid by the month costs the same at three in the morning, and bulk private proxies are the same bill
+                a hundred times. Most people who buy private proxies cheap are buying idle time: a hundred IPs, five of them busy. If any new address
+                will do, look for a cheap private proxy service with a meter. Here a GB starts at {{ lowest }}, and a line costs nothing
+                while it waits.
+              </p>
+            </div>
           </div>
-          <div>
-            <h3 class="h-small">What counts is the connection</h3>
-            <p class="text-soft">A tool that keeps one connection open keeps its exit, whatever the line is set to. Open a new one when you want a new IP.</p>
+          <div class="grid gap-5">
+            <div>
+              <h3 class="h-small">Want a private proxy? Buy the login, pick the country</h3>
+              <p class="text-soft">
+                A private proxy, US or elsewhere, is a setting here and not another product: choose the country on the line and every
+                connection leaves from there.
+                <NuxtLink :to="localePath('/locations')" class="text-brand underline underline-offset-2">The countries, and how many homes each one has</NuxtLink>
+              </p>
+            </div>
+            <CountryBars />
           </div>
         </div>
       </div>
-      <div class="grid gap-4">
-        <HoldSlider />
-        <p class="text-[15px] text-muted">A held IP is somebody’s home line. If that home goes offline, the line moves on to another one.</p>
+    </section>
+
+    <!-- One address in, drawn -->
+    <section class="container-x band">
+      <div class="grid max-w-3xl gap-[18px]">
+        <h2 class="h-section">Online proxy service: one address in, {{ FACTS.pool }} IPs out</h2>
+        <p class="text-[19px] leading-[1.6] text-soft">
+          A website proxy service has an address bar: you type a site in, and its server fetches the page for you. This is the other
+          kind of proxy service. Web pages, API calls, app traffic: your browser, bot or script sends all of it to one gateway with
+          the whole pool behind it, and each new connection comes out somewhere else. No list of a thousand IPs to load, test and
+          weed out.
+        </p>
+      </div>
+      <BackconnectFan class="mt-10" />
+      <p class="mt-7 max-w-[70ch] text-soft">
+        The trade calls this a backconnect gateway.
+        <NuxtLink :to="localePath(`/${backconnect.slug}`)" class="text-brand underline underline-offset-2">When one address beats a list, and when it does not</NuxtLink>
+      </p>
+
+      <div class="mt-20 grid items-center gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)]">
+        <div class="grid gap-[18px]">
+          <h2 class="h-section">Rotate IP address by address, or hold one for up to two hours</h2>
+          <p class="text-[19px] leading-[1.6] text-soft">How to rotate proxies without writing your own IP rotator: leave it to the gateway. You only set the rhythm.</p>
+          <div class="mt-1 grid gap-5">
+            <div>
+              <h3 class="h-small">Change IP address automatically</h3>
+              <p class="text-soft">The default. Each new connection gets a new exit. Keep the IP rotating for pages that have nothing to do with each other: listings, prices, stock.</p>
+            </div>
+            <div>
+              <h3 class="h-small">Same IP for a while</h3>
+              <p class="text-soft">For logins, carts and anything else with a session. On residential you choose {{ FACTS.stickyMinMinutes }} to {{ FACTS.stickyMaxMinutes }} minutes. Mobile moves on after about a minute, datacenter after about ten.</p>
+            </div>
+            <div>
+              <h3 class="h-small">What counts is the connection</h3>
+              <p class="text-soft">While a tool keeps a connection open it keeps the exit too, whatever the line is set to. Open a new one when you want a new IP.</p>
+            </div>
+          </div>
+        </div>
+        <div class="grid gap-4">
+          <HoldSlider />
+          <p class="text-[15px] text-muted">A held IP is somebody’s home line. If that home goes offline, the line moves on to another one.</p>
+        </div>
       </div>
     </section>
 
@@ -227,23 +304,31 @@ useJsonLd(() => ({
           <h2 class="h-section">Proxies for bots, scrapers and scripts</h2>
           <p class="text-[19px] leading-[1.6] text-soft">
             There is no special bot proxy. What gets sold as bot proxies is one of these three kinds of IP. If a tool takes a proxy
-            address, it takes ours: <code class="code-chip">http://USER:PASS@HOST:PORT</code>, or <code class="code-chip">socks5h://</code>
+            address with a login in it, it takes ours: <code class="code-chip">http://USER:PASS@HOST:PORT</code>, or <code class="code-chip">socks5h://</code>
             when the name lookup should go through the proxy too.
           </p>
         </div>
         <ToolTabs class="mt-8" />
-        <div class="mt-12 grid gap-x-10 gap-y-7 md:grid-cols-3">
+        <p class="mt-6 text-soft">
+          First run, first error? If it says 407, the proxy did not get a login it knows.
+          <NuxtLink :to="localePath('/407-proxy-authentication-required')" class="text-brand underline underline-offset-2">Every cause of a 407, tool by tool</NuxtLink>
+        </p>
+        <div class="mt-11 grid gap-x-14 gap-y-8 md:grid-cols-2">
           <div>
-            <h3 class="h-small">The best proxy for bots</h3>
-            <p class="text-soft">The lowest-priced pool that still gets an answer. Start with datacenter. If the site turns servers away, move the same script to residential, then to mobile. The best proxies for bots that stay signed in are residential ones with a hold time.</p>
+            <h3 class="h-small">The best proxy to buy first</h3>
+            <p class="text-soft">The best proxy for bots is the lowest-priced one that still gets an answer, so start with datacenter. If the site turns servers away, move the same script to residential, then to mobile. The best proxies for bots that stay signed in are residential ones with a hold time.</p>
           </div>
           <div>
-            <h3 class="h-small">What people run</h3>
-            <p class="text-soft">Price monitors, stock alerts, browser automation, test runs, collectors of public data.</p>
+            <h3 class="h-small">A proxy service for web scraping swaps the IP, and only that</h3>
+            <p class="text-soft">The site sees another IP on each new connection. Parsing, retries and good manners stay with your code. And the best paid proxies in the world do not help when every request carries the same cookie.</p>
           </div>
           <div>
-            <h3 class="h-small">Not on this network</h3>
-            <p class="text-soft">Spam, break-ins, attacks. The <NuxtLink :to="localePath('/acceptable-use-policy')" class="text-brand underline underline-offset-2">acceptable use policy</NuxtLink> does not care whether a person or a script did it.</p>
+            <h3 class="h-small">Is there a proxy service YouTube accepts?</h3>
+            <p class="text-soft">Nobody can promise you that, us included. What is certain is the meter: video is the heaviest thing you can send through a line. Fine for a look at a page or an ad from another country, a waste for watching.</p>
+          </div>
+          <div>
+            <h3 class="h-small">What people run, and what may not run</h3>
+            <p class="text-soft">Price monitors, stock alerts, browser automation, test runs, collectors of public data. No spam, no break-ins, no attacks: the <NuxtLink :to="localePath('/acceptable-use-policy')" class="text-brand underline underline-offset-2">acceptable use policy</NuxtLink> does not care whether a person or a script did it.</p>
           </div>
         </div>
       </div>
@@ -255,82 +340,127 @@ useJsonLd(() => ({
         <h2 class="h-section">Multi account browser: one profile, one proxy</h2>
         <p class="text-[19px] leading-[1.6] text-soft">A fingerprint browser gives each profile its own cookies, fonts and canvas. The IP is the part it cannot make up. That part comes from here.</p>
         <p class="text-soft">Give your browser profiles an entry each, with its own country, hold time and login. We do not make the browser, only what goes into its proxy fields. What a site says about several accounts still applies to you.</p>
-        <p class="text-soft">Plain Chrome profiles need the HTTP port: Chrome has no way to sign in to a SOCKS5 proxy. And switch WebRTC off, or the browser may still show your own IP.</p>
+        <p class="text-soft">Plain Chrome profiles need the HTTP port: Chrome does not send a login to a SOCKS5 proxy. And switch WebRTC off, or the browser may still show your own IP.</p>
       </div>
       <ProfileCards />
     </section>
 
-    <!-- The API -->
-    <section id="api" class="scroll-mt-20 border-y-2 border-line bg-surface">
+    <!-- How to judge a shop -->
+    <section id="provider" class="scroll-mt-20 border-y-2 border-line bg-surface">
       <div class="container-x band">
         <div class="grid max-w-3xl gap-[18px]">
-          <h2 class="h-section">Proxy server API: lines, lists and usage from code</h2>
-          <p class="text-[19px] leading-[1.6] text-soft">The proxy API does the parts you would script: open a line, build a list, read the meter. This call makes three entries in the US that hold their IP for 30 minutes.</p>
+          <h2 class="h-section">Proxy companies sound alike. Four questions tell them apart</h2>
+          <p class="text-[19px] leading-[1.6] text-soft">
+            Open five paid proxy sites and every proxy provider has millions of IPs, a big button and “premium proxy servers”. Nobody can
+            tell you where to buy proxy server access without knowing the site you are after. First the site, then the kind of
+            proxies, provider last. These questions work for any proxy vendor, this one included.
+          </p>
         </div>
-        <div class="mt-8 grid items-start gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
-          <CodeBlock :code="API_LIST" lang="shell" title="request" />
-          <CodeBlock :code="API_LIST_ANSWER" lang="output" title="answer" />
+        <div class="ask mt-9">
+          <p class="ask-row ask-head" aria-hidden="true"><span>Ask the proxy service provider</span><span>A bad sign</span><span>Here</span></p>
+          <div v-for="a in askThem" :key="a.q" class="ask-row">
+            <h3 class="h-small !mb-0">{{ a.q }}</h3>
+            <p class="signed text-soft"><b :class="NO_SIGN" aria-hidden="true">-</b><span><span class="sr-only">A bad sign: </span>{{ a.bad }}</span></p>
+            <p class="signed"><b class="text-brand" aria-hidden="true">+</b><span><span class="sr-only">Here: </span>{{ a.here }}</span></p>
+          </div>
         </div>
-        <p class="mt-5 max-w-[66ch] text-soft">
-          Set <code class="code-chip">session_mode</code> to <code class="code-chip">rotating</code> and the same call is a rotating
-          proxy API: one entry is enough then, and every new connection through it gets another exit.
-        </p>
-        <ul class="mt-8 grid border-t-2 border-line">
-          <li v-for="c in calls" :key="c[0]" class="grid gap-x-8 gap-y-1 border-b-2 border-line py-3.5 md:grid-cols-[17.5rem_minmax(0,1fr)]">
-            <code class="font-term text-sm font-semibold tracking-[-0.04em] text-brand">{{ c[0] }}</code><span class="text-soft">{{ c[1] }}</span>
-          </li>
-        </ul>
-        <p class="mt-5 max-w-[70ch] text-[15px] text-muted">120 calls a minute per account. You can create a key after your first top-up. Top-ups and tickets stay in the dashboard.</p>
+
+        <div class="mt-14 grid items-start gap-x-14 gap-y-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)]">
+          <div>
+            <h3 class="h-small !text-[20px]">Best proxy provider? Ask your script, not a top ten</h3>
+            <p class="mt-2 text-soft">
+              Lists called “Top 10 proxy providers”, “Best proxy services 2026” or “Best paid proxy sites” often earn a commission from the
+              top proxy providers they name. Look for the word “affiliate” at the bottom.
+            </p>
+            <p class="mt-3 text-soft">
+              The best proxy providers for one site fail on the next, and no proxy server provider can know yours. So load the smallest
+              amount with two proxy service providers, point this at the page you need and count. The best proxy service provider is the
+              one that brings more pages back.
+            </p>
+          </div>
+          <div class="grid gap-4">
+            <CodeBlock :code="TWENTY" lang="shell" title="twenty.sh" />
+            <dl class="grid gap-x-5 gap-y-1.5 text-[15px] sm:grid-cols-[max-content_minmax(0,1fr)]">
+              <template v-for="a in answers" :key="a[0]"><dt class="font-term text-sm font-semibold tracking-[-0.04em] text-brand">{{ a[0] }}</dt><dd class="text-soft">{{ a[1] }}</dd></template>
+            </dl>
+          </div>
+        </div>
+
+        <div class="mt-12 grid gap-x-10 gap-y-7 border-t-2 border-line pt-9 md:grid-cols-3">
+          <div>
+            <h3 class="h-small">Premium proxies: ask what the plain ones lack</h3>
+            <p class="text-soft">Nothing makes a proxy server premium except the person writing the page. One shop calls its residential proxies premium, at the next a premium proxy server just has fewer customers on it. Before you pick the best premium proxy service, let each of them explain the word. You cannot buy premium proxy access here, because there is no lesser one: the smallest wallet draws from the same pools as the biggest.</p>
+          </div>
+          <div>
+            <h3 class="h-small">Paid proxy servers or a list from a forum</h3>
+            <p class="text-soft">An open list does not say who runs an address, or whether it still answers in ten minutes. A paid proxy server comes with a login, a meter and somebody to complain to. The best paid proxy service shows you all three before you pay. One that shows none is a list with a checkout.</p>
+          </div>
+          <div>
+            <h3 class="h-small">What makes a fast proxy service fast</h3>
+            <p class="text-soft">The last stretch of road. A datacenter exit hangs on server bandwidth and answers first. A home line is as quick as that home, a phone as quick as its mast. To buy fast proxy traffic for big files, take datacenter in a country near the site.</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- The most common dead end -->
-    <section class="band-amber">
-      <div class="container-x band grid gap-x-16 gap-y-9 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-        <div class="grid content-start gap-4">
-          <span class="big-code font-term" aria-hidden="true">407</span>
-          <h2 class="h-section">First run, first error? <span class="inline-block">It is the login</span></h2>
-          <p class="text-lg">The proxy answered, but it did not get a username and password it knows. The site you wanted never saw the request.</p>
-          <NuxtLink :to="localePath('/407-proxy-authentication-required')" class="justify-self-start text-lg font-semibold">Every cause of a 407, tool by tool</NuxtLink>
-        </div>
-        <ul class="grid border-t-[3px] border-term-bg">
-          <li v-for="s in stuck" :key="s.h" class="border-b-[3px] border-term-bg py-5">
-            <h3 class="h-small !text-[18px]">{{ s.h }}</h3>
-            <p>{{ s.p }}</p>
-          </li>
-        </ul>
+    <!-- The API -->
+    <section id="api" class="container-x band scroll-mt-20">
+      <div class="grid max-w-3xl gap-[18px]">
+        <h2 class="h-section">Proxy server API: lines, lists and usage from code</h2>
+        <p class="text-[19px] leading-[1.6] text-soft">The proxy API does the parts you would script: open a line, build a list, read the meter, close the line again. This is the proxy list API at work: three entries in the US that hold their IP for 30 minutes.</p>
       </div>
+      <div class="mt-8 grid items-start gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+        <CodeBlock :code="API_LIST" lang="shell" title="request" />
+        <CodeBlock :code="API_LIST_ANSWER" lang="output" title="answer" />
+      </div>
+      <p class="mt-5 max-w-[66ch] text-soft">
+        Set <code class="code-chip">session_mode</code> to <code class="code-chip">rotating</code> and the same call is a rotating
+        proxy API: one entry is enough then, and every new connection through it gets another exit.
+      </p>
+      <p class="mt-3 max-w-[70ch] text-[15px] text-muted">Up to 3,000 entries at once, 120 calls a minute. You can create a key after your first top-up.</p>
     </section>
 
     <!-- What we end up knowing -->
-    <section class="container-x band">
-      <div class="grid max-w-3xl gap-[18px]">
-        <h2 class="h-section">What a burner proxy knows about you</h2>
-        <p class="text-[19px] leading-[1.6] text-soft">Take it as a temporary proxy for one job, or as a one-time proxy for a single request. There is no plan to cancel afterwards. The account still leaves five things with us, and here they are.</p>
+    <section class="border-t-2 border-line">
+      <div class="container-x band">
+        <div class="grid max-w-3xl gap-[18px]">
+          <h2 class="h-section">Anonymous proxy services “know nothing”. This one shows you its list</h2>
+          <p class="text-[19px] leading-[1.6] text-soft">
+            An anonymous proxy service hides you from the site, not from itself. Take a burner proxy as a temporary proxy for one job, or as
+            a one-time proxy for a single request: there is no plan to cancel afterwards. The account still leaves a few things with us.
+            Here are the five that matter, and <NuxtLink :to="localePath('/what-we-keep')" class="text-brand underline underline-offset-2">the small ones have a page too</NuxtLink>.
+          </p>
+        </div>
+        <ul class="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <li v-for="k in KEPT" :key="k.key" class="grid content-start gap-1 rounded-xl border-2 border-line p-5">
+            <b class="font-term text-[15.5px] tracking-[-0.045em]">{{ k.label }}</b><span class="text-soft">{{ k.short }}</span>
+          </li>
+          <li v-for="k in NOT_KEPT" :key="k.key" class="grid content-start gap-1 rounded-xl border-2 border-dashed border-line p-5">
+            <b class="font-term text-[15.5px] tracking-[-0.045em] text-muted line-through decoration-brand decoration-2">{{ k.label }}</b><span class="text-soft">{{ k.short }}</span>
+          </li>
+        </ul>
+        <div class="mt-9 grid gap-x-14 gap-y-7 md:grid-cols-2">
+          <div>
+            <h3 class="h-small">Is the proxy service anonymous if I pay in crypto?</h3>
+            <p class="text-soft">More than with a card, because a card puts your name in the payment company’s books. If you buy anonymous proxy access for one job, use an email address made for it, and Monero. The IPs you sign up and sign in from stay on the list above. <NuxtLink :to="localePath('/crypto')" class="text-brand underline underline-offset-2">What a coin gives away</NuxtLink></p>
+          </div>
+          <div>
+            <h3 class="h-small">What no proxy changes</h3>
+            <p class="text-soft">Your cookies, your logins and your browser’s fingerprint. An IP proxy service swaps the IP. That is the whole trick. <NuxtLink :to="localePath('/what-we-keep')" class="text-brand underline underline-offset-2">Each record, explained</NuxtLink></p>
+          </div>
+        </div>
       </div>
-      <ul class="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <li v-for="k in KEPT" :key="k.key" class="grid content-start gap-1 rounded-xl border-2 border-line p-5">
-          <b class="font-term text-[15.5px] tracking-[-0.045em]">{{ k.label }}</b><span class="text-soft">{{ k.short }}</span>
-        </li>
-        <li v-for="k in NOT_KEPT" :key="k.key" class="grid content-start gap-1 rounded-xl border-2 border-dashed border-line p-5">
-          <b class="font-term text-[15.5px] tracking-[-0.045em] text-muted line-through decoration-brand decoration-2">{{ k.label }}</b><span class="text-soft">{{ k.short }}</span>
-        </li>
-      </ul>
-      <p class="mt-6 max-w-[70ch] text-soft">
-        What a proxy does not change: your cookies, your logins and your browser’s fingerprint. It swaps the IP. That is the whole
-        trick. <NuxtLink :to="localePath('/what-we-keep')" class="text-brand underline underline-offset-2">Each of these, explained</NuxtLink>
-      </p>
     </section>
 
     <!-- Questions -->
     <section class="border-t-2 border-line bg-surface">
       <div class="container-x band">
         <h2 class="h-section">Short questions, short answers</h2>
-        <dl class="mt-9 grid gap-x-14 gap-y-8 md:grid-cols-2">
+        <div class="mt-9 grid gap-x-14 gap-y-8 md:grid-cols-2">
           <div v-for="f in faqs" :key="f.q" class="grid content-start gap-1.5">
-            <dt class="font-term text-[16.5px] font-bold leading-snug tracking-[-0.045em]">{{ f.q }}</dt><dd class="text-soft">{{ f.a }}</dd>
+            <h3 class="font-term text-[16.5px] font-bold leading-snug tracking-[-0.045em]">{{ f.q }}</h3><p class="text-soft">{{ f.a }}</p>
           </div>
-        </dl>
+        </div>
       </div>
     </section>
 
@@ -343,7 +473,16 @@ useJsonLd(() => ({
 <style scoped>
 .hero { background: radial-gradient(60% 90% at 78% 100%, rgb(255 176 0 / 0.2) 0, rgb(255 176 0 / 0.07) 45%, transparent 78%); }
 .price { font-size: clamp(3.6rem, 7.2vw, 5.6rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.11em; margin-left: -0.05em; }
-.big-code { font-size: clamp(5rem, 11vw, 8.5rem); font-weight: 800; line-height: 0.85; letter-spacing: -0.11em; margin-left: -0.05em; }
 .h-small { margin-bottom: 0.3rem; font: 700 17px/1.4 "Martian Mono", ui-monospace, monospace; letter-spacing: -0.045em; }
 .arrow-link { justify-self: start; font-family: "Martian Mono", ui-monospace, monospace; font-size: 14px; color: rgb(var(--c-brand)); text-decoration: underline; text-underline-offset: 4px; }
+/* Four questions, a bad sign and our answer: three columns, stacked on a phone */
+.ask { border-top: 2px solid rgb(var(--c-line)); }
+.ask-row { display: grid; gap: 6px 2.25rem; padding: 1.1rem 0; border-bottom: 2px solid rgb(var(--c-line)); }
+.ask-head { display: none; }
+.signed { display: grid; grid-template-columns: 1.1rem minmax(0, 1fr); }
+.signed b { font: 800 17px/1.5 "Martian Mono", ui-monospace, monospace; }
+@media (min-width: 860px) {
+  .ask-row { grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr) minmax(0, 1.15fr); align-items: baseline; }
+  .ask-head { display: grid; padding: 0.7rem 0; font: 600 13px/1.4 "Martian Mono", ui-monospace, monospace; letter-spacing: -0.03em; color: rgb(var(--c-muted)); }
+}
 </style>

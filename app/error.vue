@@ -3,6 +3,8 @@
  * The error screen (404 and the rest), in the site's own voice. Its links are
  * plain ones on purpose: they load the page anew, whatever state the app is in.
  */
+import { PRODUCTS } from '~/data/products'
+
 const props = defineProps<{ error: { statusCode?: number; statusMessage?: string } }>()
 const code = computed(() => props.error?.statusCode || 500)
 const missing = computed(() => code.value === 404)
@@ -11,9 +13,7 @@ useSeoMeta({ title: () => (missing.value ? 'Page not found | BurnerProxy' : 'Som
 const home = () => clearError({ redirect: '/' })
 
 const places = [
-  { to: '/residential-proxies', label: 'Residential' },
-  { to: '/mobile-proxies', label: 'Mobile' },
-  { to: '/datacenter-proxies', label: 'Datacenter' },
+  ...PRODUCTS.map(p => ({ to: `/${p.slug}`, label: p.name })),
   { to: '/pricing', label: 'Pricing' },
   { to: '/how-it-works', label: 'How it works' },
   { to: '/curl-proxy', label: 'curl' },

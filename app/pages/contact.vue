@@ -10,7 +10,7 @@ const supportEmail = computed(() => String(config.public.supportEmail || ''))
 
 useSeoMeta({
   title: 'Contact: open a ticket and a person reads it | BurnerProxy',
-  description: 'How to reach BurnerProxy: a ticket in your dashboard, read by a person. What to write for a line that does not connect, a missing top-up or a report of misuse.',
+  description: 'How to reach BurnerProxy: a ticket in your dashboard, read by a person. What to write for a line that does not connect, a missing top-up or a misuse report.',
   ogTitle: 'Contact BurnerProxy',
   ogDescription: 'A ticket in your dashboard, read by a person. What to write so that one answer is enough.',
   ogType: 'website',

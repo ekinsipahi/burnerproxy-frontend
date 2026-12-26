@@ -9,7 +9,7 @@ const { installed: analytics, recall } = useVisitMeter()
 
 useSeoMeta({
   title: 'Privacy policy: every record, and why it exists | BurnerProxy',
-  description: 'What an account leaves with us, what it does not, who else gets to see it, how long it stays, and how to get a copy or have it erased.',
+  description: 'What an account at BurnerProxy leaves with us, what it does not, who else gets to see it, how long it stays, and how to get a copy or have it erased.',
   ogTitle: 'BurnerProxy privacy policy',
   ogDescription: 'What is stored, why, who else sees it, how long it stays, and what you can ask for.',
   ogType: 'article',

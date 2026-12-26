@@ -5,8 +5,8 @@
  * first client render must both show the signed-out links.
  */
 import { GUIDES } from '~/data/guides'
-import { MONEY_PAGES } from '~/data/money'
-import { FACTS, POOLS, SITE, usd } from '~/data/site'
+import { PRODUCTS } from '~/data/products'
+import { FACTS, SITE, usd } from '~/data/site'
 
 const localePath = useLocalePath()
 const auth = useAuthStore()
@@ -38,7 +38,9 @@ onBeforeUnmount(() => {
 watch(() => route.fullPath, () => { open.value = false; drop.value = '' })
 const signedIn = computed(() => mounted.value && auth.isAuthenticated)
 
-const products = MONEY_PAGES.map(m => ({ to: `/${m.slug}`, pool: POOLS.find(p => p.slug === m.pool)! }))
+const products = PRODUCTS.map(p => ({ ...p, to: `/${p.slug}` }))
+/** The lowest rate a page can show: of its pool, or of all three. */
+const from = (p: typeof products[number]) => usd(Math.min(...p.pools.map(floor)))
 const links = [
   { to: '/pricing', label: 'Pricing' },
   { to: '/how-it-works', label: 'How it works' },
@@ -68,10 +70,10 @@ const inGuides = computed(() => GUIDES.some(g => g.to === route.path))
             Proxies
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="transition" :class="{ 'rotate-180': drop === 'proxies' }"><path d="M6 9l6 6 6-6" /></svg>
           </button>
-          <div v-show="drop === 'proxies'" id="proxies-menu" class="nav-list w-80">
+          <div v-show="drop === 'proxies'" id="proxies-menu" class="nav-list w-[22rem]">
             <NuxtLink v-for="p in products" :key="p.to" :to="localePath(p.to)" class="nav-row border-b border-line">
-              <span class="flex flex-col"><span class="text-[15px] font-extrabold tracking-[-0.04em] text-brand">{{ p.pool.dir }}</span><span class="text-xs text-muted">{{ p.pool.what }}</span></span>
-              <span class="whitespace-nowrap text-xs font-semibold text-fg">from {{ usd(floor(p.pool.slug)) }}</span>
+              <span class="flex flex-col"><span class="text-[15px] font-extrabold tracking-[-0.04em] text-brand">{{ p.dir }}</span><span class="text-xs text-muted">{{ p.what }}</span></span>
+              <span class="whitespace-nowrap text-xs font-semibold text-fg">from {{ from(p) }}</span>
             </NuxtLink>
             <NuxtLink :to="localePath('/locations')" class="nav-row text-sm text-soft hover:text-fg">
               <span>~/locations</span><span class="text-xs text-muted">{{ FACTS.countries }} countries</span>
@@ -124,16 +126,16 @@ const inGuides = computed(() => GUIDES.some(g => g.to === route.path))
           <span class="label px-3 pt-1">Proxies</span>
           <NuxtLink
             v-for="p in products" :key="p.to" :to="localePath(p.to)"
-            class="flex items-center justify-between rounded-lg px-3 py-2.5 font-term text-[15px] font-extrabold tracking-[-0.04em] text-brand hover:bg-surface"
-          >{{ p.pool.dir }}<span class="text-xs font-semibold tracking-normal text-fg">from {{ usd(floor(p.pool.slug)) }}</span></NuxtLink>
-          <NuxtLink :to="localePath('/locations')" class="rounded-lg px-3 py-2.5 font-term text-[15px] text-soft hover:bg-surface">~/locations</NuxtLink>
+            class="flex items-center justify-between rounded-lg px-3 py-2 font-term text-[15px] font-extrabold tracking-[-0.04em] text-brand hover:bg-surface"
+          >{{ p.dir }}<span class="text-xs font-semibold tracking-normal text-fg">from {{ from(p) }}</span></NuxtLink>
+          <NuxtLink :to="localePath('/locations')" class="rounded-lg px-3 py-2 font-term text-[15px] text-soft hover:bg-surface">~/locations</NuxtLink>
           <span class="label px-3 pt-3">Guides</span>
-          <NuxtLink v-for="g in GUIDES" :key="g.to" :to="localePath(g.to)" class="rounded-lg px-3 py-2.5 text-base font-medium text-fg hover:bg-surface">{{ g.label }}</NuxtLink>
+          <NuxtLink v-for="g in GUIDES" :key="g.to" :to="localePath(g.to)" class="rounded-lg px-3 py-2 text-base font-medium text-fg hover:bg-surface">{{ g.label }}</NuxtLink>
         </div>
         <div class="flex flex-col gap-1">
           <span class="label px-3 pt-1">About</span>
-          <NuxtLink v-for="l in links" :key="l.to" :to="localePath(l.to)" class="rounded-lg px-3 py-2.5 text-base font-medium text-fg hover:bg-surface">{{ l.label }}</NuxtLink>
-          <NuxtLink :to="localePath('/contact')" class="rounded-lg px-3 py-2.5 text-base font-medium text-fg hover:bg-surface">Contact</NuxtLink>
+          <NuxtLink v-for="l in links" :key="l.to" :to="localePath(l.to)" class="rounded-lg px-3 py-2 text-base font-medium text-fg hover:bg-surface">{{ l.label }}</NuxtLink>
+          <NuxtLink :to="localePath('/contact')" class="rounded-lg px-3 py-2 text-base font-medium text-fg hover:bg-surface">Contact</NuxtLink>
         </div>
         <div class="mt-2 grid grid-cols-2 gap-2 border-t border-line pt-3 sm:col-span-2">
           <template v-if="signedIn">

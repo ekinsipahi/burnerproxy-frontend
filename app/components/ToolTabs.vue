@@ -29,11 +29,11 @@ function onKey(e: KeyboardEvent) {
 
 <template>
   <div class="grid gap-4">
-    <div class="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="tablist" aria-label="Code samples" @keydown="onKey">
+    <div class="flex flex-wrap gap-2" role="tablist" aria-label="Code samples" @keydown="onKey">
       <button
         v-for="(t, i) in TOOLS" :id="`tool-${t.key}`" :key="t.key" ref="tabs" type="button" role="tab"
         :aria-selected="picked === i" :aria-controls="`panel-${t.key}`" :tabindex="picked === i ? 0 : -1"
-        class="min-h-[46px] shrink-0 whitespace-nowrap rounded-lg border-2 px-4 font-term text-sm font-semibold tracking-[-0.04em] transition"
+        class="min-h-[46px] whitespace-nowrap rounded-lg border-2 px-3 font-term text-[13px] font-semibold tracking-[-0.04em] transition sm:px-4 sm:text-sm"
         :class="picked === i ? 'border-term-amber bg-term-amber text-term-bg' : 'border-line bg-bg text-soft hover:border-brand hover:text-fg'"
         @click="picked = i"
       >{{ t.tab }}</button>
