@@ -22,8 +22,8 @@ export const PUBLIC_PAGES: Record<string, string> = {
   '/curl-proxy': '2026-12-26',
   '/python-proxy': '2026-12-26',
   '/407-proxy-authentication-required': '2026-12-25',
-  '/terms-of-service': '2026-12-25',
-  '/privacy-policy': '2026-12-25',
-  '/refund-policy': '2026-12-25',
+  '/terms-of-service': '2026-12-26',
+  '/privacy-policy': '2026-12-26',
+  '/refund-policy': '2026-12-26',
   '/acceptable-use-policy': '2026-12-25',
 }

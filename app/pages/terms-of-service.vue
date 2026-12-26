@@ -20,8 +20,9 @@ useSeoMeta({
     <section>
       <h2>1. Who the contract is between</h2>
       <p>
-        These terms are a contract between you and the company that operates BurnerProxy. Once you are signed in, its name, its
-        registration and its address stand at the bottom of your dashboard. “We” is that company, “you” is whoever opens the account.
+        These terms are a contract between you and the company that operates BurnerProxy. Whoever wants its name, its registration and
+        its address before signing up, or after, gets them on request: <SupportLink />. “We” is that company, “you” is whoever opens the
+        account.
       </p>
       <p>
         Three more pages belong to the contract: the <NuxtLink :to="localePath('/privacy-policy')">privacy policy</NuxtLink>, the

@@ -2,8 +2,9 @@
  * BurnerProxy: what the public pages may state as fact, in one place. A figure
  * that is not here does not go on a page.
  * Prices come from the pricing API when it answers (usePricing); the ladders
- * below are the fallback and must mirror the backend seed. Public pages show
- * the lowest step only ("from $0.99"), never "$1/GB".
+ * below are the fallback and must mirror this shop's own price list in the
+ * backend (apps/billing/shop_prices.py). Public pages show the lowest step only
+ * ("from $0.98"), never "$1/GB".
  */
 export const SITE = {
   name: 'BurnerProxy',
@@ -14,7 +15,7 @@ export const SITE = {
   tagline: 'Proxies for scripts, bots and people who would rather not leave their own IP behind.',
 } as const
 
-/** The two cookies of a signed-in browser (stores/auth.ts, useApi.ts, server/api/operator.get.ts). */
+/** The two cookies of a signed-in browser (stores/auth.ts, useApi.ts). */
 export const SESSION = { access: `${SITE.slug}_access`, refresh: `${SITE.slug}_refresh` } as const
 
 export const FACTS = {
@@ -34,9 +35,9 @@ export type PoolSlug = 'residential' | 'mobile' | 'datacenter'
 
 /** [biggest single top-up in USD, price per GB]. The first row is the entry rate. */
 export const LADDERS: Record<PoolSlug, Array<[number, number]>> = {
-  residential: [[0, 1.79], [50, 1.59], [250, 1.39], [1000, 1.19], [2000, 0.99]],
-  mobile: [[0, 3.99], [50, 3.59], [250, 3.19], [1000, 2.89], [2000, 2.75], [3500, 2.62], [5000, 2.49]],
-  datacenter: [[0, 0.99], [50, 0.89], [250, 0.79], [1000, 0.69], [2000, 0.66], [3500, 0.63], [5000, 0.59]],
+  residential: [[0, 1.85], [25, 1.68], [150, 1.48], [750, 1.22], [2000, 0.98]],
+  mobile: [[0, 3.95], [25, 3.68], [150, 3.28], [750, 2.88], [2000, 2.58]],
+  datacenter: [[0, 0.98], [25, 0.88], [150, 0.78], [750, 0.68], [2000, 0.58]],
 }
 
 export interface Pool {

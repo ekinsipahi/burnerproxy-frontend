@@ -141,7 +141,7 @@ The backend knows one secret (`TURNSTILE_SECRET_KEY`), so all shops use the same
    (`HOMES_ONLY` in `app/pages/locations/index.vue`).
 6. Make an API key and run the two calls printed on the site with it (`API_OPEN` and `API_LIST` in `app/data/samples.ts`).
    They were checked against the backend's code, not run.
-7. Dashboard, foot of the page: the company line stands there. The legal pages refer to it.
+7. Dashboard, the receipt of that top-up: the seller on it is BurnerProxy with its web address. No page names a company.
 8. `curl -sI -A crawl-log-test https://burnerproxy.com/ | grep -i x-crawl-log` answers `200`.
 9. "Your IP right now" on the site shows your own address and country, and with a phone on mobile data another one.
 

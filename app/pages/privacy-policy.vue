@@ -24,8 +24,8 @@ useSeoMeta({
     <section>
       <h2>Who is responsible</h2>
       <p>
-        The company that operates BurnerProxy. Its name, its registration and its address stand at the bottom of your dashboard. In the
-        language of data protection law it is the controller. On this page it is “we”.
+        The company that operates BurnerProxy. Its name, its registration and its address come by return if you ask: <SupportLink />. In
+        the language of data protection law it is the controller. On this page it is “we”.
       </p>
     </section>
 

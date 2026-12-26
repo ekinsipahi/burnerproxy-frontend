@@ -64,7 +64,7 @@ useSeoMeta({
       <p>
         If it gives you more as a consumer than this page does, and does not allow a contract to change that, it counts and this page
         does not. This policy belongs to the <NuxtLink :to="localePath('/terms-of-service')">terms of service</NuxtLink>, and the company
-        behind both is named at the bottom of your dashboard.
+        behind both is the same.
       </p>
     </section>
   </LegalShell>
