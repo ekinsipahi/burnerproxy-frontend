@@ -53,7 +53,7 @@ ${facts([
 <li>V nadzorni plošči odprite linijo. Izberete državo, rotacijo ali trajno sejo in protokol.</li>
 <li>V svoj program vpišite gostitelja, vrata, uporabniško ime in geslo.</li>
 </ol>
-<p>Linija deluje prek HTTP, HTTPS in SOCKS5, brez omejitve števila hkratnih povezav. Chrome in Firefox ne moreta prijaviti SOCKS5 proxyja z geslom, zato v brskalniku uporabite HTTP vrata iste linije. Vrata so prikazana ob vsaki liniji v nadzorni plošči. Za protokol SOCKS5 glejte <a href="/sl/socks5-proxy">socks5 proxy</a>.</p>`,
+<p>Linija deluje prek HTTP, HTTPS in SOCKS5. Veliko dela? Odprite še eno linijo. Chrome in Firefox ne moreta prijaviti SOCKS5 proxyja z geslom, zato v brskalniku uporabite HTTP vrata iste linije. Vrata so prikazana ob vsaki liniji v nadzorni plošči. Za protokol SOCKS5 glejte <a href="/sl/socks5-proxy">socks5 proxy</a>.</p>`,
       },
       {
         h2: 'Kako nastaviti proxy in preveriti naslov',
@@ -97,13 +97,13 @@ ${facts([
     pool: 'residential',
     keywords: ['rezidenčni proxy', 'scraping proxy', 'kupiti rezidenčni proxy', 'rotacijski proxy', 'menjava ip'],
     title: 'Rezidenčni proxy: nov IP ali trajna seja | BurnerProxy',
-    description: `Rezidenčni proxy z IP naslovi domačih priključkov. Rotacija pri vsaki zahtevi ali trajna seja do ${S} minut, plačilo na GB, brez dokumentov.`,
+    description: `Rezidenčni proxy z IP naslovi domačih priključkov. Rotacija pri vsaki novi povezavi ali trajna seja do ${S} minut, plačilo na GB, brez dokumentov.`,
     h1: 'Rezidenčni proxy: IP naslovi domačih priključkov',
-    lead: `Rezidenčni proxy uporablja IP naslove domačih priključkov. Rotacija vzame nov naslov pri vsaki zahtevi, trajna seja pa drži isti naslov od 1 do ${S} minut. Plačate samo porabljene GB.`,
+    lead: `Rezidenčni proxy uporablja IP naslove domačih priključkov. Rotacija vzame nov naslov pri vsaki novi povezavi, trajna seja pa drži isti naslov od 1 do ${S} minut. Plačate samo porabljene GB.`,
     sections: [
       {
         h2: 'Rotacija in trajna seja',
-        html: `<p>Pri rotaciji dobi vsaka zahteva nov naslov iz rezidenčnega poola. Trajna seja (sticky session) uporabi isti naslov toliko časa, kolikor izberete, najdlje ${S} minut. Potem se seja zamenja.</p>
+        html: `<p>Pri rotaciji dobi vsaka nova povezava nov naslov iz rezidenčnega poola. Trajna seja (sticky session) uporabi isti naslov toliko časa, kolikor izberete, najdlje ${S} minut. Potem se seja zamenja.</p>
 <p>Obe možnosti izberete v seznamu linij. Izbira med njima je povsem vaša, cena na GB pa je enaka. Statičnih IP naslovov ne prodajamo.</p>`,
       },
       {
@@ -117,8 +117,8 @@ ${facts([
 <p>Kripto polnjenje začne pri ${C}, s kartico pri ${K}. Na prvo polnjenje dobite ${B} več kredita. Kredit ne poteče. Vse tipe in cene primerjate na strani <a href="/sl/kupi-proxy">kupi proxy</a>.</p>`,
       },
       {
-        h2: 'Menjava IP: samodejno pri vsaki zahtevi',
-        html: `<p>Menjava IP poteka samodejno. Pri rotaciji vam ni treba nič klikati, saj se naslov zamenja pri vsaki zahtevi. Če želite isti naslov za daljši čas, izberite trajno sejo.</p>`,
+        h2: 'Menjava IP: samodejno pri vsaki novi povezavi',
+        html: `<p>Menjava IP poteka samodejno. Pri rotaciji vam ni treba nič klikati, saj se naslov zamenja pri vsaki novi povezavi. Če želite isti naslov za daljši čas, izberite trajno sejo.</p>`,
       },
       {
         h2: 'Država in mesto',
@@ -127,7 +127,7 @@ ${facts([
       {
         h2: 'Rotacijski proxy: samo IPv4',
         html: `<p>Vsi izhodi so IPv4. IPv6 naslovov ne ponujamo, zato mora vaš program ali strežnik delati z IPv4.</p>
-<p>Linija deluje prek HTTP, HTTPS in SOCKS5 z uporabniškim imenom in geslom. Za delo ne potrebujete seznama dovoljenih IP naslovov, prav tako ni omejitve števila hkratnih povezav.</p>`,
+<p>Linija deluje prek HTTP, HTTPS in SOCKS5 z uporabniškim imenom in geslom. Za delo ne potrebujete seznama dovoljenih IP naslovov. Večje delo razdelite na več linij.</p>`,
       },
     ],
     faqs: [
@@ -137,7 +137,7 @@ ${facts([
       },
       {
         q: 'Kako dolgo ostane isti IP?',
-        a: `Pri rotaciji se naslov menja pri vsaki zahtevi. Pri trajni seji ostane isti najdlje ${S} minut, nato se seja konča.`,
+        a: `Pri rotaciji se naslov menja pri vsaki novi povezavi. Pri trajni seji ostane isti najdlje ${S} minut, nato se seja konča.`,
       },
       {
         q: 'Ali lahko dobim statični IP?',
@@ -182,7 +182,7 @@ ${facts([
       {
         h2: 'Mobilni proxy 4G: odprtje linije',
         html: `<p>Mobilno linijo odprete, ko je na računu približno 1 GB mobilnega kredita. Pod tem pragom linije ne morete odpreti. Kredit ne poteče in naročnine ni.</p>
-<p>Gostitelja, vrata, uporabniško ime in geslo najdete v nadzorni plošči pri vsaki liniji. Trajna seja lahko drži isti naslov do ${S} minut, rotacija pa menja naslov pri vsaki zahtevi.</p>`,
+<p>Gostitelja, vrata, uporabniško ime in geslo najdete v nadzorni plošči pri vsaki liniji. Trajna seja lahko drži isti naslov do ${S} minut, rotacija pa menja naslov pri vsaki novi povezavi.</p>`,
       },
       {
         h2: 'Mobilni proksi: cena in polnjenje',
@@ -261,13 +261,13 @@ ${facts([
       },
       {
         h2: 'Datacenter proksi, rotacija in trajna seja',
-        html: `<p>Datacenter proksi lahko deluje z rotacijo, ki vzame nov naslov pri vsaki zahtevi, ali s trajno sejo. Trajna seja drži isti naslov najdlje ${S} minut.</p>
+        html: `<p>Datacenter proksi lahko deluje z rotacijo, ki vzame nov naslov pri vsaki novi povezavi, ali s trajno sejo. Trajna seja drži isti naslov najdlje ${S} minut.</p>
 <p>Izbira med njima je v seznamu linij, cena na GB pa je enaka.</p>`,
       },
       {
         h2: 'Ni na voljo: IPv6 in statični IP',
         html: `<p>Vsi izhodi so IPv4. IPv6 ne ponujamo. Statičnih IP naslovov ne prodajamo, najdaljša trajna seja traja ${S} minut.</p>
-<p>Linije delujejo prek HTTP, HTTPS in SOCKS5 z uporabniškim imenom in geslom, brez omejitve števila hkratnih povezav. Za SOCKS5 glejte <a href="/sl/socks5-proxy">socks5 proxy</a>.</p>`,
+<p>Linije delujejo prek HTTP, HTTPS in SOCKS5 z uporabniškim imenom in geslom. Za SOCKS5 glejte <a href="/sl/socks5-proxy">socks5 proxy</a>.</p>`,
       },
     ],
     faqs: [
@@ -293,7 +293,7 @@ ${facts([
       },
       {
         q: 'Ali je število hkratnih povezav omejeno?',
-        a: 'Ne. Linija nima omejitve števila hkratnih povezav.',
+        a: 'Da, linija datacenter ima zgornjo mejo. Pred velikim delom vprašajte ali odprite še eno linijo, ki ima svojo.',
       },
     ],
   },

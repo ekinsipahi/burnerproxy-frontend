@@ -13,14 +13,14 @@ export const SK_A: IntlPage[] = [
     nav: 'Kúpiť proxy',
     pool: 'datacenter',
     keywords: ['proxy server', 'proxy', 'kupit proxy', 'kupit proxy server', 'kupit proxy slovensko', 'kupit proxy kryptomenou', 'proxy s kreditnou kartou'],
-    title: `Proxy server: kúpiť za GB, od ${D} | BurnerProxy`,
+    title: 'Proxy server: kúpiť, použiť a zabudnúť | BurnerProxy',
     description: `Proxy server na platbu za GB: krajina, rotácia alebo relácia do ${S} minút. Registrácia len e-mailom, krypto od ${C}, karta od ${K}.`,
     h1: 'Proxy server: kúpiť a platiť len za použité GB',
     lead: `Ak chcete kúpiť proxy server, nemusíte si prenajímať žiadny stroj. Doplníte kredit a platíte len za gigabajty, ktoré skutočne prenesiete. Na registráciu stačí e-mail a heslo. Žiadne predplatné, žiadne mesačné poplatky a kredit nevyprší.`,
     sections: [
       {
         h2: 'Čo kupujete',
-        html: `<p>Kupujete prístup k zdieľanej sieti IP adries, nie vlastný server. Každý prístup má login, heslo a port a funguje cez HTTP, HTTPS alebo SOCKS5. Počet súbežných spojení nie je obmedzený a nemusíte nič povoľovať podľa IP adresy. Ak ešte neviete, na čo proxy slúži, prečítajte si najprv <a href="/sk/co-je-proxy">čo je proxy</a>.</p>
+        html: `<p>Kupujete prístup k zdieľanej sieti IP adries, nie vlastný server. Každý prístup má login, heslo a port a funguje cez HTTP, HTTPS alebo SOCKS5. Podľa IP adresy nemusíte nič povoľovať. Veľká úloha? Otvorte si ďalší prístup. Ak ešte neviete, na čo proxy slúži, prečítajte si najprv <a href="/sk/co-je-proxy">čo je proxy</a>.</p>
 <p>Pre skript stačí jeden riadok. Adresu a port nájdete v paneli:</p>
 <pre>curl -x http://HOST:PORT -U LOGIN:HESLO https://example.com</pre>`,
       },
@@ -35,7 +35,7 @@ export const SK_A: IntlPage[] = [
       },
       {
         h2: 'Rotácia alebo relácia',
-        html: `<p>Každý prístup pracuje v jednom z dvoch režimov. Pri <strong>rotácii</strong> dostane každá požiadavka novú IP adresu. Pri <strong>relácii</strong> zostane tá istá adresa od jednej minúty až do ${S} minút. Cena za GB je v oboch režimoch rovnaká. Podrobnosti o zmene adresy nájdete na stránke <a href="/sk/zmena-ip-adresy">zmena IP adresy</a>.</p>`,
+        html: `<p>Každý prístup pracuje v jednom z dvoch režimov. Pri <strong>rotácii</strong> dostane každé nové spojenie novú IP adresu. Pri <strong>relácii</strong> zostane tá istá adresa od jednej minúty až do ${S} minút. Cena za GB je v oboch režimoch rovnaká. Podrobnosti o zmene adresy nájdete na stránke <a href="/sk/zmena-ip-adresy">zmena IP adresy</a>.</p>`,
       },
       {
         h2: 'Typ proxy a krajina',
@@ -73,7 +73,7 @@ export const SK_A: IntlPage[] = [
     nav: 'Rezidenčné proxy',
     pool: 'residential',
     keywords: ['rezidenčný proxy', 'rezidenčné proxy', 'kúpiť rezidenčné proxy', 'rotujúce rezidenčné proxy'],
-    title: `Rezidenčný proxy: domáce IP, od ${R} za GB | BurnerProxy`,
+    title: 'Rezidenčný proxy: domáca IP na jednu úlohu | BurnerProxy',
     description: `Rezidenčný proxy s IP adresami domácich pripojení. Výber krajiny a mesta, rotácia alebo relácia do ${S} minút. Od ${R} za GB.`,
     h1: 'Rezidenčný proxy: domáce IP adresy podľa krajiny a mesta',
     lead: `Rezidenčný proxy posiela vaše požiadavky z IP adries bežných domácich pripojení. Web vidí adresu domácej siete z vybranej krajiny, nie adresu dátového centra. Od ${R} za GB, a platíte len za použité gigabajty.`,
@@ -85,7 +85,7 @@ export const SK_A: IntlPage[] = [
       {
         h2: 'Krajina, mesto a dva režimy',
         html: `<p>Sieť má viac ako 26 miliónov IP adries v krajinách, ktorých je viac ako 180. Krajinu zvolíte vždy. Mesto je k dispozícii tam, kde ho rezidenčná sieť pokrýva, napríklad v Bratislave alebo v Žiline. V menších mestách môže byť voľných adries v danú chvíľu málo.</p>
-<p>Režim vyberáte pri každom zozname. Ak hľadáte „rotujúce rezidenčné proxy“, zvoľte <strong>rotáciu</strong>: každá požiadavka dostane novú adresu. <strong>Relácia</strong> drží jednu adresu od jednej minúty až do ${S} minút. Cena je v oboch režimoch rovnaká.</p>`,
+<p>Režim vyberáte pri každom zozname. Ak hľadáte „rotujúce rezidenčné proxy“, zvoľte <strong>rotáciu</strong>: každé nové spojenie dostane novú adresu. <strong>Relácia</strong> drží jednu adresu od jednej minúty až do ${S} minút. Cena je v oboch režimoch rovnaká.</p>`,
       },
       {
         h2: 'Kúpiť rezidenčné proxy v štyroch krokoch',
@@ -111,7 +111,7 @@ export const SK_A: IntlPage[] = [
       { q: 'Je rezidenčný proxy drahší než datacentrum?', a: `Áno. Rezidenčné sú od ${R} za GB, datacentrum od ${D} za GB. Adresa domáceho pripojenia je iný typ adresy ako serverová.` },
       { q: 'Dá sa vybrať konkrétne mesto?', a: 'Áno, tam, kde rezidenčná sieť mesto pokrýva, napríklad Bratislava alebo Žilina. V malých mestách môže byť adries v danú chvíľu málo.' },
       { q: 'Účtuje sa trafik aj vtedy, keď proxy nepoužívam?', a: 'Nie. Platíte iba za GB, ktoré prenesiete. Predplatné neexistuje a kredit nevyprší.' },
-      { q: 'Sú to čisté IP adresy?', a: 'Čistotu jednotlivej adresy negarantujeme. Adresy sú zo zdieľanej siete a v rotácii dostanete pri každej požiadavke inú adresu.' },
+      { q: 'Sú to čisté IP adresy?', a: 'Čistotu jednotlivej adresy negarantujeme. Adresy sú zo zdieľanej siete a v rotácii dostanete pri každom novom spojení inú adresu.' },
       { q: 'Aké kryptomeny prijímate?', a: 'Bitcoin, Monero, USDT (TRC20 alebo ERC20), Ethereum, Litecoin, USDC a Solana. Peňaženka sa vedie v dolároch.' },
       { q: 'Je k dispozícii API?', a: 'Áno, prístupy sa dajú vytvárať a riadiť cez API.' },
     ],
@@ -123,7 +123,7 @@ export const SK_A: IntlPage[] = [
     nav: 'Mobilné proxy',
     pool: 'mobile',
     keywords: ['mobilne proxy', 'mobilný proxy', 'mobilný proxy server', 'mobilná ip', '4g proxy slovensko'],
-    title: `Mobilné proxy 4G/5G: od ${M} za GB | BurnerProxy`,
+    title: 'Mobilné proxy 4G/5G: jedna úloha a môžete ísť ďalej | BurnerProxy',
     description: `Mobilné proxy na IP adresy operátorov 4G a 5G: rotácia alebo relácia do ${S} minút, platba len za GB. Registrácia e-mailom, krypto od ${C}.`,
     h1: 'Mobilné proxy: IP adresy operátorov 4G a 5G',
     lead: `Mobilné proxy posielajú požiadavky z adries mobilných operátorov, takže cieľová služba vidí mobilnú sieť. Od ${M} za GB, bez predplatného a bez mesačného poplatku. Kredit nevyprší.`,
@@ -148,7 +148,7 @@ export const SK_A: IntlPage[] = [
       },
       {
         h2: 'Rotácia alebo relácia pri mobilnej sieti',
-        html: `<p>Pri rotácii dostane každá požiadavka novú adresu operátora. Relácia drží tú istú adresu od jednej minúty až do ${S} minút, čo sa hodí pri prihlásení do účtu, ktorý má zostať na jednej adrese. Oba režimy stoja rovnako za GB a vyberiete ich pri vytváraní prístupu.</p>`,
+        html: `<p>Pri rotácii dostane každé nové spojenie novú adresu operátora. Relácia drží tú istú adresu od jednej minúty až do ${S} minút, čo sa hodí pri prihlásení do účtu, ktorý má zostať na jednej adrese. Oba režimy stoja rovnako za GB a vyberiete ich pri vytváraní prístupu.</p>`,
       },
       {
         h2: 'Čo mobilné proxy nerobia',
@@ -173,7 +173,7 @@ export const SK_A: IntlPage[] = [
     nav: 'Datacentrum proxy',
     pool: 'datacenter',
     keywords: ['datacentrum proxy', 'datacenter proxy server'],
-    title: `Datacentrum proxy: serverové IP, od ${D} za GB | BurnerProxy`,
+    title: 'Datacentrum proxy: serverové IP na jednorazovú prácu | BurnerProxy',
     description: `Datacentrum proxy z adries serverových sietí: rotácia alebo relácia do ${S} minút, výber krajiny v paneli a platba len za GB. Od ${D} za GB.`,
     h1: 'Datacentrum proxy: serverové IP adresy a platba za GB',
     lead: `Datacentrum proxy používa IP adresy z dátových centier. Od ${D} za GB, vhodné pre úlohy, kde nejde o domácu adresu. Dostupnosť krajín sa mení a zobrazí sa vtedy, keď vytvárate zoznam.`,
@@ -192,7 +192,7 @@ r = requests.get("https://example.com", proxies=proxies)</pre>`,
       },
       {
         h2: 'Režim, krajina a protokol',
-        html: `<p>Datacentrum má rotáciu aj reláciu. Rotácia dá novú IP adresu pri každej požiadavke, relácia drží jednu adresu od jednej minúty do ${S} minút. Krajinu zvolíte v paneli. Pokrytie datacentra sa pre jednotlivé krajiny mení, preto ho nesľubujeme pre konkrétnu krajinu. Protokoly sú HTTP, HTTPS a SOCKS5.</p>`,
+        html: `<p>Datacentrum má rotáciu aj reláciu. Rotácia dá novú IP adresu pri každom novom spojení, relácia drží jednu adresu od jednej minúty do ${S} minút. Krajinu zvolíte v paneli. Pokrytie datacentra sa pre jednotlivé krajiny mení, preto ho nesľubujeme pre konkrétnu krajinu. Protokoly sú HTTP, HTTPS a SOCKS5.</p>`,
       },
       {
         h2: 'Ako začať s datacentrum proxy',

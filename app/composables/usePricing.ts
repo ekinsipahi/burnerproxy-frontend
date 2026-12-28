@@ -13,7 +13,8 @@ interface ProxyType { slug: string; tiers: Tier[] }
 export function usePricing() {
   const api = useApi()
   const { data } = useAsyncData('proxy-types', () =>
-    api.get<ProxyType[]>(API.billing.proxyTypes).catch(() => [] as ProxyType[]),
+    // an address that answers with something else, a parking page for one, counts as no answer
+    api.get<ProxyType[]>(API.billing.proxyTypes).then(list => (Array.isArray(list) ? list : [])).catch(() => [] as ProxyType[]),
   { lazy: true })
 
   function ladder(slug: PoolSlug): Array<[number, number]> {

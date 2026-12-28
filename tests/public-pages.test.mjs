@@ -107,7 +107,7 @@ for (const file of sources) assert.ok(!/query\.email|query: [^\n]*\bemail\b|[?&]
 for (const file of ['app/components/EmailStart.vue', 'app/components/AuthField.vue', ...SIGN_IN.map(name => `app/pages/${name}.vue`)]) assert.ok(!/<(input|AuthField)\s[^>]*\s:?name=/.test(code(file)), `${file} names a field of a form`)
 
 // This shop stands alone: no other shop is named anywhere, and the public text makes no promise the lines cannot keep
-const OTHERS = /ipsterr|proxysterr|maskaproxy|qualproxy|proxypal/i
+const OTHERS = /ipsterr|proxysterr|maskaproxy|qualproxy|proxypal|cozyproxy|haulproxy|basketproxy|labelproxy/i
 for (const file of [...sources, ...files('server', /\.ts$/), ...files('i18n', /\.json$/), 'nuxt.config.ts', 'public/robots.txt', 'public/site.webmanifest']) {
   assert.ok(!OTHERS.test(read(file)), `${file} names another shop`)
 }

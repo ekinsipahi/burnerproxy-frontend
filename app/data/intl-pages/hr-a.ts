@@ -13,7 +13,7 @@ export const HR_A: IntlPage[] = [
     title: 'Proksi server: plaćate samo po GB | BurnerProxy',
     description: `Proksi server s rezidencijalnim, mobilnim ili datacenter adresama. Rotacija ili ista adresa u sesiji, uplata kriptovalutom od ${C}, plaćate samo potrošene GB.`,
     h1: 'Kupite proksi server, plaćate po GB',
-    lead: 'Proksi server je posrednik između vašeg programa i web-mjesta koje posjećujete. Kupujete ga na jednom računu, otvarate liniju u nadzornoj ploči i plaćate samo GB koje potrošite. Adrese se mogu mijenjati pri svakom zahtjevu ili ostati iste u sesiji, a biraju se za svaku listu po istoj cijeni.',
+    lead: 'Proksi server je posrednik između vašeg programa i web-mjesta koje posjećujete. Kupujete ga na jednom računu, otvarate liniju u nadzornoj ploči i plaćate samo GB koje potrošite. Adrese se mogu mijenjati pri svakoj novoj vezi ili ostati iste u sesiji, a biraju se za svaku listu po istoj cijeni.',
     sections: [
       {
         h2: 'Tri vrste pristupa na jednom računu',
@@ -37,13 +37,13 @@ export const HR_A: IntlPage[] = [
       },
       {
         h2: 'Proxy server koji se mijenja ili ostaje isti',
-        html: `<p>Proxy poslužitelj može slati svaki zahtjev s novom IP adresom (rotacija) ili držati istu adresu u sesiji od 1 minute do ${S} minuta.</p>
+        html: `<p>Proxy poslužitelj može otvarati svaku novu vezu s nove IP adrese (rotacija) ili držati istu adresu u sesiji od 1 minute do ${S} minuta.</p>
 <p>Rotacija odgovara programima koji šalju mnogo zahtjeva, a sesija onima kojima treba ista adresa nekoliko minuta. Izbor vrijedi za cijelu listu.</p>`,
       },
       {
         h2: 'Plaćanje po GB, bez pretplate',
         html: `<p>Plaćate samo GB koje potrošite. Nema pretplate, ništa se ne obnavlja samo od sebe, a sredstva na računu nemaju rok trajanja.</p>
-<p>Na cijenu utječe najveća pojedinačna uplata: veća uplata znači nižu cijenu po GB. Jednom dostignuta cijena ne vraća se gore. Cjelovit cjenik vidite u nadzornoj ploči nakon registracije.</p>`,
+<p>Na cijenu utječe najveća pojedinačna uplata: veća uplata znači nižu cijenu po GB. Dostignuti cjenovni razred ostaje vaš. Cjelovit cjenik vidite u nadzornoj ploči nakon registracije.</p>`,
       },
       {
         h2: 'Što čuvamo, a što ne',
@@ -52,7 +52,7 @@ export const HR_A: IntlPage[] = [
       },
       {
         h2: 'Protokoli, API i podrška',
-        html: `<p>Linija radi preko HTTP, HTTPS i SOCKS5 s korisničkim imenom i lozinkom. Nema popisa dopuštenih IP adresa, a broj istovremenih veza nije ograničen. Postoje API i program za preprodavače.</p>
+        html: `<p>Linija radi preko HTTP, HTTPS i SOCKS5 s korisničkim imenom i lozinkom. Nema popisa dopuštenih IP adresa. Velik posao? Otvorite još jednu liniju. Postoje API i program za preprodavače.</p>
 <p>Chrome i Firefox ne mogu se prijaviti na SOCKS5 s lozinkom, pa u pregledniku koristite HTTP port iste linije. Port je prikazan uz svaku liniju u nadzornoj ploči.</p>`,
       },
     ],
@@ -91,13 +91,13 @@ export const HR_A: IntlPage[] = [
       },
       {
         h2: 'Rotacija ili ista adresa u sesiji',
-        html: `<p>Rezidencijalna linija može mijenjati adresu pri svakom zahtjevu ili držati istu adresu u sesiji od 1 minute do ${S} minuta. Izbor radite za svaku listu, po istoj cijeni.</p>
+        html: `<p>Rezidencijalna linija može mijenjati adresu pri svakoj novoj vezi ili držati istu adresu u sesiji od 1 minute do ${S} minuta. Izbor radite za svaku listu, po istoj cijeni.</p>
 <p>Kad sesija istekne, sljedeći zahtjev ide preko nove adrese.</p>`,
       },
       {
         h2: 'Cijena po GB',
         html: `<p>Rezidencijalni pool kreće od ${R} po GB. Plaćate samo GB koje potrošite, bez pretplate i bez obnavljanja.</p>
-<p>Odlučuje najveća pojedinačna uplata, pa što uplatite više odjednom, to je cijena po GB niža. Jednom dostignuta cijena ostaje i ne vraća se gore. Potpuni cjenik ćete vidjeti u nadzornoj ploči.</p>`,
+<p>Odlučuje najveća pojedinačna uplata, pa što uplatite više odjednom, to je cijena po GB niža. Cjenovni razred ostaje i nakon manje uplate. Potpuni cjenik ćete vidjeti u nadzornoj ploči.</p>`,
       },
       {
         h2: 'Protokoli i prijava',
@@ -147,12 +147,12 @@ export const HR_A: IntlPage[] = [
       },
       {
         h2: 'Rotacija i sesija',
-        html: `<p>Mobilna linija rotira adresu pri svakom zahtjevu ili drži istu u sesiji do ${S} minuta. Izbor vrijedi za svaku listu i ne mijenja cijenu.</p>`,
+        html: `<p>Mobilna linija rotira adresu pri svakoj novoj vezi ili drži istu u sesiji do ${S} minuta. Izbor vrijedi za svaku listu i ne mijenja cijenu.</p>`,
       },
       {
         h2: 'Cijena po GB',
         html: `<p>Mobilni pool kreće od ${M} po GB. Plaćate samo GB koje potrošite, a sredstva na računu nemaju rok trajanja.</p>
-<p>Što je veća najveća pojedinačna uplata, to je niža cijena po GB. Jednom dostignuta cijena više se ne vraća gore.</p>`,
+<p>Što je veća najveća pojedinačna uplata, to je niža cijena po GB. Cjenovni razred koji dostignete zadržavate.</p>`,
       },
       {
         h2: 'Postavljanje u program',
@@ -201,11 +201,11 @@ export const HR_A: IntlPage[] = [
       {
         h2: 'Cijena po GB',
         html: `<p>Datacenter pool kreće od ${D} po GB. Plaćate samo potrošene GB, a sredstva nemaju rok trajanja.</p>
-<p>Visina cijene ovisi o najvećoj pojedinačnoj uplati. Ono što jednom dostignete, više se ne vraća na višu cijenu.</p>`,
+<p>Visina cijene ovisi o najvećoj pojedinačnoj uplati. Cjenovni razred koji ste dostigli ne gubite.</p>`,
       },
       {
         h2: 'Rotacija i sesija za svaku listu',
-        html: `<p>Lista može slati svaki zahtjev s novom adresom ili držati jednu adresu do ${S} minuta. Trajanje sesije birate pri otvaranju liste, a ono ne mijenja cijenu po GB.</p>`,
+        html: `<p>Lista može otvarati svaku novu vezu s nove adrese ili držati jednu adresu do ${S} minuta. Trajanje sesije birate pri otvaranju liste, a ono ne mijenja cijenu po GB.</p>`,
       },
       {
         h2: 'Primjer u terminalu',

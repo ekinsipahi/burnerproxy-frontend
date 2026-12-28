@@ -18,14 +18,14 @@ export const SK_B: IntlPage[] = [
     nav: 'Zmena IP adresy',
     keywords: ['zmena ip adresy', 'zmenit ip adresu', 'zmeniť ip adresu', 'zmena ip', 'rotujúce proxy', 'rotujúca ip proxy', 'rotujúci proxy server'],
     title: 'Zmena IP adresy: rotácia alebo pevná relácia | BurnerProxy',
-    description: `Zmena IP adresy pri každej požiadavke, alebo tá istá adresa až ${S} minút. Režim volíte pri zozname, cena za GB je rovnaká a platíte len za dáta.`,
-    h1: 'Zmena IP adresy: nová adresa pri každej požiadavke',
-    lead: `Zmena IP adresy znamená, že váš program pri každom spojení dostane inú adresu z poolu. Na BurnerProxy si zvolíte jeden z dvoch režimov: rotáciu, pri ktorej sa adresa mení pri každej požiadavke, alebo reláciu, pri ktorej zostane tá istá adresa až ${S} minút. Oba režimy stoja rovnako a platíte len za prenesené gigabajty.`,
+    description: `Zmena IP adresy pri každom novom spojení, alebo tá istá adresa až ${S} minút. Režim volíte pri zozname, cena za GB je rovnaká a platíte len za dáta.`,
+    h1: 'Zmena IP adresy: nová adresa pri každom novom spojení',
+    lead: `Zmena IP adresy znamená, že váš program pri každom spojení dostane inú adresu z poolu. Na BurnerProxy si zvolíte jeden z dvoch režimov: rotáciu, pri ktorej sa adresa mení pri každom novom spojení, alebo reláciu, pri ktorej zostane tá istá adresa až ${S} minút. Oba režimy stoja rovnako a platíte len za prenesené gigabajty.`,
     sections: [
       {
-        h2: 'Rotujúce proxy: nová IP adresa pri každej požiadavke',
-        html: `<p>Rotácia znamená, že každá požiadavka odíde z inej adresy. Program o tom nemusí vedieť: nastavíte ho na jednu proxy a zvyšok rieši pool. Rotácia sa hodí na zber údajov z veľkého počtu stránok, kde je výhodnejšie rozdeliť požiadavky na viac adries.</p>
-<p>Ľudia to hľadajú pod názvami „rotujúca IP proxy“ alebo „rotujúci proxy server“. Ide o ten istý riadok: zapnete rotáciu a každá požiadavka dostane inú adresu.</p>`,
+        h2: 'Rotujúce proxy: nová IP adresa pri každom novom spojení',
+        html: `<p>Rotácia znamená, že každé nové spojenie odíde z inej adresy. Program o tom nemusí vedieť: nastavíte ho na jednu proxy a zvyšok rieši pool. Rotácia sa hodí na zber údajov z veľkého počtu stránok, kde je výhodnejšie rozdeliť požiadavky na viac adries.</p>
+<p>Ľudia to hľadajú pod názvami „rotujúca IP proxy“ alebo „rotujúci proxy server“. Ide o ten istý riadok: zapnete rotáciu a každé nové spojenie dostane inú adresu.</p>`,
       },
       {
         h2: 'Relácia: rovnaká adresa do 120 minút',
@@ -62,7 +62,7 @@ export const SK_B: IntlPage[] = [
       },
     ],
     faqs: [
-      { q: 'Ako často sa IP adresa mení v rotácii?', a: `Pri rotácii dostane každá požiadavka inú adresu z poolu. Pri relácii sa adresa mení až po čase, ktorý zvolíte, najviac po ${S} minútach.` },
+      { q: 'Ako často sa IP adresa mení v rotácii?', a: `Pri rotácii dostane každé nové spojenie inú adresu z poolu. Pri relácii sa adresa mení až po čase, ktorý zvolíte, najviac po ${S} minútach.` },
       { q: 'Stojí rotácia viac ako relácia?', a: 'Nie. Oba režimy sú v rovnakej cene za gigabajt a režim volíte pri každom zozname.' },
       { q: 'Môžem režim nastaviť pre celý účet naraz?', a: 'Režim sa nastavuje pri každom zozname, nie pre celý účet. Ak chcete mať rotáciu aj reláciu, vytvorte dva zoznamy.' },
       { q: 'Prečo sa moja adresa nemenila?', a: 'Pri relácii sa adresa drží až do konca nastaveného času. Skontrolujte aj to, či program posiela požiadavky cez proxy a nie priamo.' },
@@ -195,7 +195,7 @@ export const SK_B: IntlPage[] = [
       },
       {
         h2: 'Rotácia alebo relácia pre Slovensko',
-        html: `<p>V rezidenčnom poolu pre Slovensko zvolíte rotáciu, pri ktorej každá požiadavka dostane inú adresu. Alebo reláciu, ktorá držie jednu adresu od 1 minúty až po ${S} minút. Režim sa nastavuje pri zozname, takže jeden účet môže mať oba typy naraz.</p>`,
+        html: `<p>V rezidenčnom poolu pre Slovensko zvolíte rotáciu, pri ktorej každé nové spojenie dostane inú adresu. Alebo reláciu, ktorá držie jednu adresu od 1 minúty až po ${S} minút. Režim sa nastavuje pri zozname, takže jeden účet môže mať oba typy naraz.</p>`,
       },
       {
         h2: 'Mestá v selektore',
@@ -219,7 +219,7 @@ export const SK_B: IntlPage[] = [
       { q: 'Môžem na Slovensku kúpiť proxy bez dokladov?', a: 'Áno. Registrácia potrebuje len e-mail a heslo. Nepýta sa doklad, selfie ani telefónne číslo, pri žiadnej sume.' },
       { q: 'Je v poolu aj mobilná slovenská IP?', a: `Áno, mobilné adresy operátorov pre Slovensko sú k dispozícii. Mobilný riadok sa otvára od približne 1 GB kreditu, od ${M} za GB.` },
       { q: 'Môžem si vybrať konkrétne mesto, napríklad Žilinu?', a: 'Áno, v rezidenčnom poolu je Žilina v selektore spolu s ďalšími mestami. V malých mestách môže byť adries v danú chvíľu málo.' },
-      { q: 'Je to rotujúca alebo stála IP?', a: `Obe možnosti. Pri rotácii sa mení každá požiadavka. Pri relácii sa jedna adresa drží od 1 do ${S} minút. Stálu adresu na mesiace nepredávame.` },
+      { q: 'Je to rotujúca alebo stála IP?', a: `Obe možnosti. Pri rotácii sa adresa mení pri každom novom spojení. Pri relácii sa jedna adresa drží od 1 do ${S} minút. Stálu adresu na mesiace nepredávame.` },
       { q: 'Aká je cena za slovenskú IP?', a: `Platíte za gigabajt, nie za adresu. Najnižšia sadzba je ${R} za GB v rezidenčnom poolu a ${M} za GB v mobilnom. Pri menšom dobití je sadzba vyššia.` },
       { q: 'Dá sa režim zmeniť aj neskôr?', a: 'Režim sa nastavuje pri zozname. Ak chcete iný režim, vytvorte nový zoznam s požadovanou dĺžkou relácie.' },
     ],

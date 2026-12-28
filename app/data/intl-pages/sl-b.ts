@@ -37,9 +37,9 @@ export const SL_B: IntlPage[] = [
 <p>Proxy ne šifrira prometa in ne spreminja prstnega odtisa brskalnika. Deluje samo v programu, v katerem ga nastavite. Šifriranje do cilja zagotovi naslov, ki se začne s https. Uporabniško ime in geslo vidite samo vi, za povezavo pa ni treba dodajati vašega IP-ja v seznam dovoljenih.</p>`,
       },
       {
-        h2: 'Brez seznama IP-jev in brez omejitve povezav',
+        h2: 'Brez seznama IP-jev, za več dela več linij',
         html: `<p>Pri nas seznama dovoljenih IP-jev ni. Program se prijavi z uporabniškim imenom in geslom iz linije, zato prijava deluje od koder koli, kjer je program nastavljen.</p>
-<p>Omejitve števila sočasnih povezav tudi ni. Več programov lahko uporablja isto linijo hkrati, na primer orodje za zbiranje podatkov in brskalnik za pregled rezultatov. Cena se pri tem ne spreminja, računa se samo prenesen gigabajt.</p>`,
+<p>Več programov lahko uporablja isto linijo hkrati, na primer orodje za zbiranje podatkov in brskalnik za pregled rezultatov. Cena se pri tem ne spreminja, računa se samo prenesen gigabajt.</p>`,
       },
       {
         h2: 'Nastavitev SOCKS5 proxyja v programu',
@@ -81,7 +81,7 @@ export const SL_B: IntlPage[] = [
       },
       {
         q: 'Ali lahko isto linijo uporabljam v več programih hkrati?',
-        a: 'Da. Omejitve števila sočasnih povezav ni. Vsak program nastavite z istim naslovom, vrati, uporabniškim imenom in geslom.',
+        a: 'Da. Vsak program nastavite z istim naslovom, vrati, uporabniškim imenom in geslom.',
       },
       {
         q: 'Ali kupim stalen IP za SOCKS5?',
@@ -124,7 +124,7 @@ export const SL_B: IntlPage[] = [
       {
         h2: 'Slovenski proxy: rezidenčni in mobilni',
         html: `<p>Državo izberete pri ustvarjanju linije, enako kot pri drugih državah. Rezidenčni bazen dobi IP-je domačih priključkov; podrobnosti so na strani <a href="/sl/rezidencni-proxy">rezidenčni proxy</a>. Mobilni bazen dobi naslove operaterjev 4G in 5G, več je na strani <a href="/sl/mobilni-proxy-4g">mobilni proxy 4G</a>.</p>
-<p>Rotacija da nov IP ob vsaki zahtevi. Lepljiva seja drži isti naslov od 1 minute do ${S} minut. Obe možnosti stanejo enako, izbirate ju za vsak seznam posebej.</p>`,
+<p>Rotacija da nov IP ob vsaki novi povezavi. Lepljiva seja drži isti naslov od 1 minute do ${S} minut. Obe možnosti stanejo enako, izbirate ju za vsak seznam posebej.</p>`,
       },
       {
         h2: 'Proxy Slovenija po mestih',

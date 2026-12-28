@@ -21,7 +21,7 @@ export const FI_A: IntlPage[] = [
       {
         h2: 'Kolme poolia yhdellä saldolla',
         html: `<p>Saldo on yksi, mutta linjoja voi avata kolmesta poolista. <a href="/fi/asuinkayttoinen-proxy">Asuinkäyttöiset</a> osoitteet tulevat kotitalouksien liittymistä, <a href="/fi/mobiili-proxy">mobiilipooli</a> käyttää operaattoreiden 4G- ja 5G-verkkoja, ja <a href="/fi/datacenter-proxy">datacenter</a>-pooli antaa palvelinkeskusten osoitteet. Asuinkäyttöisen alin hinta on ${R} per GB, mobiilin ${M} ja datacenterin ${D}.</p>
-<p>Ilmoitetut hinnat ovat alimpia. Mitä suuremman kertatäydennyksen teet, sitä alempi GB-hinta on, eikä kerran saavutettu hinta nouse takaisin. Koko hintataulukon näet kirjautumisen jälkeen.</p>`,
+<p>Ilmoitetut hinnat ovat alimpia. Mitä suuremman kertatäydennyksen teet, sitä alempi GB-hinta on, ja saavutettu porras pysyy sinulla. Koko hintataulukon näet kirjautumisen jälkeen.</p>`,
       },
       {
         h2: 'Osta proxy palvelin neljällä askeleella',
@@ -31,7 +31,7 @@ export const FI_A: IntlPage[] = [
 <li>Avaa linja paneelissa. Valitse maa, vaihtuva IP tai sessio sekä HTTP, HTTPS tai SOCKS5.</li>
 <li>Kopioi käyttäjätunnus, salasana ja portti ohjelmaasi. Portti näkyy linjan vieressä.</li>
 </ol>
-<p>Linja toimii ilman IP-listaa, eikä samanaikaisten yhteyksien määrää ole rajattu. Vaihtuvasta osoitteesta ja sessiosta on tarkemmin sivulla <a href="/fi/vaihda-ip">vaihda IP</a>.</p>`,
+<p>Linja toimii ilman IP-listaa. Iso työ? Avaa toinen linja. Vaihtuvasta osoitteesta ja sessiosta on tarkemmin sivulla <a href="/fi/vaihda-ip">vaihda IP</a>.</p>`,
       },
       {
         h2: 'Kryptolla tai kortilla',
@@ -82,7 +82,7 @@ export const FI_A: IntlPage[] = [
       },
       {
         h2: 'Maa, kaupunki ja tila',
-        html: `<p>Maan voi valita aina. Kaupungin voi valita siellä, missä pooli sen kattaa. Pienissä kaupungeissa vapaita osoitteita voi hetkellä olla vähän, joten suuremmissa töissä kannattaa valita maa. Tiloja on kaksi: vaihtuva IP vaihtuu jokaisella pyynnöllä, ja sessio pitää saman osoitteen 1 minuutista ${S} minuuttiin. Tilan valitset linjaa luodessa, ja hinta on sama. Lisätietoja vaihtuvasta osoitteesta on sivulla <a href="/fi/vaihda-ip">vaihda IP</a>.</p>`,
+        html: `<p>Maan voi valita aina. Kaupungin voi valita siellä, missä pooli sen kattaa. Pienissä kaupungeissa vapaita osoitteita voi hetkellä olla vähän, joten suuremmissa töissä kannattaa valita maa. Tiloja on kaksi: vaihtuva IP vaihtuu jokaisella uudella yhteydellä, ja sessio pitää saman osoitteen 1 minuutista ${S} minuuttiin. Tilan valitset linjaa luodessa, ja hinta on sama. Lisätietoja vaihtuvasta osoitteesta on sivulla <a href="/fi/vaihda-ip">vaihda IP</a>.</p>`,
       },
       {
         h2: 'Osta asuinkäyttöinen proxy neljässä vaiheessa',
@@ -144,11 +144,11 @@ export const FI_A: IntlPage[] = [
       },
       {
         h2: 'Vaihtuva IP ja sessio mobiilissa',
-        html: `<p>Vaihtuva IP vaihtuu jokaisella pyynnöllä. Sessio tarjoaa saman osoitteen 1 minuutista enintään ${S} minuuttiin, ja sitä kannattaa käyttää pidemmissä työjaksoissa, joissa sama osoite on tarpeen. Tila valitaan listaa luodessa, eikä hinta riipu siitä.</p>`,
+        html: `<p>Vaihtuva IP vaihtuu jokaisella uudella yhteydellä. Sessio tarjoaa saman osoitteen 1 minuutista enintään ${S} minuuttiin, ja sitä kannattaa käyttää pidemmissä työjaksoissa, joissa sama osoite on tarpeen. Tila valitaan listaa luodessa, eikä hinta riipu siitä.</p>`,
       },
       {
         h2: 'Hinta per GB',
-        html: `<p>Maksat vain käytetyt GB:t, alkaen ${M}. Hinta laskee suuremmilla kertatäydennyksillä, eikä kerran saavutettu hinta nouse takaisin. Tilausta tai kuukausivuokraa ei ole. Haku mobiili proxy suomi tarkoittaa Suomen mobiilipoolia, ja sen saatavuus näkyy paneelin maalistassa. Muut tyypit löytyvät <a href="/fi/osta-proxy">pääsivulta</a>.</p>`,
+        html: `<p>Maksat vain käytetyt GB:t, alkaen ${M}. Hinta laskee suuremmilla kertatäydennyksillä, ja saavutettu porras jää sinulle. Tilausta tai kuukausivuokraa ei ole. Haku mobiili proxy suomi tarkoittaa Suomen mobiilipoolia, ja sen saatavuus näkyy paneelin maalistassa. Muut tyypit löytyvät <a href="/fi/osta-proxy">pääsivulta</a>.</p>`,
       },
     ],
     faqs: [
@@ -168,7 +168,7 @@ export const FI_A: IntlPage[] = [
     nav: 'Datacenter proxy',
     pool: 'datacenter',
     keywords: ['datacenter proxy', 'osta datacenter proxy', 'datacenter proxy suomi', 'datakeskus proxy'],
-    title: `Datacenter proxy, alkaen ${D} per GB | BurnerProxy`,
+    title: 'Datacenter proxy yhteen työhön: käytä ja unohda | BurnerProxy',
     description: `Datacenter proxy palvelinkeskusten IP-osoitteilla. Alkaen ${D} per GB, krypto vähintään ${C} tai kortti vähintään ${K}, rekisteröinti sähköpostilla.`,
     h1: 'Datacenter proxy: palvelinkeskusten IP-osoitteet per GB',
     lead: `Datacenter-proxy lähettää liikenteen palvelinkeskusten IP-osoitteista, ei kotiliittymistä. Se on eri tuote kuin asuinkäyttöinen proxy, ja sen alin hinta, ${D} per GB, on kolmesta tyypistä alin.`,

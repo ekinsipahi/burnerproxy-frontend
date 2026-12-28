@@ -9,22 +9,22 @@ export const LT_B: IntlPage[] = [
     group: 'rotating',
     nav: 'IP keitiklis',
     keywords: ['ip keitiklis', 'ip keitimas', 'keisti IP adresą', 'rotuojantys proxy', 'rotacinis proxy'],
-    title: 'IP keitiklis: naujas IP kiekvienai užklausai | BurnerProxy',
-    description: `IP keitiklis: kiekviena užklausa gali gauti naują IP adresą, arba ta pati sesija išlaiko vieną iki ${S} min. Mokate už GB.`,
-    h1: 'IP keitiklis: kiekviena užklausa su nauju IP adresu',
-    lead: `IP keitiklis tai linija, kuri kiekvieną užklausą siunčia per kitą IP adresą iš jūsų pasirinktos šalies. Yra du režimai: rotuojantis, kai adresas keičiasi kiekvienai užklausai, ir pastovi sesija, kai tas pats adresas išlieka iki ${S} minučių. Abu režimai kainuoja tiek pat už GB, ir juos pasirenkate kiekvienam sąrašui atskirai.`,
+    title: 'IP keitiklis: naujas IP kiekvienam naujam ryšiui | BurnerProxy',
+    description: `IP keitiklis: kiekvienas naujas ryšys gali gauti naują IP adresą, arba ta pati sesija išlaiko vieną iki ${S} min. Mokate už GB.`,
+    h1: 'IP keitiklis: kiekvienas naujas ryšys su nauju IP adresu',
+    lead: `IP keitiklis tai linija, kuri kiekvieną naują ryšį atidaro per kitą IP adresą iš jūsų pasirinktos šalies. Yra du režimai: rotuojantis, kai adresas keičiasi kiekvienam naujam ryšiui, ir pastovi sesija, kai tas pats adresas išlieka iki ${S} minučių. Abu režimai kainuoja tiek pat už GB, ir juos pasirenkate kiekvienam sąrašui atskirai.`,
     sections: [
       {
-        h2: 'Rotuojantys proxy: nauja IP kiekvienai užklausai',
-        html: `<p>Rotuojantis režimas reiškia, kad kiekviena užklausa per proxy gauna kitą IP adresą. Jūsų programa ar skriptas nieko papildomai neturi daryti. Pakanka nukreipti ryšį į liniją, o adresus parenka pati paslauga iš pasirinktos šalies.</p>
+        h2: 'Rotuojantys proxy: nauja IP kiekvienam naujam ryšiui',
+        html: `<p>Rotuojantis režimas reiškia, kad kiekvienas naujas ryšys per proxy gauna kitą IP adresą. Jūsų programa ar skriptas nieko papildomai neturi daryti. Pakanka nukreipti ryšį į liniją, o adresus parenka pati paslauga iš pasirinktos šalies.</p>
 <p>Frazė „rotacinis proxy“ reiškia tą patį, ką ir „rotuojantys proxy“. Šis režimas tinka, kai reikia daug skirtingų adresų: pavyzdžiui, patikrinti, kaip puslapis atrodo iš kelių vietų, arba paskirstyti užklausas per daugelį IP vienoje šalyje.</p>
 <p>Rotuojančiame režime nėra prasmės laukti, kad adresas pasikartotų. Jei jums reikia, kad vienas adresas išliktų kelias minutes, pasirinkite pastovią sesiją.</p>`,
       },
       {
         h2: 'Keisti IP adresą: kaip tai veikia',
         html: `<p>Žmonės ieško ir frazės „ip keitimas“, bet praktiškai kalbama apie tą patį: kad svetainė matytų kitą adresą nei jūsų ryšio. Keitiklis tai daro tik tos programos, kuriai nustatėte proxy, ryšiui.</p>
-<p>Pastovi sesija laiko vieną adresą nuo vienos minutės iki ${S} minučių. Po to ateina kitas adresas. Tai patogu, kai programa turi matyti tą pačią vietą per visą darbo seansą, o ne kas užklausą.</p>
-<p>Rezidentinių IP kaina prasideda nuo ${R} už GB, mobiliųjų nuo ${M}, duomenų centro nuo ${D}. Kaina už GB mažėja, kai didėja jūsų didžiausias vienas papildymas, ir pasiekta kaina nebepakyla.</p>`,
+<p>Pastovi sesija laiko vieną adresą nuo vienos minutės iki ${S} minučių. Po to ateina kitas adresas. Tai patogu, kai programa turi matyti tą pačią vietą per visą darbo seansą, o ne kaskart naują.</p>
+<p>Rezidentinių IP kaina prasideda nuo ${R} už GB, mobiliųjų nuo ${M}, duomenų centro nuo ${D}. Kaina už GB mažėja, kai didėja jūsų didžiausias vienas papildymas, o pasiekta pakopa lieka jūsų.</p>`,
       },
       {
         h2: 'Ar tai telefono ar naršyklės nustatymas',
@@ -40,7 +40,7 @@ export const LT_B: IntlPage[] = [
 <li>Sukurkite sąrašą, pasirinkite šalį ir režimą: rotuojantį arba pastovią sesiją.</li>
 <li>Nukopijuokite prisijungimo duomenis ir prievadą į savo programą ar skriptą.</li>
 </ol>
-<p>Linija veikia per HTTP, HTTPS ir SOCKS5, o vienu metu vykstančių ryšių skaičius neribojamas. Kreditai neturi galiojimo termino, todėl balansą galite papildyti tada, kada reikia.</p>
+<p>Linija veikia per HTTP, HTTPS ir SOCKS5. Dideliam darbui atidarykite dar vieną liniją. Kreditai neturi galiojimo termino, todėl balansą galite papildyti tada, kada reikia.</p>
 <p>Jei dar tik pradedate, pirmiausia perskaitykite <a href="/lt/kas-yra-proxy">kas yra proxy</a> ir palyginkite tipus puslapiuose <a href="/lt/rezidentiniai-proxy">rezidentiniai proxy</a> ir <a href="/lt/mobilieji-proxy">mobilieji proxy</a>.</p>`,
       },
       {
@@ -56,7 +56,7 @@ export const LT_B: IntlPage[] = [
       },
       {
         q: 'Kiek kartų keičiasi IP adresas?',
-        a: `Rotuojančiame režime kiekviena užklausa gauna kitą adresą. Pastovioje sesijoje adresas išlieka nuo vienos minutės iki ${S} minučių, po to ateina kitas.`,
+        a: `Rotuojančiame režime kiekvienas naujas ryšys gauna kitą adresą. Pastovioje sesijoje adresas išlieka nuo vienos minutės iki ${S} minučių, po to ateina kitas.`,
       },
       {
         q: 'Ar galima turėti pastovų IP adresą visam laikui?',
@@ -242,7 +242,7 @@ export const LT_B: IntlPage[] = [
       {
         h2: 'Pastovi sesija ir rotuojantis režimas',
         html: `<p>Pastovi sesija laiko IP adresą nuo vienos minutės iki ${S} minučių. Jei darbas reikalauja, kad adresas nesikeistų per visą seansą, rinkitės pastovų režimą.</p>
-<p>Rotuojantis režimas duoda naują adresą kiekvienai užklausai, todėl jis geriau tinka atskiroms užklausoms, o ne vienam seansui. Režimą pasirenkate kiekvienam sąrašui, kaina už GB abiem vienoda.</p>`,
+<p>Rotuojantis režimas duoda naują adresą kiekvienam naujam ryšiui, todėl jis geriau tinka atskiroms užklausoms, o ne vienam seansui. Režimą pasirenkate kiekvienam sąrašui, kaina už GB abiem vienoda.</p>`,
       },
       {
         h2: 'Kokį IP tipą rinktis',
@@ -274,7 +274,7 @@ export const LT_B: IntlPage[] = [
       },
       {
         q: 'Ar galima kiekvienai TikTok užklausai gauti naują adresą?',
-        a: 'Taip, rotuojančiame režime kiekviena užklausa gauna kitą IP. Tam verta sukurti atskirą sąrašą, kad jis nesimaišytų su pastovios sesijos darbu.',
+        a: 'Taip, jei programa kiekvienai užklausai atidaro naują ryšį: rotuojančiame režime IP keičiasi su kiekvienu nauju ryšiu. Tam verta sukurti atskirą sąrašą, kad jis nesimaišytų su pastovios sesijos darbu.',
       },
       {
         q: 'Kaip mokama?',

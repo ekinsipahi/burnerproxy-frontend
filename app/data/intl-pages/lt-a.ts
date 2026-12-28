@@ -35,12 +35,12 @@ export const LT_A: IntlPage[] = [
       },
       {
         h2: 'Socks5 proksi ir HTTP prievadai',
-        html: `<p>Kiekviena eilutė veikia per HTTP, HTTPS ir SOCKS5, o prisijungiama vartotojo vardu ir slaptažodžiu. IP prieigos sąrašo nėra, todėl jūsų adreso nereikia įtraukti. Jungčių vienu metu skaičius neribojamas.</p>
+        html: `<p>Kiekviena eilutė veikia per HTTP, HTTPS ir SOCKS5, o prisijungiama vartotojo vardu ir slaptažodžiu. IP prieigos sąrašo nėra, todėl jūsų adreso nereikia įtraukti. Didelis darbas? Atidarykite dar vieną eilutę.</p>
 <p>Jei programa reikalauja socks5 proksi, pasirinkite SOCKS5 prievadą. Chrome ir Firefox negali prisijungti prie SOCKS5 su slaptažodžiu, todėl naršyklėje naudokite tos pačios eilutės HTTP prievadą. Prievadas rodomas šalia kiekvienos eilutės valdymo skydelyje.</p>`,
       },
       {
         h2: 'Rotuojantis IP ar pastovi sesija',
-        html: `<p>Rotuojantis režimas duoda naują IP kiekvienai užklausai. Pastovi sesija išlaiko tą patį IP nuo vienos minutės iki ${S} minučių. Režimą parenkate kiekvienam sąrašui atskirai, o kaina nuo to nepriklauso. Daugiau apie IP keitimą rasite puslapyje <a href="/lt/ip-keitiklis">IP keitiklis</a>.</p>`,
+        html: `<p>Rotuojantis režimas duoda naują IP kiekvienam naujam ryšiui. Pastovi sesija išlaiko tą patį IP nuo vienos minutės iki ${S} minučių. Režimą parenkate kiekvienam sąrašui atskirai, o kaina nuo to nepriklauso. Daugiau apie IP keitimą rasite puslapyje <a href="/lt/ip-keitiklis">IP keitiklis</a>.</p>`,
       },
       {
         h2: 'Pulai ir kur ieškoti daugiau',
@@ -93,7 +93,7 @@ export const LT_A: IntlPage[] = [
     sections: [
       {
         h2: 'Kaip veikia rezidentinis proxy',
-        html: `<p>Rezidentinė eilutė siunčia jūsų užklausas per IP adresą, kurį turi namų interneto ryšys. Serverių centrų IP čia nėra. Pastovios sesijos metu adresas išlieka tas pats iki ${S} minučių, o rotuojančioje eilutėje jis keičiasi kiekvienai užklausai.</p>`,
+        html: `<p>Rezidentinė eilutė siunčia jūsų užklausas per IP adresą, kurį turi namų interneto ryšys. Serverių centrų IP čia nėra. Pastovios sesijos metu adresas išlieka tas pats iki ${S} minučių, o rotuojančioje eilutėje jis keičiasi kiekvienam naujam ryšiui.</p>`,
       },
       {
         h2: 'Ką nustatyti prieš įsigyjant',
@@ -166,7 +166,7 @@ ${facts([['Pulas', 'rezidentinis'], ['Mažiausia kaina už GB', R], ['Pastovi se
       },
       {
         h2: '4G, 5G ir LTE eilutės',
-        html: `<p>Eilutę kuriate pasirinkdami šalį ir režimą. Rotuojantis režimas duoda naują IP kiekvienai užklausai, o pastovi sesija laiko tą patį IP nuo vienos minutės iki ${S} minučių. LTE dažnai vadinamas 4G, todėl frazės „LTE proxy“ ir „4G proxy“ ieškomos tuo pačiu tikslu.</p>`,
+        html: `<p>Eilutę kuriate pasirinkdami šalį ir režimą. Rotuojantis režimas duoda naują IP kiekvienam naujam ryšiui, o pastovi sesija laiko tą patį IP nuo vienos minutės iki ${S} minučių. LTE dažnai vadinamas 4G, todėl frazės „LTE proxy“ ir „4G proxy“ ieškomos tuo pačiu tikslu.</p>`,
       },
       {
         h2: 'Mobilusis pulas Lietuvoje',
@@ -190,7 +190,7 @@ ${facts([['Pulas', 'rezidentinis'], ['Mažiausia kaina už GB', R], ['Pastovi se
     faqs: [
       {
         q: 'Ar mobilus IP keičiasi?',
-        a: `Rotuojantis režimas duoda naują IP kiekvienai užklausai. Pastovi sesija išlaiko IP iki ${S} minučių, o po jos adresas gali pasikeisti.`,
+        a: `Rotuojantis režimas duoda naują IP kiekvienam naujam ryšiui. Pastovi sesija išlaiko IP iki ${S} minučių, o po jos adresas gali pasikeisti.`,
       },
       {
         q: 'Kiek reikia kredito, kad atsidarytų mobili eilutė?',
@@ -237,7 +237,7 @@ ${facts([['Pulas', 'rezidentinis'], ['Mažiausia kaina už GB', R], ['Pastovi se
       },
       {
         h2: 'Rotuojantis ar pastovus režimas',
-        html: `<p>Rotuojantis režimas keičia IP su kiekviena užklausa. Pastovi sesija laiko vieną IP iki ${S} minučių. Pastovi sesija tinka tada, kai programa turi išlaikyti tą patį adresą visą darbo seansą.</p>`,
+        html: `<p>Rotuojantis režimas keičia IP su kiekvienu nauju ryšiu. Pastovi sesija laiko vieną IP iki ${S} minučių. Pastovi sesija tinka tada, kai programa turi išlaikyti tą patį adresą visą darbo seansą.</p>`,
       },
       {
         h2: 'Kaip prisijungti prie eilutės',

@@ -96,12 +96,13 @@ const answers: Array<[string, string]> = [
 const faqs = [
   { q: 'Do I buy proxy servers by the piece?', a: 'No. Nobody has to buy proxy IP address by address here. Stop counting proxy servers, buy gigabytes, and every new connection brings another IP. There is no single proxy for sale, and no pack of fifty either.' },
   { q: 'Do you sell bulk proxies?', a: 'Not as a pack. People buy cheap private proxies by the hundred to have enough addresses; here one line draws on the whole pool. A tool that insists on a list gets one: up to 3,000 entries, at no extra charge.' },
+  { q: 'Which is the best proxy reseller program?', a: 'One that lets you see your customers’ traffic without asking anybody. Here you apply from your account. After a yes you open lines for your own customers, watch what each of them uses, and can do both through the API.' },
   { q: 'Will somebody call me if I buy a proxy service online?', a: 'No. Nobody calls you, and there is no form for a quote. You buy proxies online here the way you top up a phone.' },
-  { q: 'Which is the best proxy website for a small job?', a: `One that takes a small payment and lets the rest wait. Here that is $${FACTS.minCrypto}, and credit does not expire. A good proxy service also puts its “no” on the page. Ours is further up, under “Not sold here”.` },
-  { q: 'What is a good proxy?', a: 'One the site still answers. It does not have to be fast, foreign or expensive. Good proxies for a price monitor are the lowest-priced ones that get the page. The best proxy server for a picky app may be a phone.' },
+  { q: 'Which is the best proxy website for a small job?', a: `One that takes a small payment and lets the rest wait. Here that is $${FACTS.minCrypto}, and credit does not expire. The best proxies to buy for a small job are the ones you can walk away from. A good proxy service also puts its “no” on the page. Ours is further up, under “Not sold here”.` },
+  { q: 'What is a good proxy?', a: 'One the site still answers. It does not have to be fast, foreign or expensive. Good proxies for a price monitor are the lowest-priced ones that get the page, and good proxy servers are dull: they answer, and that is the whole story. The best proxy server for a picky app may be a phone.' },
   { q: 'Is this a VPN?', a: 'No. A VPN moves the whole machine. This carries the one tool you point at it.' },
   { q: 'Can I keep one IP for good?', a: `No. ${FACTS.stickyMaxMinutes} minutes is the longest hold, on a residential line, and it ends sooner if that home goes offline. After that the pool hands you another one.` },
-  { q: 'Can I test it first?', a: `There is no trial. The smallest test is a $${FACTS.minCrypto} top-up in crypto, which is at least a gigabyte in every pool. What is left over waits in the wallet.` },
+  { q: 'Can I test it first?', a: `There is no trial. The best proxy buy for a test is the smallest one, a $${FACTS.minCrypto} top-up in crypto, which is at least a gigabyte in every pool. What is left over waits in the wallet.` },
 ]
 useJsonLd(() => ({
   '@context': 'https://schema.org',
@@ -162,7 +163,7 @@ useJsonLd(() => ({
               <NuxtLink :to="localePath(`/${socks.slug}`)" class="font-semibold">{{ socks.name }}</NuxtLink>, for programs that do not speak HTTP.
             </p>
             <p>
-              The more you top up at once, the lower your rate, and it does not go back up. Your first top-up gets {{ FACTS.firstTopUpBonusPct }}%
+              The more you top up at once, the lower your rate, and the step you reach is yours. Your first top-up gets {{ FACTS.firstTopUpBonusPct }}%
               on top. <NuxtLink :to="localePath('/pricing')" class="font-semibold">How the rates work</NuxtLink>
             </p>
           </div>
@@ -232,8 +233,8 @@ useJsonLd(() => ({
             <div>
               <h3 class="h-small">The cheapest private proxies are billed while you sleep</h3>
               <p class="text-soft">
-                A private proxy server paid by the month costs the same at three in the morning, and bulk private proxies are the same bill
-                a hundred times. Most people who buy private proxies cheap are buying idle time: a hundred IPs, five of them busy. If any new address
+                Even the cheapest private proxy costs the same at three in the morning, and bulk private proxies are the same bill
+                a hundred times. A private proxy server paid by the month has no off switch. Most people who buy private proxies cheap are buying idle time: a hundred IPs, five of them busy. If any new address
                 will do, look for a cheap private proxy service with a meter. Here a GB starts at {{ lowest }}, and a line costs nothing
                 while it waits.
               </p>
@@ -316,7 +317,7 @@ useJsonLd(() => ({
         <div class="mt-11 grid gap-x-14 gap-y-8 md:grid-cols-2">
           <div>
             <h3 class="h-small">The best proxy to buy first</h3>
-            <p class="text-soft">The best proxy for bots is the lowest-priced one that still gets an answer, so start with datacenter. If the site turns servers away, move the same script to residential, then to mobile. The best proxies for bots that stay signed in are residential ones with a hold time.</p>
+            <p class="text-soft">You cannot buy “best”. Proxy pools are cheap or dear, and a site takes them or not. The best proxy for bots is the lowest-priced one that still gets an answer, so start with datacenter. If the site turns servers away, move the same script to residential, then to mobile. The best proxies for bots that stay signed in are residential ones with a hold time.</p>
           </div>
           <div>
             <h3 class="h-small">A proxy service for web scraping swaps the IP, and only that</h3>
@@ -351,7 +352,7 @@ useJsonLd(() => ({
         <div class="grid max-w-3xl gap-[18px]">
           <h2 class="h-section">Proxy companies sound alike. Four questions tell them apart</h2>
           <p class="text-[19px] leading-[1.6] text-soft">
-            Open five paid proxy sites and every proxy provider has millions of IPs, a big button and “premium proxy servers”. Nobody can
+            Open five paid proxy sites and every proxy provider has millions of IPs, a big button and “premium proxy servers”. Any of them can call an IP proxy premium. Nobody can
             tell you where to buy proxy server access without knowing the site you are after. First the site, then the kind of
             proxies, provider last. These questions work for any proxy vendor, this one included.
           </p>
@@ -375,7 +376,7 @@ useJsonLd(() => ({
             <p class="mt-3 text-soft">
               The best proxy providers for one site fail on the next, and no proxy server provider can know yours. So load the smallest
               amount with two proxy service providers, point this at the page you need and count. The best proxy service provider is the
-              one that brings more pages back.
+              one that brings more pages back. A best proxy IP provider for every site does not exist.
             </p>
           </div>
           <div class="grid gap-4">
@@ -389,15 +390,15 @@ useJsonLd(() => ({
         <div class="mt-12 grid gap-x-10 gap-y-7 border-t-2 border-line pt-9 md:grid-cols-3">
           <div>
             <h3 class="h-small">Premium proxies: ask what the plain ones lack</h3>
-            <p class="text-soft">Nothing makes a proxy server premium except the person writing the page. One shop calls its residential proxies premium, at the next a premium proxy server just has fewer customers on it. Before you pick the best premium proxy service, let each of them explain the word. You cannot buy premium proxy access here, because there is no lesser one: the smallest wallet draws from the same pools as the biggest.</p>
+            <p class="text-soft">Before you buy premium proxies, ask for the number behind the word. Nothing makes a proxy server premium except the person writing the page. One shop calls its residential proxies premium, at the next a premium proxy server just has fewer customers on it. Before you pick the best premium proxy service, let each of them say what a premium proxy IP does that a plain one does not. The best premium proxies come with a number there. You cannot buy premium proxy access here, because there is no lesser one: the smallest wallet draws from the same pools as the biggest.</p>
           </div>
           <div>
             <h3 class="h-small">Paid proxy servers or a list from a forum</h3>
-            <p class="text-soft">An open list does not say who runs an address, or whether it still answers in ten minutes. A paid proxy server comes with a login, a meter and somebody to complain to. The best paid proxy service shows you all three before you pay. One that shows none is a list with a checkout.</p>
+            <p class="text-soft">An open list does not say who runs an address, or whether it still answers in ten minutes. A paid proxy server comes with a login, a meter and somebody to complain to. The best proxies, paid or not, are the ones you can check, and the best paid proxy service shows you all three before you pay. One that shows none is a list with a checkout.</p>
           </div>
           <div>
             <h3 class="h-small">What makes a fast proxy service fast</h3>
-            <p class="text-soft">The last stretch of road. A datacenter exit hangs on server bandwidth and answers first. A home line is as quick as that home, a phone as quick as its mast. To buy fast proxy traffic for big files, take datacenter in a country near the site.</p>
+            <p class="text-soft">The last stretch of road. Fast private proxies and fast shared ones owe it to the same thing, the line behind the exit. A datacenter exit hangs on server bandwidth and answers first. A home line is as quick as that home, a phone as quick as its mast. The best fast proxy is a short detour: to buy fast proxy traffic for big files, take datacenter in a country near the site.</p>
           </div>
         </div>
       </div>

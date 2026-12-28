@@ -5,13 +5,14 @@ definePageMeta({ layout: 'dashboard', middleware: 'auth' })
 const { t } = useI18n()
 useSeoMeta({ title: () => `${t('panel.faq')} — ${t('brand')}` })
 const [entry, ...steps] = LADDERS.residential
-const ladder = [`under $${steps[0]![0]} → ${usd(entry![1])}/GB`, ...steps.map(([topUp, price]) => `$${topUp.toLocaleString('en-US')}+ → ${usd(price)}`)].join(', ')
+/** "$1.68 from $25, $1.48 from $150, ...": the steps after the entry rate. */
+const lower = steps.map(([topUp, price]) => `${usd(price)} from $${topUp.toLocaleString('en-US')}`).join(', ')
 const items = [
-  { q: 'How am I billed?', a: 'You load credit and pay per GB as you use it — no subscriptions, credit never expires. Your per-GB rate is set by the deposit ladder below.' },
-  { q: 'Does depositing more make it cheaper? (deposit ladder)', a: `Yes. Your per-GB price is set by your single largest top-up: the more you load in one go, the lower the rate becomes — and it stays locked in for good, even when your balance runs low. On residential: ${ladder} (our lowest rate). After one top-up of $1,000 or more, everything you have ever paid in counts together, so later small top-ups bring your rate down as well. Only the money you pay in counts, not the bonus.` },
-  { q: 'Rotating vs sticky?', a: `Rotating opens every new connection from another IP. Sticky holds one for a while: on residential ${FACTS.stickyMinMinutes} to ${FACTS.stickyMaxMinutes} minutes, as long as that home stays online, on mobile about a minute. A datacenter line keeps an IP for about ten minutes, and you cannot change that.` },
-  { q: 'How do I connect?', a: 'Open a proxy line and copy the connection string, or generate a proxy list in your format.' },
-  { q: 'Minimum deposit?', a: `$${FACTS.minCrypto} in crypto or $${FACTS.minCard} by card. The deposit page shows the minimum before you pay.` },
+  { q: 'What does an idle line cost?', a: 'Nothing. You are charged for the gigabytes that pass, out of your wallet, at your rate. No plan sits behind it, and what is left in the wallet has no last day.' },
+  { q: 'What makes my rate drop?', a: `A bigger top-up, made in one go. A residential GB starts at ${usd(entry![1])}. Then it is ${lower}. Your largest payment decides; after one of $1,000 or more, the sum of all of them does. The bonus is a gift, not a payment, so it moves nothing. A low balance never pushes the rate back up.` },
+  { q: 'New IP every time, or hold one?', a: `New every time for scripts that fetch page after page: each new connection leaves from another IP. Hold one for a login. A residential line keeps a home for ${FACTS.stickyMinMinutes} to ${FACTS.stickyMaxMinutes} minutes, if that home stays up. A mobile line manages about a minute, a datacenter line about ten, and no setting changes those two.` },
+  { q: 'What do I paste where?', a: 'Open a line and copy its string into the proxy field of your tool. If the tool wants a file, the list builder writes one.' },
+  { q: 'What is the smallest top-up?', a: `$${FACTS.minCrypto} with a coin, $${FACTS.minCard} with a card. The second one is no different from the first.` },
 ]
 </script>
 

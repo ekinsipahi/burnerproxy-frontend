@@ -41,7 +41,7 @@ export const NO_B: IntlPage[] = [
       {
         h2: 'Et proxy oppsett: fire felt',
         html: `<p>Et proxy oppsett består av fire felt. Vert er adressen til proxyen. Port er inngangen på den adressen, og HTTP og SOCKS5 har hver sin port. Brukernavn og passord bekrefter at forespørselen er din.</p>
-<p>Du kan ha mange linjer samtidig, og det er ingen grense for hvor mange tilkoblinger en linje kan ha åpne. Samme oppsett kan derfor brukes i flere programmer på en gang, så lenge hvert program får riktig vert og port.</p>`,
+<p>Du kan ha mange linjer samtidig, og hver linje tar flere tilkoblinger. Samme oppsett kan derfor brukes i flere programmer på en gang, så lenge hvert program får riktig vert og port.</p>`,
       },
       {
         h2: 'Hva en proxy ikke gjør',
@@ -51,7 +51,7 @@ export const NO_B: IntlPage[] = [
       {
         h2: 'Velg type og betal per GB',
         html: `<p>Det finnes tre typer adresser. Boligproxy bruker adresser fra hjemmenettverk. <a href="/no/mobil-proxy">Mobilproxy</a> bruker adresser fra mobiloperatører. Datasenteradresser kommer fra servere. Alle tre bruker samme saldo.</p>
-<p>Du betaler per GB: fra ${R} per GB i boligpuljen, fra ${M} i mobilpuljen og fra ${D} i datasenterpuljen. Dette er laveste pris. Prisen per GB synker etter hvert som påfyllene blir større, og den styres av ditt største enkeltpåfyll. En pris du har nådd, går ikke tilbake. Hele prislisten ser du i panelet etter registrering.</p>`,
+<p>Du betaler per GB: fra ${R} per GB i boligpuljen, fra ${M} i mobilpuljen og fra ${D} i datasenterpuljen. Dette er laveste pris. Prisen per GB synker etter hvert som påfyllene blir større, og den styres av ditt største enkeltpåfyll. Et trinn du har nådd, beholder du. Hele prislisten ser du i panelet etter registrering.</p>`,
       },
     ],
     faqs: [
@@ -69,10 +69,10 @@ export const NO_B: IntlPage[] = [
     group: 'rotating',
     nav: 'Endre ip adresse',
     keywords: ['endre ip adresse', 'bytte ip adresse', 'bytte ip', 'endre ip', 'roterende proxy', 'roterende proxy norge'],
-    title: 'Endre ip adresse: ny IP for hver forespørsel | BurnerProxy',
-    description: `Endre ip adresse med en roterende proxy: ny adresse for hver forespørsel, eller samme adresse i inntil ${S} minutter. Betal per GB med krypto eller kort.`,
+    title: 'Endre ip adresse: ny IP for hver tilkobling | BurnerProxy',
+    description: `Endre ip adresse med en roterende proxy: ny adresse for hver ny tilkobling, eller samme adresse i inntil ${S} minutter. Betal per GB med krypto eller kort.`,
     h1: 'Endre ip adresse med en roterende proxy',
-    lead: 'Du endrer ikke adressen din ved å slå av og på nettverket. Du sender forespørslene dine gjennom en proxy, og proxyen velger en adresse fra puljen. Med roterende modus får hver forespørsel en ny adresse. Med sesjon beholder du én adresse en stund.',
+    lead: 'Du endrer ikke adressen din ved å slå av og på nettverket. Du sender forespørslene dine gjennom en proxy, og proxyen velger en adresse fra puljen. Med roterende modus får hver ny tilkobling en ny adresse. Med sesjon beholder du én adresse en stund.',
     sections: [
       {
         h2: 'Hvordan endre ip adresse med proxy',
@@ -80,8 +80,8 @@ export const NO_B: IntlPage[] = [
 <p>Mange skriver bytte ip adresse, bytte ip eller endre ip når de mener det samme. Det de egentlig trenger, er en proxy som leverer flere adresser etter tur. Det er akkurat det en roterende proxy gjør.</p>`,
       },
       {
-        h2: 'Roterende proxy: ny adresse for hver forespørsel',
-        html: `<p>En roterende proxy gir en ny IP adresse ved hver forespørsel. Det passer når du henter mange sider og ikke vil at de skal komme fra samme adresse. Søket «roterende proxy norge» gjelder norske adresser, og dem finner du under <a href="/no/proxy-norge">proxy Norge</a>.</p>
+        h2: 'Roterende proxy: ny adresse for hver ny tilkobling',
+        html: `<p>En roterende proxy gir en ny IP adresse ved hver ny tilkobling. Det passer når du henter mange sider og ikke vil at de skal komme fra samme adresse. Søket «roterende proxy norge» gjelder norske adresser, og dem finner du under <a href="/no/proxy-norge">proxy Norge</a>.</p>
 <p>Alle adressene er IPv4. Vi lover ikke at et nettsted aksepterer adressen. Hvordan siden reagerer på trafikken, er opp til nettstedet, ikke til oss.</p>`,
       },
       {
@@ -99,7 +99,7 @@ export const NO_B: IntlPage[] = [
       {
         h2: 'Det vi ikke lover',
         html: `<p>Vi lover ikke at du ikke blir blokkert, og heller ikke at en adresse er fri for kontroller. Det avgjøres av nettstedet, og en adresse fra en delt pulje kan ha vært brukt før.</p>
-<p>Det vi kan si, er hva linjen har: en ny adresse per forespørsel eller en adresse i en sesjon, ingen liste over tillatte IP adresser og ingen grense på samtidige tilkoblinger. Om anonymitet og hva som lagres, se <a href="/no/anonym-proxy">anonym proxy</a>.</p>`,
+<p>Det vi kan si, er hva linjen har: en ny adresse per ny tilkobling eller en adresse i en sesjon, og ingen liste over tillatte IP adresser. Om anonymitet og hva som lagres, se <a href="/no/anonym-proxy">anonym proxy</a>.</p>`,
       },
       {
         h2: 'Pris: betal per GB',
@@ -108,8 +108,8 @@ export const NO_B: IntlPage[] = [
       },
     ],
     faqs: [
-      { q: 'Hvordan endrer jeg IP adresse med en proxy?', a: 'Koble programmet til proxyen med vert, port, brukernavn og passord. Velg rotering for en ny adresse per forespørsel, eller sesjon for samme adresse en stund.' },
-      { q: 'Hva er forskjellen mellom rotering og sesjon?', a: `Rotering gir en ny adresse for hver forespørsel. Sesjon holder samme adresse fra 1 minutt til ${S} minutter. Prisen per GB er den samme.` },
+      { q: 'Hvordan endrer jeg IP adresse med en proxy?', a: 'Koble programmet til proxyen med vert, port, brukernavn og passord. Velg rotering for en ny adresse per ny tilkobling, eller sesjon for samme adresse en stund.' },
+      { q: 'Hva er forskjellen mellom rotering og sesjon?', a: `Rotering gir en ny adresse for hver ny tilkobling. Sesjon holder samme adresse fra 1 minutt til ${S} minutter. Prisen per GB er den samme.` },
       { q: 'Kan jeg velge land for adressen?', a: 'Ja, land velges når du lager listen. Norge har både boligpulje og mobilpulje.' },
       { q: 'Er en ny IP adresse det samme som å være anonym?', a: 'Nei. Den nye adressen skjuler din egen for nettstedet, men proxyen krypterer ikke, og nettleserens kjennetegn endres ikke. Detaljene står på siden om anonym proxy.' },
       { q: 'Kan jeg beholde samme adresse i en lang økt?', a: `Ja, i en sesjon på inntil ${S} minutter. Etter det velges en ny adresse fra puljen.` },
@@ -242,7 +242,7 @@ export const NO_B: IntlPage[] = [
       },
       {
         h2: 'Sesjon eller rotering for appen',
-        html: `<p>En sesjon holder én IP adresse oppe i inntil ${S} minutter, fra 1 minutt. Velg sesjon hvis du vil at appen beholder samme adresse en stund. Rotering gir en ny adresse for hver forespørsel.</p>
+        html: `<p>En sesjon holder én IP adresse oppe i inntil ${S} minutter, fra 1 minutt. Velg sesjon hvis du vil at appen beholder samme adresse en stund. Rotering gir en ny adresse for hver ny tilkobling.</p>
 <p>Velg modus i listen før du kopierer oppsettet, for modusen følger med listen og ikke med appen.</p>`,
       },
       {
@@ -261,7 +261,7 @@ export const NO_B: IntlPage[] = [
       { q: 'Støtter Telegram SOCKS5 med passord?', a: 'Ja. Telegram tar SOCKS5 med brukernavn og passord, og det er den linjen du bruker i Telegram.' },
       { q: 'Kan jeg velge land for proxy for Telegram?', a: 'Ja, land velges når du lager listen. Dekningen for datasenteradresser per land endrer seg, og den vises i panelet.' },
       { q: 'Blir kontoen min blokkert?', a: 'Vi kan ikke love at det ikke skjer. Reglene til plattformen gjelder deg, og en proxy endrer ikke det.' },
-      { q: 'Hvor lenge beholder jeg samme IP adresse?', a: `I en sesjon beholder du samme adresse fra 1 minutt til ${S} minutter. Velger du rotering, får hver forespørsel en ny adresse.` },
+      { q: 'Hvor lenge beholder jeg samme IP adresse?', a: `I en sesjon beholder du samme adresse fra 1 minutt til ${S} minutter. Velger du rotering, får hver ny tilkobling en ny adresse.` },
       { q: 'Trenger jeg ID eller telefonnummer?', a: 'Nei. Registrering krever bare e-post og passord. Ingen telefonnummer og ingen ID.' },
     ],
   },

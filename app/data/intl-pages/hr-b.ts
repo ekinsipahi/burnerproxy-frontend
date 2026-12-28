@@ -15,13 +15,13 @@ export const HR_B: IntlPage[] = [
     pool: 'residential',
     keywords: ['promjena ip adrese', 'promjena ip', 'rotirajući proxy', 'rotirajući proksi', 'rotacijski proxy', 'promijeniti ip adresu'],
     title: 'Promjena IP adrese: rotacija ili sesija | BurnerProxy',
-    description: `Promjena IP adrese uz proxy: nova adresa na svakom zahtjevu ili ista do ${S} minuta, uz cijenu po GB. Plaćate samo potrošene gigabajte.`,
+    description: `Promjena IP adrese uz proxy: nova adresa pri svakoj novoj vezi ili ista do ${S} minuta, uz cijenu po GB. Plaćate samo potrošene gigabajte.`,
     h1: 'Promjena IP adrese: rotirajući proxy ili sesija',
-    lead: `Promjena IP adrese znači da vaš zahtjev stiže s druge adrese. Kod nas to radi rotacija: svaki zahtjev dobiva novu adresu iz poola. Ako treba ostati na istoj adresi, uključite sesiju, koja drži jedan IP do ${S} minuta.`,
+    lead: `Promjena IP adrese znači da vaš zahtjev stiže s druge adrese. Kod nas to radi rotacija: svaka nova veza dobiva novu adresu iz poola. Ako treba ostati na istoj adresi, uključite sesiju, koja drži jedan IP do ${S} minuta.`,
     sections: [
       {
-        h2: 'Rotirajući proxy: nova adresa na svakom zahtjevu',
-        html: `<p>Rotirajući proxy šalje svaki zahtjev s IP adrese iz poola. Ako u skripti pošaljete stotinu zahtjeva, dobit ćete stotinu različitih adresa. Ovo je najčešći način kad treba prikupiti podatke s mnogo stranica ili vidjeti kako se stranica prikazuje s različitih mjesta.</p>
+        h2: 'Rotirajući proxy: nova adresa pri svakoj novoj vezi',
+        html: `<p>Rotirajući proxy otvara svaku novu vezu s druge IP adrese iz poola. Ako u skripti pošaljete stotinu zahtjeva, dobit ćete stotinu različitih adresa. Ovo je najčešći način kad treba prikupiti podatke s mnogo stranica ili vidjeti kako se stranica prikazuje s različitih mjesta.</p>
 <p>Mnogi u tražilici upisuju „rotacijski proxy“, a misle na isti režim. Rotacija se bira u listi, pa jedna linija može raditi i u jednom i u drugom režimu, ovisno o listi.</p>`,
       },
       {
@@ -51,7 +51,7 @@ export const HR_B: IntlPage[] = [
       },
     ],
     faqs: [
-      { q: 'Što je promjena IP adrese?', a: `Promjena IP adrese znači da web-mjesto vidi drugu adresu. Kod nas to radi rotacija, s novom adresom za svaki zahtjev, ili sesija, s istom adresom do ${S} minuta.` },
+      { q: 'Što je promjena IP adrese?', a: `Promjena IP adrese znači da web-mjesto vidi drugu adresu. Kod nas to radi rotacija, s novom adresom za svaku novu vezu, ili sesija, s istom adresom do ${S} minuta.` },
       { q: 'Mogu li promijeniti IP adresu bez ponovnog pokretanja programa?', a: 'Da, s rotacijom. Svaki novi zahtjev ide s novom adresom, pa program ne treba ponovno pokretati. Ako program mora zadržati vezu, odaberite sesiju.' },
       { q: 'Je li rotirajući proksi isto što i rotirajući proxy?', a: 'Da. Riječ je o istom pojmu, samo pisanom drukčije.' },
       { q: 'Koliko dugo traje sesija?', a: `Od jedne minute do najviše ${S} minuta. Režim se bira za svaku listu.` },
@@ -195,7 +195,7 @@ export const HR_B: IntlPage[] = [
       },
       {
         h2: 'Rotacija i sesija u provjeri',
-        html: `<p>Pri rotaciji svaki zahtjev dobiva novu adresu, pa dvije provjere mogu dati različite brojeve. Za jednu adresu tijekom dužeg rada koristite sesiju do ${S} minuta. Režim birate u listi, a o razlici piše na stranici <a href="/hr/promjena-ip-adrese">promjena IP adrese</a>.</p>`,
+        html: `<p>Pri rotaciji svaka nova veza dobiva novu adresu, pa dvije provjere mogu dati različite brojeve. Za jednu adresu tijekom dužeg rada koristite sesiju do ${S} minuta. Režim birate u listi, a o razlici piše na stranici <a href="/hr/promjena-ip-adrese">promjena IP adrese</a>.</p>`,
       },
       {
         h2: 'Gdje dalje',
@@ -234,7 +234,7 @@ export const HR_B: IntlPage[] = [
       },
       {
         h2: 'Rotacija ili sesija',
-        html: `<p>Rotacija mijenja IP adresu na svakom zahtjevu. Sesija drži jednu adresu od jedne do ${S} minuta. Režim se bira za svaku listu, po istoj cijeni. Više o tome piše na stranici <a href="/hr/promjena-ip-adrese">promjena IP adrese</a>.</p>`,
+        html: `<p>Rotacija mijenja IP adresu pri svakoj novoj vezi. Sesija drži jednu adresu od jedne do ${S} minuta. Režim se bira za svaku listu, po istoj cijeni. Više o tome piše na stranici <a href="/hr/promjena-ip-adrese">promjena IP adrese</a>.</p>`,
       },
       {
         h2: 'Kako postaviti proxy u pregledniku',

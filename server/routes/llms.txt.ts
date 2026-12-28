@@ -52,7 +52,7 @@ export default defineEventHandler((event) => {
     '',
     '## Good to know',
     '',
-    '- The prices above are the lowest step. The biggest single top-up decides the rate, and the rate does not go back up. After one top-up of $1,000 or more, everything paid in counts together.',
+    '- The prices above are the lowest step. The biggest single top-up decides the rate, and a step once reached stays. After one top-up of $1,000 or more, everything paid in counts together.',
     `- Smallest top-up $${FACTS.minCrypto} in crypto (${COINS.map(c => c.ticker).join(', ')}) and $${FACTS.minCard} by card. ${FACTS.firstTopUpBonusPct}% extra credit with the first one. No subscription, credit does not expire.`,
     `- ${FACTS.pool} residential IPs, ${FACTS.countries} countries. HTTP, HTTPS and SOCKS5 with username and password, IPv4 exits, no IP allowlist.`,
     '- A datacenter line has a ceiling on connections open at the same time. For more than about 100 on one line, ask before a top-up.',

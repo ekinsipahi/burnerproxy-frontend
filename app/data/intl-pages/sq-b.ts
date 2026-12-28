@@ -16,10 +16,10 @@ export const SQ_B: IntlPage[] = [
     nav: 'Proxy SOCKS5',
     pool: 'datacenter',
     keywords: ['socks5 proxy', 'proxy socks5', 'blej socks5'],
-    title: `Socks5 proxy dhe proxy socks5, nga ${D} për GB | BurnerProxy`,
+    title: 'Socks5 proxy dhe proxy socks5: hyni, mbaroni punën, dilni | BurnerProxy',
     description: `Socks5 proxy me emër përdoruesi dhe fjalëkalim, HTTP dhe HTTPS në të njëjtën linjë. Pagesë vetëm për GB, regjistrim me email, pa abonim.`,
     h1: 'Socks5 proxy: si të lidhni proxy socks5 në programet tuaja',
-    lead: `Çdo linjë e shërbimit punon me protokollin SOCKS5, si dhe me HTTP dhe HTTPS. Hyrja bëhet me emër përdoruesi dhe fjalëkalim, pa listë IP të lejuara dhe pa kufizim për lidhjet njëkohshme. Më poshtë shpjegohet çfarë duhet të dini para konfigurimit.`,
+    lead: `Çdo linjë e shërbimit punon me protokollin SOCKS5, si dhe me HTTP dhe HTTPS. Hyrja bëhet me emër përdoruesi dhe fjalëkalim, pa listë IP të lejuara. Më poshtë shpjegohet çfarë duhet të dini para konfigurimit.`,
     sections: [
       {
         h2: 'Çfarë është socks5 proxy',
@@ -50,7 +50,7 @@ export const SQ_B: IntlPage[] = [
       },
       {
         h2: 'Rrotullim IP ose sesion me SOCKS5',
-        html: `<p>Rrotullimi dhe sesioni janë të disponueshëm në çdo protokoll. Rrotullimi ndryshon adresën IP në çdo kërkesë, ndërsa sesioni mban të njëjtën adresë deri në ${S} minuta. Zgjidhni modalitetin për çdo linjë; çmimi është i njëjti.</p>`,
+        html: `<p>Rrotullimi dhe sesioni janë të disponueshëm në çdo protokoll. Rrotullimi ndryshon adresën IP në çdo lidhje të re, ndërsa sesioni mban të njëjtën adresë deri në ${S} minuta. Zgjidhni modalitetin për çdo linjë; çmimi është i njëjti.</p>`,
       },
     ],
     faqs: [
@@ -138,7 +138,7 @@ export const SQ_B: IntlPage[] = [
       },
       {
         h2: 'Si ulet çmimi për GB',
-        html: `<p>Çmimi për GB përcaktohet nga mbushja juaj më e madhe e vetme. Sa më e madhe të jetë një mbushje, aq më i ulët bëhet çmimi për çdo GB. Një çmim i arritur nuk rritet përsëri, edhe nëse më vonë mbushni më pak. Mbushja e parë merr një bonus prej ${B} në bilanc.</p>`,
+        html: `<p>Çmimi për GB përcaktohet nga mbushja juaj më e madhe e vetme. Sa më e madhe të jetë një mbushje, aq më i ulët bëhet çmimi për çdo GB. Shkalla e arritur mbetet e juaja, edhe nëse më vonë mbushni më pak. Mbushja e parë merr një bonus prej ${B} në bilanc.</p>`,
       },
       {
         h2: 'Minimumi i mbushjes dhe pagesa',
@@ -166,14 +166,14 @@ export const SQ_B: IntlPage[] = [
     nav: 'Proxy për Telegram',
     pool: 'datacenter',
     keywords: ['proxy telegram', 'proxy për telegram'],
-    title: `Proxy telegram me SOCKS5, nga ${D} për GB | BurnerProxy`,
+    title: 'Proxy telegram me SOCKS5: një linjë vetëm për bisedat | BurnerProxy',
     description: 'Proxy telegram: aplikacioni lidhet me një IP të shtetit që zgjidhni, me SOCKS5 dhe emër përdoruesi. Pagesë për GB, regjistrim me email, pa abonim.',
     h1: 'Proxy telegram: si ta lidhni Telegram me SOCKS5',
     lead: 'Proxy telegram e lidh aplikacionin tuaj me një IP të shtetit që keni zgjedhur. Telegram pranon SOCKS5 me emër përdoruesi dhe fjalëkalim, dhe ky format është i disponueshëm në çdo linjë të shërbimit. Hapat janë më poshtë.',
     sections: [
       {
         h2: 'Proxy për Telegram: çfarë bën',
-        html: `<p>Proxy nuk ndryshon mesazhet dhe nuk shton asgjë në aplikacion. Ai vetëm e drejton lidhjen e Telegram përmes një serveri që del në internet me një IP të vendit që keni zgjedhur. Për një aplikacion bisede, lidhja e qëndrueshme ka më shumë rëndësi sesa rrotullimi. Me sesion, një IP mbahet deri në ${S} minuta. Me rrotullim, IP ndryshon në çdo kërkesë, gjë që nuk i përshtatet një lidhjeje të gjatë.</p>`,
+        html: `<p>Proxy nuk ndryshon mesazhet dhe nuk shton asgjë në aplikacion. Ai vetëm e drejton lidhjen e Telegram përmes një serveri që del në internet me një IP të vendit që keni zgjedhur. Për një aplikacion bisede, lidhja e qëndrueshme ka më shumë rëndësi sesa rrotullimi. Me sesion, një IP mbahet deri në ${S} minuta. Me rrotullim, IP ndryshon në çdo lidhje të re, gjë që nuk i përshtatet një lidhjeje të gjatë.</p>`,
       },
       {
         h2: 'Konfigurimi në Telegram',
@@ -197,11 +197,11 @@ export const SQ_B: IntlPage[] = [
     faqs: [
       { q: 'Cili proxy duhet për Telegram?', a: 'Proxy me protokollin SOCKS5, me emër përdoruesi dhe fjalëkalim. Telegram e pranon këtë format.' },
       { q: 'A mund të përdor proxy telegram edhe në telefon?', a: 'Po. Telegram ka cilësime për proxy edhe në aplikacionin për telefon, dhe të dhënat e linjës janë të njëjta.' },
-      { q: 'Pse sesioni dhe jo rrotullimi?', a: `Rrotullimi ndryshon IP në çdo kërkesë, ndërsa aplikacioni i bisedës ka nevojë për një lidhje të qëndrueshme. Sesioni mban një IP deri në ${S} minuta.` },
+      { q: 'Pse sesioni dhe jo rrotullimi?', a: `Rrotullimi ndryshon IP në çdo lidhje të re, ndërsa aplikacioni i bisedës ka nevojë për një lidhje të qëndrueshme. Sesioni mban një IP deri në ${S} minuta.` },
       { q: 'A ruhen mesazhet e mia nga shërbimi juaj?', a: 'Jo. Nuk ruajmë përmbajtjen e trafikut, pra as mesazhet. Llogaria juaj e Telegram mbetet në Telegram.' },
       { q: 'A garantoni që Telegram do të punojë?', a: 'Jo. Nuk garantojmë punimin e Telegram në çdo rrjet, sepse kjo varet nga ofruesi juaj i internetit.' },
       { q: 'Sa trafik përdor Telegram?', a: 'Mesazhet me tekst përdorin pak trafik. Fotot, videot dhe skedarët e mëdhenj përbëjnë pjesën më të madhe.' },
-      { q: 'A mund ta përdor një linjë në disa pajisje?', a: 'Po. Nuk ka kufizim për lidhjet njëkohshme, por trafiku i të gjitha pajisjeve zbritet nga i njëjti bilanc.' },
+      { q: 'A mund ta përdor një linjë në disa pajisje?', a: 'Po, por trafiku i të gjitha pajisjeve zbritet nga i njëjti bilanc.' },
     ],
   },
   {

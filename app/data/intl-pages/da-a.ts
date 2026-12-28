@@ -27,7 +27,7 @@ export const DA_A: IntlPage[] = [
 <li><strong><a href="/da/datacenterproxy">Datacenter proxy</a></strong>: IP-adresser fra servercentre, fra ${D} pr. GB.</li>
 </ul>
 <p>Mange søger på "proxy server" eller "proxyserver", og det er samme produkt. Skriver man "proksi", mener man det samme ord på dansk. Vælg pool efter den side, du skal ramme.</p>
-<p>Priserne ovenfor er de laveste satser pr. GB i hver pool. Prisen pr. GB falder, når din største enkelte indbetaling bliver større, og en sats, der først er nået, stiger ikke igen. Søgningen "proxy pris" handler om netop det. Den fulde prisoversigt står i panelet, når du har oprettet en konto.</p>`,
+<p>Priserne ovenfor er de laveste satser pr. GB i hver pool. Prisen pr. GB falder, når din største enkelte indbetaling bliver større, og et trin, du har nået, beholder du. Søgningen "proxy pris" handler om netop det. Den fulde prisoversigt står i panelet, når du har oprettet en konto.</p>`,
       },
       {
         h2: 'Køb proxy i fire trin',
@@ -101,14 +101,14 @@ export const DA_A: IntlPage[] = [
         html: `<p>Søgningen boligproxy danmark betyder, at siden skal se en dansk adresse. Her vælger du Danmark som land, og det gælder i alle pools. Byvalg findes i boligpuljen, hvor den dækker byen. For Danmark står København på listen over byer. I mindre byer kan der være få ledige adresser i et bestemt øjeblik.</p>
 <p>Der er to måder at bruge adresserne på:</p>
 <ul>
-<li><strong>Rotation</strong>: en ny IP-adresse ved hver forespørgsel.</li>
+<li><strong>Rotation</strong>: en ny IP-adresse ved hver ny forbindelse.</li>
 <li><strong>Fastholdt session</strong>: samme adresse fra 1 minut op til ${S} minutter.</li>
 </ul>
 <p>Begge koster det samme pr. GB, og valget gøres pr. liste. Mere om rotation står på <a href="/da/roterende-proxy">roterende proxy</a>.</p>`,
       },
       {
         h2: 'Køb boligproxy og betal pr. GB',
-        html: `<p>Prisen starter fra ${R} pr. GB, og det er den laveste sats for boligpuljen. Prisen falder, når din største enkelte indbetaling bliver større, og en sats, der er nået, stiger ikke igen. Hele prisoversigten vises i panelet efter oprettelsen.</p>
+        html: `<p>Prisen starter fra ${R} pr. GB, og det er den laveste sats for boligpuljen. Prisen falder, når din største enkelte indbetaling bliver større, og et nået trin forsvinder ikke igen. Hele prisoversigten vises i panelet efter oprettelsen.</p>
 <p>Du betaler for de GB, du faktisk bruger. Kredit udløber ikke. Indbetalinger sker med kryptovaluta fra ${C} eller med kort fra ${K}, og første indbetaling får ${B} ekstra. Oprettelsen af konto og pakke foregår på <a href="/da/koeb-proxy">køb proxy</a>.</p>`,
       },
       {
@@ -126,7 +126,7 @@ export const DA_A: IntlPage[] = [
       { q: 'Hvad er en boligproxy?', a: 'En proxy med IP-adresser fra almindelige hjemmeforbindelser. Siden du besøger ser en adresse fra det valgte land og ikke din egen.' },
       { q: 'Kan jeg vælge en dansk IP-adresse?', a: 'Ja. Vælg Danmark som land i boligpuljen. Byen København står på listen, og den kan vælges i panelet.' },
       { q: 'Hvad koster en boligproxy?', a: `Fra ${R} pr. GB. Prisen falder med større indbetalinger, og du betaler kun for de GB, du bruger.` },
-      { q: 'Er det en fast IP-adresse?', a: `Nej. Med rotation skifter adressen ved hver forespørgsel. Med fastholdt session holdes en adresse i op til ${S} minutter, og den kommer stadig fra en fælles pulje.` },
+      { q: 'Er det en fast IP-adresse?', a: `Nej. Med rotation skifter adressen ved hver ny forbindelse. Med fastholdt session holdes en adresse i op til ${S} minutter, og den kommer stadig fra en fælles pulje.` },
       { q: 'Kan jeg bruge den i Chrome?', a: 'Ja, med HTTP-porten. Chrome og Firefox kan ikke logge ind på SOCKS5 med adgangskode.' },
       { q: 'Hvilke betalingsmåder tager I?', a: `Kryptovaluta fra ${C} og kort fra ${K}. Bitcoin, Monero, USDT, Ethereum, Litecoin, USDC og Solana.` },
     ],
@@ -170,7 +170,7 @@ export const DA_A: IntlPage[] = [
       },
       {
         h2: 'Rotation eller fastholdt session',
-        html: `<p>En mobil linje kan rotere: ny adresse ved hver forespørgsel. Den kan også holde én adresse i en fastholdt session fra 1 minut til ${S} minutter. Valget gøres pr. liste og koster det samme.</p>
+        html: `<p>En mobil linje kan rotere: ny adresse ved hver ny forbindelse. Den kan også holde én adresse i en fastholdt session fra 1 minut til ${S} minutter. Valget gøres pr. liste og koster det samme.</p>
 <p>Linjen virker over HTTP, HTTPS og SOCKS5 med brugernavn og adgangskode. Der er ingen IP-liste, du skal godkende på forhånd.</p>`,
       },
       {
@@ -206,7 +206,7 @@ export const DA_A: IntlPage[] = [
       },
       {
         h2: 'Til web scraping, overvågning og store jobs',
-        html: `<p>Typiske opgaver er indsamling af offentlige sider i stor mængde, overvågning af priser og indhold, og tests, der sender mange forespørgsler i træk. Ved mange forespørgsler bruger man ofte rotation, hvor hver forespørgsel får en ny IP-adresse. Det er beskrevet på <a href="/da/roterende-proxy">roterende proxy</a>.</p>`,
+        html: `<p>Typiske opgaver er indsamling af offentlige sider i stor mængde, overvågning af priser og indhold, og tests, der sender mange forespørgsler i træk. Ved mange forespørgsler bruger man ofte rotation, hvor hver ny forbindelse får en ny IP-adresse. Det er beskrevet på <a href="/da/roterende-proxy">roterende proxy</a>.</p>`,
       },
       {
         h2: 'Datacenter proxy i Danmark',
@@ -218,7 +218,7 @@ export const DA_A: IntlPage[] = [
       },
       {
         h2: 'Opsætning med HTTP, HTTPS og SOCKS5',
-        html: `<p>Hver linje har et brugernavn og en adgangskode, og de virker over HTTP, HTTPS og SOCKS5. Der er ingen grænse for samtidige forbindelser, og der er ingen IP-liste, du skal godkende. Et eksempel med SOCKS5 i curl ser sådan ud, hvor store bogstaver erstattes med dine værdier:</p>
+        html: `<p>Hver linje har et brugernavn og en adgangskode, og de virker over HTTP, HTTPS og SOCKS5. Der er ingen IP-liste, du skal godkende. Et eksempel med SOCKS5 i curl ser sådan ud, hvor store bogstaver erstattes med dine værdier:</p>
 <pre>curl --proxy socks5h://BRUGERNAVN:ADGANGSKODE@VÆRT:PORT https://example.com</pre>`,
       },
       {
@@ -230,9 +230,9 @@ export const DA_A: IntlPage[] = [
       { q: 'Hvad er forskellen på datacenter og bolig?', a: 'Datacenter-IP-adresser hører til servercentre, boligadresser til almindelige hjemmeforbindelser. Datacenter-puljen har den laveste pris pr. GB hos os.' },
       { q: 'Findes der datacenter proxy i Danmark?', a: 'Dækningen pr. land ændrer sig. Du ser den live i panelet, når du opretter listen, og vi lover ingen bestemt pulje i Danmark.' },
       { q: 'Kan jeg bruge datacenterproxy med SOCKS5?', a: 'Ja. Linjen virker over SOCKS5 med brugernavn og adgangskode.' },
-      { q: 'Kan jeg skifte IP-adresse?', a: `Ja. Med rotation får hver forespørgsel en ny adresse. Med fastholdt session holdes én adresse i op til ${S} minutter.` },
+      { q: 'Kan jeg skifte IP-adresse?', a: `Ja. Med rotation får hver ny forbindelse en ny adresse. Med fastholdt session holdes én adresse i op til ${S} minutter.` },
       { q: 'Skal jeg betale et abonnement?', a: 'Nej. Der er ingen månedlig pakke. Du betaler pr. GB, og kredit udløber ikke.' },
-      { q: 'Er der en grænse for samtidige forbindelser?', a: 'Nej. Der er ingen grænse for samtidige forbindelser på en linje.' },
+      { q: 'Er der en grænse for samtidige forbindelser?', a: 'Ja, en datacenterlinje har et loft. Skal du bruge mange forbindelser på én gang, så spørg, før du fylder op, eller åbn en linje mere. Den har sit eget loft.' },
     ],
   },
 ]

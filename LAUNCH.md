@@ -11,9 +11,12 @@ Backend file names and lines below are from commit `8c4ebbb`. Nothing was change
 | Question | Why it matters | If nothing is decided |
 |---|---|---|
 | Which mailbox may be printed on the site for support and for abuse reports? | A person without an account cannot write to us today, and the terms and the privacy policy need an address | The pages point at tickets in the dashboard |
-| Own API address `api.burnerproxy.com`? | Otherwise the browser of a customer talks to another shop's address, and everybody can see that | The build expects `api.burnerproxy.com`, so the answer has to be there on day one |
 | May mails to BurnerProxy customers say BurnerProxy? | Today every customer mail goes out in the name of one other shop, with links to it | The first "new password" mail leads the customer to another shop |
 | Own Google project, own Turnstile widget, own Analytics property? | Google's sign-in window shows the name of the project. A shared Turnstile key can be seen in the page and ties the shops together | Google sign-in and Analytics stay off. Turnstile cannot wait, see step 6 |
+
+**Decided on 28 December: the shop uses the backend's existing address, and nobody can see that.** A browser only calls
+`burnerproxy.com/api/…`. The shop's server hands the call on (`server/api/[...path].ts`) to the address in `BACKEND_API`,
+which stands in no page, script, header or error message; `npm test` checks that. No record `api` is needed.
 
 ## 1. Domain and Cloudflare
 
@@ -23,7 +26,6 @@ Backend file names and lines below are from commit `8c4ebbb`. Nothing was change
 
 | Name | Type | Value | When |
 |---|---|---|---|
-| `api` | CNAME | the `….onrender.com` name of the backend service | with step 5 |
 | `@` | CNAME (Cloudflare flattens it) | the `….onrender.com` name of this shop's service | with step 3 |
 | `www` | CNAME | the same | with step 3 |
 | `@` | TXT | the line Search Console gives | with step 8 |
@@ -47,7 +49,7 @@ memory of the small instance and walks every page:
 ## 3. Render
 
 1. New > Blueprint > this repository. Name, region, commands, health check and domain come from `render.yaml`. It asks
-   for one value, `NUXT_PUBLIC_TURNSTILE_SITE_KEY` (step 6).
+   for two values: `RELAY_KEY` (step 5) and `NUXT_PUBLIC_TURNSTILE_SITE_KEY` (step 6).
 2. The first build takes a few minutes. Then the shop answers under its `….onrender.com` name.
 3. The service, Settings, Custom Domains: `burnerproxy.com` stands there already and `www` was added by Render, which
    sends it to the main name. Set the records of step 1 and press Verify.
@@ -60,14 +62,15 @@ memory of the small instance and walks every page:
 
 ## 4. Variables on Render (names only; `.env.example` explains each)
 
-`render.yaml` sets the first two, asks for the third and lists `HOST`. The others are added under Environment when they
+`render.yaml` sets the first two, asks for the next two and lists `HOST`. The others are added under Environment when they
 exist. After every change: "Save, rebuild, and deploy", because some of them are compiled into the scripts. What stands
 in `render.yaml` is changed there, not in the dashboard.
 
 | Name | On day one | Without it |
 |---|---|---|
 | `NUXT_PUBLIC_SITE_URL` | in `render.yaml` | the built-in `https://burnerproxy.com` is used, which is right |
-| `NUXT_PUBLIC_API_BASE` | in `render.yaml` | the built-in `https://api.burnerproxy.com/api` is used: right if step 5 is done |
+| `BACKEND_API` | in `render.yaml` | no prices, no sign-up: the server looks for a backend on its own machine |
+| `RELAY_KEY` | yes, the same text as `SHOP_RELAY_KEY` at the backend | the backend takes all customers for one visitor, and its limits per visitor shut everybody out together |
 | `NUXT_PUBLIC_TURNSTILE_SITE_KEY` | yes, if the backend checks | **nobody can sign up or sign in with a password** |
 | `NUXT_PUBLIC_GOOGLE_CLIENT_ID` | when step 7 is done | the Google button is not shown |
 | `NUXT_PUBLIC_SUPPORT_EMAIL`, `NUXT_PUBLIC_ABUSE_EMAIL` | when there is a mailbox | tickets only |
@@ -81,11 +84,10 @@ in `render.yaml` is changed there, not in the dashboard.
 
 | Where | What |
 |---|---|
-| Render, the backend service, Custom Domains | add `api.burnerproxy.com`, wait for its certificate |
-| `config/settings.py` 47, `_PROD_HOSTS` | add `api.burnerproxy.com`, or every request there is refused |
-| `config/settings.py` 429, `_STOREFRONT_ORIGINS` | add `burnerproxy.com` and `www.burnerproxy.com`, or the browser blocks every call |
+| `config/middleware.py` and `SHOP_RELAY_KEY` on Render | believe `X-Visitor-IP` when `X-Relay-Key` is right, or the limits per visitor count the whole shop as one person |
+| `config/settings.py` 429, `_STOREFRONT_ORIGINS` | add `burnerproxy.com` and `www.burnerproxy.com`: the list of the shops that belong here |
 | `apps/payments/services.py` 814, `_ALLOWED_REDIRECT_HOSTS` | add `burnerproxy.com`, or a card payment ends on another shop's page |
-| `apps/accounts/test_new_storefronts.py` 92 to 104 | the test says today that this shop is not allowed; it changes with the three lines above |
+| `apps/accounts/test_new_storefronts.py` 92 to 104 | the test says today that this shop is not allowed; it changes with the lines above |
 
 The brand itself is there: `apps/accounts/branding.py` has the name, the colour, the address and the footer line, and an
 account that signs up here is marked `burnerproxy`. Crypto invoices already carry the shop's name.

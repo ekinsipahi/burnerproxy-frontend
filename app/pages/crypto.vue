@@ -126,6 +126,9 @@ useJsonLd(() => ({
               On the card page, if Stripe offers it in your country. Look for the button before you type in a card number. Buy
               proxies with PayPal, a card or a coin: a gigabyte costs the same.
             </p>
+            <p class="mt-1.5 text-soft">
+              The best proxy for PayPal itself is none. PayPal knows where you usually sign in, so pay from your own connection.
+            </p>
           </div>
         </div>
         <TermWindow title="if it were one command">

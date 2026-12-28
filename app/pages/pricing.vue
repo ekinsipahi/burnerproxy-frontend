@@ -21,8 +21,8 @@ useSeoMeta({
 })
 
 const rules = [
-  { k: 'rate', title: 'Your largest single top-up sets the rate', body: 'Load more in one go and a gigabyte costs less. The rate counts for every gigabyte from then on, also after smaller top-ups. Once a single top-up was $1,000 or more, everything you have ever paid in counts together.' },
-  { k: 'lock', title: 'It does not go back up', body: 'There is no month after which the rate resets, and no volume you have to keep up.' },
+  { k: 'rate', title: 'Your largest single top-up sets the rate', body: 'Load more in one go and a gigabyte costs less. You keep the step you reached, also after smaller top-ups. Once a single top-up was $1,000 or more, everything you have ever paid in counts together.' },
+  { k: 'lock', title: 'The step you reach is yours', body: 'A smaller top-up does not undo it, no month resets it, and there is no volume to keep up.' },
   { k: 'table', title: 'The whole table is in your dashboard', body: 'Here you see the lowest rate of each pool. After you sign up you see every step, for every pool, before you pay for anything.' },
   { k: 'credit', title: 'Credit stays until you use it', body: 'Nothing renews and nothing runs out at the end of a month.' },
   { k: 'wallet', title: 'One wallet for all three pools', body: 'Run one script on datacenter and the next on mobile. Both come off the same balance, each at its own rate.' },
@@ -55,11 +55,12 @@ const units = [
 const faqs = computed(() => [
   { q: 'How much do proxies cost for a small job?', a: `10,000 pages of 100 KB are 1 GB. At the lowest rates that is ${usd(floor('datacenter'))} on datacenter, ${usd(floor('residential'))} on residential and ${usd(floor('mobile'))} on mobile. After a small top-up your rate is higher, and the dashboard shows it before you pay.` },
   { q: 'Is there a proxy subscription?', a: 'No. Pay as you go proxies work the other way round: the wallet goes down when traffic goes through, and stands still when nothing does.' },
-  { q: 'Are there cheap premium proxies?', a: 'There are cheap proxies with that word in front. It has no definition, so ask a cheap proxy provider for the two things that have one: the price of a gigabyte and the kind of IP.' },
+  { q: 'Are there cheap premium proxies?', a: 'There are cheap proxies with that word in front. A premium private proxy even has two of them, and neither says how many people share the exit. It has no definition, so ask a cheap proxy provider for the two things that have one: the price of a gigabyte and the kind of IP.' },
+  { q: 'Mobile 4G proxies: price by the day, the month or the gigabyte?', a: `By the gigabyte here, from ${usd(floor('mobile'))}. Cheap 4G proxies by the month are cheap for whoever keeps them busy all month. To buy cheap mobile proxy traffic, do most of the pages on another pool.` },
   { q: 'Is there a trial?', a: `No. The smallest way to test is a $${FACTS.minCrypto} top-up in crypto. Your first one gets ${FACTS.firstTopUpBonusPct}% on top, and unused credit does not expire.` },
   { q: 'What counts as a gigabyte?', a: 'Everything that goes through the line: pages, headers, pictures, and the tries that came back as an error. The dashboard shows what each line used on each day, and that amount times your rate leaves the wallet.' },
   { q: 'How much credit opens a line?', a: `About 1 GB at your rate, in any pool. A $${FACTS.minCrypto} top-up covers that. Every open line keeps its own gigabyte set aside, so a second line needs about 1 GB of credit on top.` },
-  { q: 'Do rotation, hold time or SOCKS5 cost extra?', a: 'No. The pool and your rate make the price of a gigabyte. How you use the line does not change it.' },
+  { q: 'Do rotation, hold time or SOCKS5 cost extra?', a: 'No. The pool and your rate make the price of a gigabyte. How you use the line does not change it. What you buy, proxy, SOCKS 5, HTTP, rotation and hold, is one thing at one rate.' },
   { q: 'Do I get leftover credit back?', a: 'Credit you have not used is covered by the refund policy.', link: { to: '/refund-policy', label: 'When and how' } },
 ])
 
@@ -187,7 +188,7 @@ useJsonLd(() => ({
         <div class="grid max-w-3xl gap-4">
           <h2 class="h-section">Price comparison: proxies per IP, per month, per GB</h2>
           <p class="text-lg text-soft">
-            Proxy pricing comes in three units, and the cheapest proxy providers on a list rarely use the same one. That is how cheap
+            From provider to provider, proxy pricing comes in three units, and the cheapest proxy providers on a list rarely use the same one. That is how cheap
             proxy providers turn out expensive without ever raising a price.
           </p>
         </div>

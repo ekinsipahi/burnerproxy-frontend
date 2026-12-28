@@ -36,7 +36,7 @@ export const NO_A: IntlPage[] = [
 <li>Åpne en linje i panelet, og velg land, modus og protokoll.</li>
 <li>Kopier innlogging, passord og port inn i nettleseren, skriptet eller programmet.</li>
 </ol>
-<p>Linjene fungerer over HTTP, HTTPS og SOCKS5, med brukernavn og passord. Det er ingen IP-liste å fylle ut, og ingen grense for samtidige forbindelser. Alt panelet gjør, kan også gjøres via API.</p>`,
+<p>Linjene fungerer over HTTP, HTTPS og SOCKS5, med brukernavn og passord. Det er ingen IP-liste å fylle ut. Stor jobb? Åpne en linje til. Alt panelet gjør, kan også gjøres via API.</p>`,
       },
       {
         h2: 'Proxy pris: betal for GB du bruker',
@@ -101,7 +101,7 @@ export const NO_A: IntlPage[] = [
       },
       {
         h2: 'Roterende boligproxy eller sticky',
-        html: `<p>En roterende liste gir ny IP-adresse for hver forespørsel. En sticky-sesjon beholder samme adresse i inntil ${S} minutter, fra ett minutt og opp. Modusen velger du for hver liste, og prisen er den samme. Vil du bytte adresse på en side, les <a href="/no/endre-ip-adresse">endre IP-adresse</a>.</p>`,
+        html: `<p>En roterende liste gir ny IP-adresse for hver ny tilkobling. En sticky-sesjon beholder samme adresse i inntil ${S} minutter, fra ett minutt og opp. Modusen velger du for hver liste, og prisen er den samme. Vil du bytte adresse på en side, les <a href="/no/endre-ip-adresse">endre IP-adresse</a>.</p>`,
       },
       {
         h2: 'Land og by i boligpoolen',
@@ -125,7 +125,7 @@ export const NO_A: IntlPage[] = [
     faqs: [
       { q: 'Hva er forskjellen på boligproxy og datasenter proxy?', a: `Boligproxy bruker adresser fra hjemmenettverk, datasenter proxy bruker adresser fra datasentre. Startprisen er ${R} per GB for bolig og ${D} for datasenter.` },
       { q: 'Kan jeg velge by?', a: 'Ja, i boligpoolen der poolen dekker byen. Oslo og Trondheim står i listen. Mindre byer kan ha få ledige adresser om gangen.' },
-      { q: 'Hva er en roterende boligproxy?', a: 'En liste der hver forespørsel får en ny IP-adresse fra boligpoolen.' },
+      { q: 'Hva er en roterende boligproxy?', a: 'En liste der hver ny tilkobling får en ny IP-adresse fra boligpoolen.' },
       { q: 'Hvor lenge varer en sticky-sesjon?', a: `Fra ett minutt og opp til ${S} minutter. Du velger lengden for hver liste.` },
       { q: 'Må jeg oppgi pass eller telefonnummer?', a: 'Nei. E-post og passord er nok, også for store beløp.' },
       { q: 'Hvilke betalingsmetoder tar dere?', a: `Kort, med 3-D Secure, og krypto: Bitcoin, Monero, USDT, Ethereum, Litecoin, USDC og Solana. Saldoen føres i dollar.` },
@@ -178,7 +178,7 @@ export const NO_A: IntlPage[] = [
       { q: 'Hva koster mobilproxy?', a: `Fra ${M} per GB. Du betaler for det du bruker, og prisen per GB synker med større påfyllinger.` },
       { q: 'Er det månedlig leie?', a: 'Nei. Det finnes ingen leieperiode, og saldoen utløper ikke.' },
       { q: 'Kan jeg betale mobilproxy med Bitcoin?', a: `Ja, Bitcoin er blant valgene. Minstebeløpet for krypto er ${C}.` },
-      { q: 'Kan jeg bytte adresse midt i en økt?', a: `Med roterende liste får du ny adresse for hver forespørsel. Med sticky-sesjon beholder du adressen til sesjonen er over, og den varer i inntil ${S} minutter.` },
+      { q: 'Kan jeg bytte adresse midt i en økt?', a: `Med roterende liste får du ny adresse for hver ny tilkobling. Med sticky-sesjon beholder du adressen til sesjonen er over, og den varer i inntil ${S} minutter.` },
     ],
   },
   {
@@ -205,7 +205,7 @@ export const NO_A: IntlPage[] = [
       },
       {
         h2: 'Proxy for webskraping: roter adressen',
-        html: `<p>Mange skriver «webskraping proxy», andre «proxy for webskraping». Begge gjelder den samme poolen. En roterende liste gir ny adresse for hver forespørsel, og det er vanligvis det som trengs når du skraper mange sider. En sticky-sesjon brukes når en innlogging eller en handlekurv må følge samme adresse, i inntil ${S} minutter. Forklaringen på rotasjon finner du under <a href="/no/endre-ip-adresse">endre IP-adresse</a>.</p>`,
+        html: `<p>Mange skriver «webskraping proxy», andre «proxy for webskraping». Begge gjelder den samme poolen. En roterende liste gir ny adresse for hver ny tilkobling, og det er vanligvis det som trengs når du skraper mange sider. En sticky-sesjon brukes når en innlogging eller en handlekurv må følge samme adresse, i inntil ${S} minutter. Forklaringen på rotasjon finner du under <a href="/no/endre-ip-adresse">endre IP-adresse</a>.</p>`,
       },
       {
         h2: 'Land i datasenterpoolen',
@@ -230,7 +230,7 @@ export const NO_A: IntlPage[] = [
     faqs: [
       { q: 'Hva er forskjellen mellom datasenter proxy og boligproxy?', a: `Datasenter proxy bruker adresser fra datasentre, boligproxy bruker adresser fra hjemmenettverk. Startprisen er ${D} per GB mot ${R} for bolig.` },
       { q: 'Kan jeg velge land for datasenter proxy?', a: 'Land kan du velge, men dekningen per land endrer seg. Se listen når du oppretter linjen.' },
-      { q: 'Hva er en proxy for webskraping?', a: 'En proxy som gir skriptet ditt adresser fra datasentre, ofte med ny adresse for hver forespørsel.' },
+      { q: 'Hva er en proxy for webskraping?', a: 'En proxy som gir skriptet ditt adresser fra datasentre, ofte med ny adresse for hver ny tilkobling.' },
       { q: 'Kan jeg bruke datasenter proxy i nettleseren?', a: 'Ja, med HTTP-porten til linjen. Protokollen SOCKS5 med passord fungerer ikke der.' },
       { q: 'Finnes det API?', a: 'Ja. Alt panelet kan gjøres via API. Det finnes også et reselgerprogram.' },
       { q: 'Må jeg oppgi ID?', a: 'Nei. E-post og passord er nok, uansett beløp.' },

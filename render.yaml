@@ -21,7 +21,9 @@ services:
         value: 0.0.0.0
       - key: NUXT_PUBLIC_SITE_URL
         value: https://burnerproxy.com
-      - key: NUXT_PUBLIC_API_BASE # compiled into the scripts: a change needs "Save, rebuild, and deploy"
-        value: https://api.burnerproxy.com/api
+      - key: BACKEND_API          # read by the server only (server/api/[...path].ts), never sent to a browser
+        value: https://api.proxysterr.com/api
+      - key: RELAY_KEY            # the same long random text as SHOP_RELAY_KEY at the backend
+        sync: false
       - key: NUXT_PUBLIC_TURNSTILE_SITE_KEY
         sync: false

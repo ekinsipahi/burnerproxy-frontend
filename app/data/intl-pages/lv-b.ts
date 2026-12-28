@@ -14,17 +14,17 @@ export const LV_B: IntlPage[] = [
     nav: 'Rotējošais proksi',
     keywords: ['IP adreses maiņa', 'proxy seo', 'seo proxy', 'sticky proxy', 'rotējošais proxy', 'mainīt ip adresi', 'nomainīt ip adresi', 'proxy skrāpēšanai'],
     title: 'IP adreses maiņa ar rotējošo proksi | BurnerProxy',
-    description: `IP adreses maiņa katram pieprasījumam vai viena adrese līdz ${S} minūtēm. Rotējošais proksi ar lietotājvārdu un paroli, maksa tikai par GB.`,
+    description: `IP adreses maiņa katram jaunam savienojumam vai viena adrese līdz ${S} minūtēm. Rotējošais proksi ar lietotājvārdu un paroli, maksa tikai par GB.`,
     h1: 'IP adreses maiņa ar rotējošo proksi',
-    lead: 'Rotējošais proksi dod jaunu IP adresi katram pieprasījumam. Tas noder, kad adrese vajadzīga bieži: datu vākšanai, meklēšanas rezultātu pārbaudei vai tad, kad vēlaties nomainīt IP adresi, neskarot savu tīklu. Ja tā pati adrese vajadzīga ilgāk, izvēlieties sticky sesiju.',
+    lead: 'Rotējošais proksi dod jaunu IP adresi katram jaunam savienojumam. Tas noder, kad adrese vajadzīga bieži: datu vākšanai, meklēšanas rezultātu pārbaudei vai tad, kad vēlaties nomainīt IP adresi, neskarot savu tīklu. Ja tā pati adrese vajadzīga ilgāk, izvēlieties sticky sesiju.',
     sections: [
       {
         h2: 'Kā darbojas rotācija',
-        html: `<p>Meklētāji raksta „rotējošais proxy”, un tieši to mēs piedāvājam. Katrs pieprasījums, kas iet caur līniju, saņem adresi no pula. Programmā iestatāt tikai vienu adresi, portu, lietotājvārdu un paroli, bet IP adreses mainās pašas.</p>
+        html: `<p>Meklētāji raksta „rotējošais proxy”, un tieši to mēs piedāvājam. Katrs jauns savienojums caur līniju saņem adresi no pula. Programmā iestatāt tikai vienu adresi, portu, lietotājvārdu un paroli, bet IP adreses mainās pašas.</p>
 <ul>
 <li>Protokoli: HTTP, HTTPS un SOCKS5.</li>
 <li>Nav jāreģistrē sava IP adrese: pieslēgums notiek ar lietotājvārdu un paroli.</li>
-<li>Nav ierobežojuma vienlaicīgiem savienojumiem.</li>
+<li>Lielu darbu var sadalīt pa vairākām līnijām.</li>
 <li>Valsti izvēlaties, veidojot sarakstu panelī.</li>
 </ul>`,
       },
@@ -45,7 +45,7 @@ export const LV_B: IntlPage[] = [
       },
       {
         h2: 'Kā mainīt IP adresi bez pārslēgšanās',
-        html: `<p>Ja meklējat, kā mainīt IP adresi, rotācija to dara pati: katrs pieprasījums var saņemt citu adresi, un nekas nav jāpārstartē. Ja vēlaties nomainīt IP adresi tikai vienai programmai, iestatiet proksi tikai tajā, nevis visā datorā. Proksi strādā tikai tajā programmā, kurā to iestatāt.</p>`,
+        html: `<p>Ja meklējat, kā mainīt IP adresi, rotācija to dara pati: katrs jauns savienojums var saņemt citu adresi, un nekas nav jāpārstartē. Ja vēlaties nomainīt IP adresi tikai vienai programmai, iestatiet proksi tikai tajā, nevis visā datorā. Proksi strādā tikai tajā programmā, kurā to iestatāt.</p>`,
       },
       {
         h2: 'Kā sākt',
@@ -131,7 +131,7 @@ export const LV_B: IntlPage[] = [
       {
         h2: 'Kā Telegram proxy darbojas',
         html: `<p>Vaicājumi „proxy telegram” un „telegram proksi” attiecas uz to pašu: Telegram lietotne sūta savus datus caur proksi līniju, nevis tieši no jūsu tīkla. Serveris, ko redz Telegram, ir proksi adrese, nevis jūsu mājas pieslēgums. Kad līnija ir iestatīta, pieslēgums iet caur to.</p>
-<p>Ja vēlaties, lai lietotne visu laiku redz vienu adresi, izvēlieties sticky sesiju: tā tur adresi no vienas minūtes līdz ${S} minūtēm. Rotācija var dot citu adresi katrā pieprasījumā.</p>`,
+<p>Ja vēlaties, lai lietotne visu laiku redz vienu adresi, izvēlieties sticky sesiju: tā tur adresi no vienas minūtes līdz ${S} minūtēm. Rotācija var dot citu adresi katrā jaunā savienojumā.</p>`,
       },
       {
         h2: 'Kā iestatīt Telegram proxy',
@@ -205,7 +205,7 @@ export const LV_B: IntlPage[] = [
       },
       {
         h2: 'Pārbaude rotācijai un sticky sesijai',
-        html: `<p>Rotējošai līnijai adrese var mainīties katrā pieprasījumā, tāpēc lodziņš pēc atkārtotas ielādes var rādīt citu adresi. Tas ir normāli. Sticky sesijā adrese ir tā pati līdz ${S} minūtēm.</p>
+        html: `<p>Rotējošai līnijai adrese var mainīties katrā jaunā savienojumā, tāpēc lodziņš pēc atkārtotas ielādes var rādīt citu adresi. Tas ir normāli. Sticky sesijā adrese ir tā pati līdz ${S} minūtēm.</p>
 <p>Lai saprastu režīmus, skatiet <a href="/lv/rotejosais-proxy">rotējošais proksi</a> lapu.</p>`,
       },
       {
@@ -221,7 +221,7 @@ export const LV_B: IntlPage[] = [
       { q: 'Ko rāda proxy checker lodziņš?', a: 'Pašreizējo IP adresi un valsti, no kuras lapa tiek atvērta. Nekas cits.' },
       { q: 'Vai lapa parāda ātrumu?', a: 'Nē. Lapa neparāda ātrumu, kavēšanos vai anonimitātes vērtējumu.' },
       { q: 'Vai lapa pārbauda atvērtos portus?', a: 'Nē. Tā parāda tikai adresi un valsti.' },
-      { q: 'Kāpēc adrese mainās pie katras ielādes?', a: 'Rotējošā līnijā katrs pieprasījums var saņemt citu adresi. Sticky sesijā adrese paliek ilgāk.' },
+      { q: 'Kāpēc adrese mainās pie katras ielādes?', a: 'Rotējošā līnijā katrs jauns savienojums var saņemt citu adresi. Sticky sesijā adrese paliek ilgāk.' },
       { q: 'Kur atrast HTTP portu?', a: 'Ports ir rādīts panelī blakus katrai līnijai. Pārlūkā lietojiet HTTP portu.' },
       { q: 'Ko darīt, ja adrese nemainās?', a: 'Pārbaudiet, vai programma vai pārlūks lieto proksi un vai iestatīti tie paši lietotājvārds un parole.' },
     ],

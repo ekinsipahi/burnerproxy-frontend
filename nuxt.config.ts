@@ -48,12 +48,6 @@ const SECURITY_HEADERS = {
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
 }
 
-// The backend, at this site's own address (LAUNCH.md says how that name is set
-// up). Compiled into the scripts (app/config/api.ts), because
-// runtimeConfig.public is printed into the HTML of every page.
-const API_BASE = process.env.NUXT_PUBLIC_API_BASE
-  || (process.env.NODE_ENV === 'production' ? 'https://api.burnerproxy.com/api' : 'http://localhost:8000/api')
-
 export default defineNuxtConfig({
   // Route rules merge: a page matched by '/**' and by its own rule gets both.
   routeRules: { '/**': { headers: SECURITY_HEADERS }, ...publicSwrRules() },
@@ -175,7 +169,6 @@ export default defineNuxtConfig({
   },
 
   vite: {
-    define: { __API_BASE__: JSON.stringify(API_BASE) },
     optimizeDeps: {
       include: ['@vue/devtools-core', '@vue/devtools-kit'],
     },

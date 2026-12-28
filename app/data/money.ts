@@ -81,7 +81,7 @@ export const MONEY_PAGES: MoneyPage[] = [
       {
         h2: 'Residential IPs: rotating proxies by default, held ones on request',
         text: [
-          'Proxy, rotating, residential: three words, one setting. Leave the hold time empty and every connection starts from another home. With residential proxies rotating behind [one backconnect address](/backconnect-proxies), your script keeps no list and weeds out no dead entries.',
+          'Proxy, rotating, residential: three words, one setting. Leave the hold time empty and every connection starts from another home. With residential proxies rotating behind [one backconnect address](/backconnect-proxies), your script keeps no list and weeds out no dead entries. Say it in the other order, proxy, residential, rotating, and it is still that one setting.',
           'A residential rotating proxy depends on people, and people unplug things. When somebody turns off a router, that exit is gone in the middle of a page. Give each request a timeout and [a retry that leaves from another IP](/python-proxy#retries), and it stops mattering.',
           'Some shops say rotational residential proxies. Same thing, two letters more.',
         ],
@@ -95,7 +95,7 @@ export const MONEY_PAGES: MoneyPage[] = [
           ['30 min', 'A login with some work behind it.'],
           [`${max} min`, 'The longest there is. Then the line moves to another home in the same country.'],
         ],
-        after: ['A sticky residential proxy is as reliable as the household behind it. If that home goes offline early, the line moves on early. One entry holds one home, so ten visitors at the same time need ten entries. The list builder writes up to 3,000.'],
+        after: ['A residential sticky proxy is no product of its own, only an entry with a number of minutes in it. And a sticky residential proxy is as reliable as the household behind it. If that home goes offline early, the line moves on early. One entry holds one home, so ten visitors at the same time need ten entries. The list builder writes up to 3,000.'],
       },
       {
         h2: 'Residential proxy: buy traffic, not addresses',
@@ -144,7 +144,7 @@ HOST:PORT:USER-2:PASS
         text: [
           `The residential proxy price is one number per gigabyte. One big top-up lowers it for good, and small ones after that do not raise it. ${usd(rate('residential'))} is the lowest step. The whole table is in your dashboard.`,
           'So this is how to get rotating residential proxies cheap: one larger top-up instead of five small ones. Credit has no date on it, so the larger one loses you nothing.',
-          'Even the cheapest residential proxy cannot beat a request you never sent. Skip images and video, keep what you already loaded, and the same gigabyte goes further. [What a gigabyte is in pages](/pricing#sum)',
+          'The other way to buy cheap residential proxy traffic is to need less of it. Even the cheapest residential proxy cannot beat a request you never sent. Skip images and video, keep what you already loaded, and the same gigabyte goes further. [What a gigabyte is in pages](/pricing#sum)',
           'If you buy cheap residential proxies and every third page comes back as an error, you pay for three and get two. And on a site that would have answered a server, the best cheap residential proxies still cost too much.',
         ],
       },
@@ -180,7 +180,7 @@ HOST:PORT:USER-2:PASS
         h2: 'Buy residential proxies with Litecoin, six other coins or a card',
         text: [
           `You pay into the wallet, not for a single residential proxy. Litecoin, Monero, Bitcoin, USDT, Ethereum, USDC and Solana are in the crypto checkout, from $${minCrypto}. [How the crypto part works](/crypto)`,
-          'Buy residential proxies with LTC if the network fee matters to you, with XMR if the trail does.',
+          'Buy residential proxies with LTC if the network fee matters to you, with XMR if the trail does. If you pay for a residential proxy, Monero is the coin whose public chain shows neither sender nor sum.',
           `A card starts at $${minCard}, on a page run by Stripe. If Stripe offers PayPal in your country, its button is on that page, and you can buy residential proxies with PayPal as well.`,
         ],
         part: 'coins',
@@ -191,11 +191,13 @@ HOST:PORT:USER-2:PASS
       { q: 'Is it silly to buy 1 residential proxy?', a: `No, one line is the normal order. $${minCrypto} opens it, and it reaches every country in the pool. There is no such thing here as a single residential proxy for sale, one home IP that stays yours for good.` },
       { q: 'Are these private residential proxies?', a: 'The login, the line and its gigabytes are private. The homes are shared with other customers. Taken literally, a private residential proxy would be a home that serves only you, and we have none of those.', link: { to: '/#private', label: 'What private means here' } },
       { q: 'Can I buy rotating residential proxy traffic once and stop?', a: 'Yes. Nothing renews, so there is nothing to cancel. What is left in the wallet waits there until you come back.' },
-      { q: 'What is a 4G residential proxy?', a: 'A mobile residential proxy is two products in one name. Residential IPs come from home lines, 4G IPs from phone carriers. A shop that offers 4G residential proxies nearly always means the second, and so does one with mobile residential proxies. Here each kind has its own pool and its own price.', link: { to: '/4g-mobile-proxies', label: '4G and 5G mobile proxies' } },
+      { q: 'What is a 4G residential proxy?', a: 'A mobile residential proxy is two products in one name. Residential IPs come from home lines, 4G IPs from phone carriers. A "rotating residential mobile proxy" is the same mix with one more word. A shop that offers 4G residential proxies nearly always means the second, and so does one with mobile residential proxies. Here each kind has its own pool and its own price.', link: { to: '/4g-mobile-proxies', label: '4G and 5G mobile proxies' } },
       { q: 'Does a rotating residential proxy work in Chrome?', a: 'Yes, through the HTTP entry. Chrome has no way to hand over a SOCKS5 password, so keep SOCKS5 for programs that have one.' },
       { q: 'Residential proxy, 1GB: how far does it go?', a: `About 10,000 pages of 100 KB, which is a script that skips the pictures. A browser that loads 2 MB for every page gets through 500. The smallest top-up, $${minCrypto}, is at least ${Math.floor(minCrypto / entry('residential'))} GB.` },
       { q: 'Where are the fast residential proxies?', a: 'In households with a good upload, because a page has to leave that home before it reaches you. That is quick enough for web pages and slow for films. For large files take a server IP.' },
-      { q: 'Who has the cheapest residential proxies?', a: `To compare cheap rotating residential proxies, read the residential proxy pricing of each shop for three things: the rate per gigabyte, the smallest payment, and the day unused traffic expires. Here that is from ${usd(rate('residential'))}, $${minCrypto}, and never. A cheap residential proxy with a monthly minimum is dear for a small job.` },
+      { q: 'Who has the cheapest residential proxies?', a: `To compare cheap rotating residential proxies, read the residential proxy pricing of each shop for three things: the rate per gigabyte, the smallest payment, and the day unused traffic expires. Here that is from ${usd(rate('residential'))}, $${minCrypto}, and never. A cheap residential proxy with a monthly minimum is dear for a small job. To buy residential proxies cheap, add up what the first month costs you, not the first gigabyte.` },
+      { q: 'Rotating residential proxies, unlimited bandwidth, one flat price: real?', a: 'The price is real, and so is a limit you have not been told about. Ask the seller of residential rotating proxies, unlimited bandwidth on the label, what the line does after 100 GB in one day. The same question works on any list of the best residential proxies. Unlimited bandwidth is a headline until somebody answers it.' },
+      { q: 'When I buy residential proxy server access, where does that server stand?', a: 'The one you type in is our gateway, and it is the same for everybody. The home behind it is not a server at all. It is a router, and somebody else watches films over it.' },
       { q: 'Do you have residential SOCKS5 proxies?', a: 'Every line is one. In a tool with a type menu choose SOCKS 5. Residential proxy lines answer there and on HTTP, with the same login.', link: { to: '/buy-socks5-proxies', label: 'What SOCKS5 carries and what it refuses' } },
     ],
     next: [
@@ -244,12 +246,12 @@ HOST:PORT:USER-2:PASS
         h2: 'Best rotating proxy service? Count the exits yourself',
         text: ['Ask ten lists for the best rotating proxies and you get ten names. Send a rotating proxy provider thirty requests and you get a number.'],
         code: { file: 'exits.sh', body: EXITS },
-        after: ['Thirty lines with a 1 in front are thirty exits. One line with a 30 in front is a proxy that does not rotate. The letters in "HQ rotating proxies" were typed by the seller. This count was not.'],
+        after: ['So the best proxy rotation service for your job is the one whose count comes out right, in the country you need. Thirty lines with a 1 in front are thirty exits. One line with a 30 in front is a proxy that does not rotate. The letters in "HQ rotating proxies" were typed by the seller. This count was not.'],
       },
       {
         look: 'wide',
         h2: 'Cheap rotating proxies: choose the pool, not the discount',
-        text: ['Rotating proxies: buy at the lowest rate first, and move up when the site sends you away. The pools differ by more than any coupon would.'],
+        text: ['Rotating proxies: buy at the lowest rate first, and move up when the site sends you away. The pools differ by more than any coupon would, and that is the whole trick to getting rotating proxies cheap.'],
         cards: [
           { t: 'The site sees a server', price: 'datacenter', d: 'Downloads, open data, test runs. The country can be set, the city cannot.', to: '/rotating-datacenter-proxies', label: 'Datacenter pool' },
           { t: 'The site sees a household', price: 'residential', d: 'Shops, local prices, logins on a held IP. Often down to the city.', to: '/rotating-residential-proxies', label: 'Residential pool' },
@@ -281,7 +283,7 @@ HOST:PORT:USER-2:PASS
       {
         h2: 'Rotating proxies, unlimited bandwidth: find the second number',
         text: [
-          'Unlimited rotating proxies are never unlimited in everything, because traffic costs the seller money. If you are about to buy "rotating proxy, unlimited bandwidth", do not pay before you know the other number: a count of threads, a speed, or an amount after which the line slows down.',
+          'Unlimited rotating proxies are never unlimited in everything, because traffic costs the seller money. If you are about to buy "rotating proxy, unlimited bandwidth", do not pay before you know the other number: a count of threads, a speed, or an amount after which the line slows down. Some shops turn the words round, "unlimited bandwidth rotating proxies". The question stays the same.',
           'You will not find an unlimited rotating proxy here. The gigabyte is the number, and it stands next to the price. How often you rotate is your business.',
           'Our second number belongs to the datacenter pool: one of those lines takes only so many connections at the same time. [Where that ceiling is](/rotating-datacenter-proxies#connections)',
         ],
@@ -292,6 +294,7 @@ HOST:PORT:USER-2:PASS
       { q: 'Backconnect proxy, backconnect rotating proxy: two products or one?', a: 'One, and rotating gateway is its third name. What makes the difference is the pool behind the address: homes, phones or servers.' },
       { q: 'Which are the cheapest rotating proxies here?', a: `The datacenter ones, from ${from('datacenter')}. They are the right ones as long as the site does not mind a server.` },
       { q: 'Do I get an IPv4 rotating proxy or an IPv6 one?', a: 'IPv4, in all three pools. IPv6 exits are not sold.' },
+      { q: 'I typed "buy proxy, rotating" and landed here. Is this it?', a: 'Yes. Behind this one address sits a proxy rotating IP by IP, a new one with each connection. You set nothing for that. You set something only when you want an IP to stay.' },
       { q: 'Does a rotating IP proxy let me pick the next IP?', a: 'No. You pick the pool, the country and often the city. The gateway picks the exit.' },
       { q: 'If I buy rotating proxy server access, is the server mine?', a: 'No. The gateway and the exits are shared with other customers. Yours are the login, the line and its gigabytes.' },
       { q: 'What if an exit dies in the middle of a page?', a: 'That connection breaks, and the next one gets another exit. One retry is all the code it takes.', link: { to: '/python-proxy#retries', label: 'A retry in Python' } },
@@ -315,6 +318,7 @@ HOST:PORT:USER-2:PASS
       {
         look: 'wide',
         h2: 'Proxy for mobile, or mobile proxy? Two different errands',
+        text: ['Whoever types "buy proxy, mobile" can mean either of these. Only the second one is for sale here.'],
         cards: [
           { t: 'A proxy for your phone', d: 'The phone itself goes through a proxy. On an iPhone the way is Settings, Wi-Fi, the small i in the row of your network, Configure Proxy. It takes an address, a port and a login. Android’s own Wi-Fi form only wants a host and a port, so the login has to come from an app. Any of the three pools will do.' },
           { t: 'A phone’s IP for your computer', d: 'Your script, browser or emulator leaves through a phone carrier, and the site sees that carrier. That is a mobile proxy, and it is what this page sells.' },
@@ -336,7 +340,7 @@ HOST:PORT:USER-2:PASS
       {
         h2: 'Why a site thinks twice before it blocks a carrier IP',
         text: [
-          'A carrier has more phones than IPv4 addresses, so many people sit behind one of them at the same time. Whoever blocks it blocks them all. That is the point of carrier mobile proxies.',
+          'A carrier has more phones than IPv4 addresses, so many people sit behind one of them at the same time. Whoever blocks it blocks them all. That is the point of carrier mobile proxies. By the address alone, a 4G IP is a 4G IP, proxy or phone.',
           'It is no pass, though. Call it an anonymous proxy: mobile IPs hide where you sit, and that is all. What your account or your script does still counts, and the site still decides.',
           'Each mobile proxy IP is shared twice: by the carrier among its phones, and by this pool among its customers.',
         ],
@@ -353,7 +357,7 @@ HOST:PORT:USER-2:PASS
           ['the pool', 'The carrier, and whether you leave through a 5G proxy or a 4G proxy this minute.'],
         ],
         after: [
-          'For mobile proxies, 4G or 5G is a question the site never asks. It sees the carrier, not the antenna. LTE is the engineers’ word for 4G, so an LTE proxy is nothing new, and "4G LTE mobile proxies" says it twice.',
+          'For mobile proxies, 4G or 5G is a question the site never asks. It sees the carrier, not the antenna. LTE is the engineers’ word for 4G, so an LTE proxy is nothing new, and "4G LTE mobile proxies" says it twice. Write your order down as proxy, mobile, 5G, in this sequence: the last word is the one that changes nothing.',
           '5G mobile proxies and 4G ones come from the same pool at the same rate here, so you cannot buy LTE proxies by themselves either. If a shop sells you a mobile proxy, 5G only, ask how you can check that from the outside.',
         ],
       },
@@ -362,7 +366,7 @@ HOST:PORT:USER-2:PASS
         text: [
           'Open up a typical mobile rotating proxy and you find a modem and its SIM card, rented by the month: one carrier, one city, a new IP when you press a button. "Unlimited mobile proxies" are mostly that, and what limits them is the SIM card, not the label.',
           `The sum is short: one month of rent, divided by the rate here. Say the rent is $60. That is an example, so put your own offer in its place. Against the lowest rate, ${from('mobile')}, that is ${Math.round(60 / rate('mobile'))} GB a month. Load more than that and the modem is the better deal. Load less and you pay for a box that waits.`,
-          'When you buy 4G mobile proxies by the gigabyte instead, you get every country in the pool and nothing to plug in. So buy rotating mobile proxies for the jobs that come and go, and rent a modem for the one that never stops.',
+          'When you buy 4G mobile proxies by the gigabyte instead, you get every country in the pool and nothing to plug in. So buy rotating mobile proxies for the jobs that come and go, and rent a modem for the one that never stops. With 4G proxies, buy for the job and not for the month.',
         ],
       },
       {
@@ -389,15 +393,17 @@ HOST:PORT:USER-2:PASS
       {
         h2: 'Cheap mobile proxies: use the dearest pool for the short part',
         text: [
-          `Mobile proxy pricing is one rate per gigabyte here, from ${usd(rate('mobile'))}, and it is the highest of the three pools. So the cheapest mobile proxy is the one you keep for the pages that need it. Few jobs need only mobile proxies. Cheap [server IPs](/rotating-datacenter-proxies) or home lines do most of the pages, from the same wallet. Send twenty requests through those two before you buy 4G proxy traffic for everything.`,
+          `Mobile proxy pricing is one rate per gigabyte here, from ${usd(rate('mobile'))}, and it is the highest of the three pools. So the cheapest mobile proxy is the one you keep for the pages that need it. Few jobs need only mobile proxies. Cheap [server IPs](/rotating-datacenter-proxies) or home lines do most of the pages, from the same wallet. Send twenty requests through those two before you buy 4G proxy traffic for everything. And for your first 4G proxy, buy the smallest credit there is, $${minCrypto}.`,
           'Lists of the cheapest mobile proxies show prices per month. Divide by the gigabytes you will load, and a cheap mobile proxy can turn out dear.',
         ],
       },
       {
         h2: 'Labels on mobile proxies, and what is in the box',
         rows: [
-          ['Fast mobile proxy service', 'Fast mobile proxies are fast next to one tower, at one hour. A phone network adds time to every request, and nobody who sells proxies owns the tower.'],
+          ['Fast mobile proxy service', 'Fast mobile proxies are fast next to one tower, at one hour. A "fast speed" mobile proxy at noon can be a slow one at eight. A phone network adds time to every request, and nobody who sells proxies owns the tower.'],
           ['Mobile proxies, rotating every 5 minutes', 'A modem with a timer. Ask what happens to an open connection when it rings.'],
+          ['Mobile proxies, unlimited bandwidth', 'A SIM card has an amount after which it slows down. Ask for that amount.'],
+          ['4G LTE mobile proxy', 'Two names for one network. Nothing to pay extra for.'],
           ['Premium mobile proxies', 'An adjective. Ask how many customers share one exit.'],
           ['Cheap rotating 4G proxies', 'A price for a month and a button for the next IP. Count the days on which you will press it.'],
         ],
@@ -419,7 +425,10 @@ HOST:PORT:USER-2:PASS
       { q: 'Is there a 4G SOCKS5 proxy?', a: 'Each mobile line is one. HTTP and SOCKS5 take the same login, so you have mobile rotating SOCKS5 proxies without asking for them.', link: { to: '/buy-socks5-proxies', label: 'Tools that take a SOCKS5 login' } },
       { q: 'Are these private mobile proxies?', a: 'The login is private. Behind it are shared 4G proxies and 5G proxies. A private mobile proxy would need its own modem and its own SIM card, and that is not sold here.' },
       { q: 'Is a 4G proxy cheaper than a 5G proxy?', a: `No. The 4G proxy price is the 5G price: one pool, one rate, from ${from('mobile')}. A mobile 4G proxy in Brazil costs what it costs in France, too.` },
-      { q: 'Where do I get an unlimited rotating mobile proxy?', a: 'Not here. An offer of "mobile proxy, unlimited bandwidth" is mostly a rented modem, so ask at how many gigabytes its SIM card slows down. Here you can rotate as often as you like, and the gigabytes are counted.' },
+      { q: 'Where do I get an unlimited rotating mobile proxy?', a: 'Not here. An unlimited mobile proxy, or an offer of "mobile proxy, unlimited bandwidth", is mostly a rented modem, so ask at how many gigabytes its SIM card slows down. Here you can rotate as often as you like, and the gigabytes are counted.' },
+      { q: 'Proxy, mobile: buy or rent?', a: 'Rent when one job runs all day from one city. Buy gigabytes for everything else.' },
+      { q: 'Is this proxy mobile IPv4 or IPv6?', a: 'IPv4. Phones often use IPv6 too, but there are no such exits here. And with a mobile proxy, mobile IP is all you get: home lines are a pool of their own.' },
+      { q: 'If I buy mobile IP proxy traffic, does the carrier’s name show?', a: 'Yes, any IP lookup names it. You cannot choose it, though. You choose the country, and often the city.' },
       { q: 'Do 4G rotating proxies need an app?', a: 'No. Whatever has a proxy field takes them: a script, a browser, an emulator. All you open on this mobile proxy site is the dashboard.' },
     ],
     next: [
@@ -443,7 +452,7 @@ HOST:PORT:USER-2:PASS
         text: ['The best datacenter proxy services on such a list have never met your site. Put the page you want into this script:'],
         code: { file: 'tally.sh', body: TALLY },
         after: [
-          'Twenty times 200: stay here and keep the lowest rate. Mostly 403: the site may turn servers away, so send the same twenty through [a residential line](/rotating-residential-proxies). If the 403 stays there too, look at the request and not at the IP.',
+          'For a first datacenter proxy, buy the smallest credit and spend a cent of it on this. Twenty times 200: stay here and keep the lowest rate. Mostly 403: the site may turn servers away, so send the same twenty through [a residential line](/rotating-residential-proxies). If the 403 stays there too, look at the request and not at the IP.',
           '429 means too many requests. Slow down before you change the pool.',
         ],
       },
@@ -510,6 +519,7 @@ HOST:PORT:USER-2:PASS
     faqs: [
       { q: 'What are data center proxies made of?', a: 'Servers. The exit IPs belong to hosting companies: low in price, good at large files, and easy to recognise. Data center rotating proxies change that IP with each connection.' },
       { q: 'Which are the cheapest datacenter proxies?', a: `There is always somebody a cent below. Before you look at the cent, look at the smallest payment and at what expires. Here that is $${minCrypto} and nothing.` },
+      { q: 'If I buy datacenter proxy server access, can I install something on it?', a: 'No. It passes your requests on, and that is all it does. For a machine of your own you rent a server, and then you have one IP.' },
       { q: 'Is a server IP reserved for me?', a: 'No, only the login is. These are shared datacenter proxies: everybody in the pool leaves from the same server IPs.' },
       { q: 'HTTP or SOCKS5?', a: 'Both, on one login. You choose when you build the list.', link: { to: '/buy-socks5-proxies', label: 'SOCKS5, tool by tool' } },
     ],
@@ -556,7 +566,7 @@ HOST:PORT:USER-2:PASS
           [`homes, from ${usd(rate('residential'))}`, `A household, another one each time or one that stays for up to ${max} minutes. [Residential proxies that rotate or hold](/rotating-residential-proxies)`],
           [`phones, from ${usd(rate('mobile'))}`, 'A carrier, for about a minute at a time. [Mobile proxies on 4G and 5G](/4g-mobile-proxies)'],
         ],
-        after: ['There is no unlimited rotating SOCKS5 proxy among them. Every pool has a meter.'],
+        after: ['The last row is what shops call 4G rotating SOCKS5 proxies. There is no unlimited rotating SOCKS5 proxy among the three. Every pool has a meter.'],
       },
       {
         h2: 'SSH SOCKS5 proxy, or a bought one?',
@@ -599,6 +609,7 @@ HOST:PORT:USER-2:PASS
       { q: 'Do I get a private SOCKS5 proxy?', a: 'A private login, yes. The exits behind it are shared, in all three pools.' },
       { q: 'Does a SOCKS proxy service need my IP address?', a: 'One without a login does, or it would let everybody in. Here it is the password, so the line works from any network you sit in. SOCKS4 cannot carry a password at all, which is why it is missing here.' },
       { q: 'What should I ask before I buy a cheap SOCKS5 proxy?', a: 'What the meter counts: days, threads or gigabytes. What is left when you stop early. And whether the port asks for a password, because an open one lets strangers leave through the same exit.' },
+      { q: 'Do I buy proxy, SOCKS5 and HTTP separately?', a: 'No. One line answers to both, at one rate, and you switch in the list builder.' },
       { q: 'Does SOCKS5 make anything faster?', a: 'No. SOCKS5 needs three round trips to the proxy before your first byte, an HTTP tunnel one. After that both just pass bytes along.' },
       { q: 'Does SOCKS5 encrypt anything?', a: 'No. The login crosses the wire as plain text. The standard wants it that way. A page with https stays encrypted between your tool and the site.' },
       { q: 'Where is the list of SOCKS5 proxy servers?', a: 'There is none to download. Yours is one line long, a host and a port, and the exits change behind them. If a tool insists on more lines, the builder writes up to 3,000.' },

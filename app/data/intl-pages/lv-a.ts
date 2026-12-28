@@ -32,7 +32,7 @@ export const LV_A: IntlPage[] = [
 <li>Atveriet līniju panelī un izvēlieties pulu, valsti, režīmu un protokolu.</li>
 <li>Ielīmējiet lietotājvārdu, paroli un portu savā programmā.</li>
 </ol>
-<p>Līnija darbojas caur HTTP, HTTPS un SOCKS5 ar lietotājvārdu un paroli, bez IP saraksta. Ierobežojumu vienlaicīgiem savienojumiem nav.</p>`,
+<p>Līnija darbojas caur HTTP, HTTPS un SOCKS5 ar lietotājvārdu un paroli, bez IP saraksta. Liels darbs? Atveriet vēl vienu līniju.</p>`,
       },
       {
         h2: 'Maksa par GB, bez abonementa',
@@ -50,7 +50,7 @@ export const LV_A: IntlPage[] = [
       },
       {
         h2: 'Rotācija, sesija un protokoli',
-        html: `<p>Režīmu izvēlaties katram sarakstam, cena ir tāda pati. Rotācija maina IP adresi katrā pieprasījumā, sesija tur vienu adresi līdz ${S} minūtēm. Par rotāciju plašāk lasiet <a href="/lv/rotejosais-proxy">rotējošā proxy</a> lapā. Ja jums vajag tieši SOCKS5, skatiet <a href="/lv/socks5-proxy">SOCKS5 proxy</a> lapu.</p>`,
+        html: `<p>Režīmu izvēlaties katram sarakstam, cena ir tāda pati. Rotācija maina IP adresi katrā jaunā savienojumā, sesija tur vienu adresi līdz ${S} minūtēm. Par rotāciju plašāk lasiet <a href="/lv/rotejosais-proxy">rotējošā proxy</a> lapā. Ja jums vajag tieši SOCKS5, skatiet <a href="/lv/socks5-proxy">SOCKS5 proxy</a> lapu.</p>`,
       },
       {
         h2: 'Ko mēs glabājam',
@@ -93,7 +93,7 @@ export const LV_A: IntlPage[] = [
       },
       {
         h2: 'Rotācija vai sesija',
-        html: `<p>Rotācija maina IP adresi katrā pieprasījumā. Sesija tur vienu adresi no vienas minūtes līdz ${S} minūtēm. Režīmu izvēlaties katram sarakstam, cena ir vienāda. Par rotāciju plašāk lasiet <a href="/lv/rotejosais-proxy">rotējošā proxy</a> lapā, bet visu trīs pulu pārskatu atradīsiet <a href="/lv/proxy-pirkt">proxy</a> lapā.</p>`,
+        html: `<p>Rotācija maina IP adresi katrā jaunā savienojumā. Sesija tur vienu adresi no vienas minūtes līdz ${S} minūtēm. Režīmu izvēlaties katram sarakstam, cena ir vienāda. Par rotāciju plašāk lasiet <a href="/lv/rotejosais-proxy">rotējošā proxy</a> lapā, bet visu trīs pulu pārskatu atradīsiet <a href="/lv/proxy-pirkt">proxy</a> lapā.</p>`,
       },
       {
         h2: 'Kā sākt ar rezidenciālo pulu',
@@ -115,7 +115,7 @@ export const LV_A: IntlPage[] = [
       },
     ],
     faqs: [
-      { q: 'Vai rezidenciālais proksi ir pastāvīgs?', a: `Nē. Rotācijā katrs pieprasījums saņem jaunu adresi, sesijā adrese paliek līdz ${S} minūtēm. Pastāvīgas IP nepārdodam.` },
+      { q: 'Vai rezidenciālais proksi ir pastāvīgs?', a: `Nē. Rotācijā katrs jauns savienojums saņem jaunu adresi, sesijā adrese paliek līdz ${S} minūtēm. Pastāvīgas IP nepārdodam.` },
       { q: 'Kāda ir atšķirība starp rezidenciālo un datu centra adresi?', a: `Rezidenciālā adrese pieder mājas savienojumam, datu centra adrese serverim. Rezidenciālais sākas no ${R} par GB, datu centra pulā no ${D} par GB.` },
       { q: 'Vai var izvēlēties Rīgu?', a: 'Jā, rezidenciālajā pulā, kur tur ir pietiekami adrešu. Ja adrešu nav pietiekami, izvēlieties valsti.' },
       { q: 'Vai darbojas SOCKS5?', a: 'Jā, ar lietotājvārdu un paroli, protokoli HTTP, HTTPS un SOCKS5.' },
@@ -164,7 +164,7 @@ export const LV_A: IntlPage[] = [
       },
     ],
     faqs: [
-      { q: 'Ko nozīmē mobilā adrese?', a: `Adrese pieder mobilā operatora tīklam. Sesijā to tur līdz ${S} minūtēm, rotācijā tā mainās katrā pieprasījumā.` },
+      { q: 'Ko nozīmē mobilā adrese?', a: `Adrese pieder mobilā operatora tīklam. Sesijā to tur līdz ${S} minūtēm, rotācijā tā mainās katrā jaunā savienojumā.` },
       { q: 'Vai visās valstīs ir mobilie IP?', a: 'Ne. Mobilais pulā ir tikai dažās valstīs. Panelī redzat, kur tas ir pieejams.' },
       { q: 'Vai mobilais proxy 4g ir tas pats, kas 4G proxy?', a: 'Jā, tas pats pakalpojums. Abi meklējumi attiecas uz mobilajiem IP no 4G un 5G tīkla.' },
       { q: 'Cik maksā mobilā adrese?', a: `Mobilajā pulā maksa sākas no ${M} par GB. Maksājat tikai par izmantotajiem GB.` },
@@ -209,7 +209,7 @@ export const LV_A: IntlPage[] = [
       },
       {
         h2: 'Ko datu centra proxy nav',
-        html: `<p>Pastāvīgas vai dedicētas IP nepārdodam. Adreses nāk no pula, un tās tiek rotētas katrā pieprasījumā vai turētas sesijā līdz ${S} minūtēm. Piekļuvei IP saraksta nav. Proxy nešifrē savienojumu un nav VPN.</p>`,
+        html: `<p>Pastāvīgas vai dedicētas IP nepārdodam. Adreses nāk no pula, un tās tiek rotētas katrā jaunā savienojumā vai turētas sesijā līdz ${S} minūtēm. Piekļuvei IP saraksta nav. Proxy nešifrē savienojumu un nav VPN.</p>`,
       },
       {
         h2: 'Maksa, kredīts un API',
@@ -217,7 +217,7 @@ export const LV_A: IntlPage[] = [
       },
     ],
     faqs: [
-      { q: 'Vai datu centra adrese ir pastāvīga?', a: `Nē. Pastāvīgas adreses nepārdodam. Rotācijā katrs pieprasījums saņem citu IP, sesijā adrese paliek līdz ${S} minūtēm.` },
+      { q: 'Vai datu centra adrese ir pastāvīga?', a: `Nē. Pastāvīgas adreses nepārdodam. Rotācijā katrs jauns savienojums saņem citu IP, sesijā adrese paliek līdz ${S} minūtēm.` },
       { q: 'Vai ir IPv6?', a: 'Nē. Visas izejas ir IPv4.' },
       { q: 'Kuras valstis ir pieejamas?', a: 'Pieejamība katrā valstī mainās. Panelī, veidojot sarakstu, redzat tieši tās valstis, kurās ir serveru adreses.' },
       { q: 'Cik maksā par GB?', a: `Sākot no ${D} par GB. Lielāks papildinājums samazina likmi, un sasniegta likme paliek spēkā.` },

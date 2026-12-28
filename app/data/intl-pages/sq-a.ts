@@ -60,7 +60,7 @@ export const SQ_A: IntlPage[] = [
     nav: 'Proxy rezidencial',
     pool: 'residential',
     keywords: ['proxy rezidencial', 'blej proxy rezidencial', 'cmimi proxy rezidencial', 'çmimi proxy rezidencial'],
-    title: `Proxy rezidencial nga ${R} për GB | BurnerProxy`,
+    title: 'Proxy rezidencial: një punë, një linjë, pastaj harrojeni | BurnerProxy',
     description: `Proxy rezidencial me IP nga lidhjet shtëpiake: zgjidhni vendin, qytetin dhe rotacionin ose sesionin. Paguani për GB, me email dhe kriptomonedhë ose kartë.`,
     h1: 'Proxy rezidencial: IP shtëpiake për vendin që zgjidhni',
     lead: `Një proxy rezidencial del në internet me IP të lidhjeve shtëpiake, prandaj faqja e sheh si një vizitor të zakonshëm nga vendi juaj i zgjedhur. Çmimi fillon nga ${R} për GB, dhe pagesa bëhet vetëm për trafikun e përdorur.`,
@@ -79,7 +79,7 @@ export const SQ_A: IntlPage[] = [
       {
         h2: 'Vendi, qyteti dhe rotacioni',
         html: `<p>Vendin zgjidhni në çdo listë. Në pool-in rezidencial mund të zgjidhni edhe qytetin, aty ku pool-i e mbulon. Për Shqipërinë mund të zgjidhni Tiranën, Durrësin, Shkodrën, Vlorën ose Elbasanin; për Kosovën Prishtinën, Prizrenin, Pejën ose Mitrovicën. Në qytete të vogla, adresat e disponueshme mund të jenë pak në një çast.</p>
-<p>Rotacioni ndryshon IP-në në çdo kërkesë. Sesioni mban të njëjtën adresë nga 1 minutë deri në ${S} minuta. Zgjidhet për çdo listë, me të njëjtin çmim.</p>`,
+<p>Rotacioni ndryshon IP-në në çdo lidhje të re. Sesioni mban të njëjtën adresë nga 1 minutë deri në ${S} minuta. Zgjidhet për çdo listë, me të njëjtin çmim.</p>`,
       },
       {
         h2: 'Si ta blini: katër hapa',
@@ -119,7 +119,7 @@ export const SQ_A: IntlPage[] = [
     nav: 'Proxy mobil',
     pool: 'mobile',
     keywords: ['proxy mobile', 'proxy 5g', 'proxy mobil', 'proxy 4g', '4g proxy', 'blej proxy mobil'],
-    title: `Proxy mobile 4G dhe 5G nga ${M} për GB | BurnerProxy`,
+    title: 'Proxy mobile 4G dhe 5G: IP celulare për një punë të vetme | BurnerProxy',
     description: `Proxy mobile me IP nga operatorët celularë 4G dhe 5G, në vendet ku ekziston pool mobil. Rotacion ose sesion, pagesë për GB, regjistrim me email.`,
     h1: 'Proxy mobile: IP nga operatorët celularë 4G dhe 5G',
     lead: `Një proxy mobile del në internet me IP të operatorëve celularë, prandaj shërbimi që pret një telefon e sheh si telefon. Çmimi fillon nga ${M} për GB, dhe pagesa bëhet vetëm për trafikun e përdorur.`,
@@ -135,7 +135,7 @@ export const SQ_A: IntlPage[] = [
       },
       {
         h2: 'Rotacioni ose sesioni',
-        html: `<p>Rotacioni ndryshon IP-në në çdo kërkesë. Sesioni mban të njëjtën adresë deri në ${S} minuta, dhe është zgjedhja e natyrshme për rrjedha pune me hyrje në llogari. Zgjedhja bëhet për çdo listë, me të njëjtin çmim. Adresat janë nga pool-i i përbashkët, prandaj nuk janë fikse.</p>`,
+        html: `<p>Rotacioni ndryshon IP-në në çdo lidhje të re. Sesioni mban të njëjtën adresë deri në ${S} minuta, dhe është zgjedhja e natyrshme për rrjedha pune me hyrje në llogari. Zgjedhja bëhet për çdo listë, me të njëjtin çmim. Adresat janë nga pool-i i përbashkët, prandaj nuk janë fikse.</p>`,
       },
       {
         h2: 'Çmimi dhe lidhja e re',
@@ -162,7 +162,7 @@ export const SQ_A: IntlPage[] = [
     nav: 'Proxy datacenter',
     pool: 'datacenter',
     keywords: ['proxy datacenter', 'proxy datacentër', 'blej proxy datacenter'],
-    title: `Proxy datacenter për GB, nga ${D} | BurnerProxy`,
+    title: 'Proxy datacenter për GB: përdoreni sot, harrojeni nesër | BurnerProxy',
     description: `Proxy datacenter me IP nga qendrat e të dhënave, për punë me vëllim të madh. Mbulimi shfaqet live kur krijoni listën, pagesë për GB, regjistrim me email.`,
     h1: 'Proxy datacenter: IP nga qendrat e të dhënave, pagesë për GB',
     lead: `Një proxy datacentër jep IP nga qendra të dhënash dhe jo nga lidhje shtëpiake. Përdoret për punë automatike dhe për vëllim trafiku. Nga ${D} për GB, pa abonim, me kriptomonedhë ose kartë.`,
@@ -181,13 +181,13 @@ export const SQ_A: IntlPage[] = [
         html: `<ul>
 <li>HTTP, HTTPS dhe SOCKS5, me login dhe fjalëkalim;</li>
 <li>nuk ka listë IP të lejuara;</li>
-<li>nuk ka kufi për lidhjet e njëkohshme.</li>
+<li>një linjë datacenter ka një tavan për lidhjet e hapura; për një punë të madhe hapni edhe një linjë.</li>
 </ul>
 <p>Porti i secilës lidhje shfaqet në panel. Me shfletuesit Chrome apo Firefox, SOCKS5 me fjalëkalim nuk hyn, prandaj përdorni portin HTTP.</p>`,
       },
       {
         h2: 'Rotacioni, sesioni dhe çmimi',
-        html: `<p>Rotacioni ndryshon IP-në për çdo kërkesë, ndërsa sesioni mban një adresë deri në ${S} minuta. Pagesa është për GB: çmimi fillon nga ${D} për GB dhe bie me depozitimet më të mëdha. Depozitoni me kriptomonedhë nga ${C} ose me kartë nga ${K}, me një bonus prej ${B} në depozitimin e parë.</p>`,
+        html: `<p>Rotacioni ndryshon IP-në për çdo lidhje të re, ndërsa sesioni mban një adresë deri në ${S} minuta. Pagesa është për GB: çmimi fillon nga ${D} për GB dhe bie me depozitimet më të mëdha. Depozitoni me kriptomonedhë nga ${C} ose me kartë nga ${K}, me një bonus prej ${B} në depozitimin e parë.</p>`,
       },
       {
         h2: 'Çfarë nuk shesim',

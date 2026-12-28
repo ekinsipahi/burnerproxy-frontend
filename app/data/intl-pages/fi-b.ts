@@ -13,14 +13,14 @@ export const FI_B: IntlPage[] = [
     group: 'rotating',
     nav: 'Vaihda IP',
     keywords: ['vaihda ip', 'ip vaihto', 'ip vaihtaja', 'ip osoitteen vaihto', 'vaihda ip osoite', 'rotating proxy', 'sticky proxy', 'rotating proxy suomi', 'vaihtuva ip proxy', 'proxy vaihtuva ip'],
-    title: 'Vaihda IP: uusi osoite joka pyynnöllä | BurnerProxy',
-    description: `Vaihda IP joka pyynnöllä tai pidä sama IP-osoite jopa ${S} minuuttia. Rotating ja sticky samassa listassa, maksat vain käyttämäsi GB:t.`,
-    h1: 'Vaihda IP joka pyynnöllä, tai pidä sama osoite',
+    title: 'Vaihda IP: uusi osoite joka yhteydellä | BurnerProxy',
+    description: `Vaihda IP jokaisella uudella yhteydellä tai pidä sama IP-osoite jopa ${S} minuuttia. Rotating ja sticky samassa listassa, maksat vain käyttämäsi GB:t.`,
+    h1: 'Vaihda IP jokaisella uudella yhteydellä, tai pidä sama osoite',
     lead: 'Kun sivusto näkee joka kerta eri IP-osoitteen, valitset rotating. Kun sama osoite pitää pysyä hetken, valitset sticky. Molemmat ovat samassa listassa, ja hinta per GB on sama.',
     sections: [
       {
-        h2: 'Rotating: uusi IP-osoite jokaisella pyynnöllä',
-        html: `<p>Rotating-tilassa jokainen pyyntö lähtee uudesta IP-osoitteesta. Englanniksi haetaan usein termillä ”rotating proxy”. Suomeksi kysytään sanoilla ”vaihda ip”, ”vaihda ip osoite”, ”ip vaihto”, ”ip vaihtaja” ja ”ip osoitteen vaihto”. Hakusanat ”vaihtuva ip proxy” ja ”proxy vaihtuva ip” kuvaavat saman tilan. Kaikki nämä tarkoittavat samaa asiaa: osoite vaihtuu, kun pyyntö lähtee.</p>
+        h2: 'Rotating: uusi IP-osoite jokaisella uudella yhteydellä',
+        html: `<p>Rotating-tilassa jokainen uusi yhteys lähtee uudesta IP-osoitteesta. Englanniksi haetaan usein termillä ”rotating proxy”. Suomeksi kysytään sanoilla ”vaihda ip”, ”vaihda ip osoite”, ”ip vaihto”, ”ip vaihtaja” ja ”ip osoitteen vaihto”. Hakusanat ”vaihtuva ip proxy” ja ”proxy vaihtuva ip” kuvaavat saman tilan. Kaikki nämä tarkoittavat samaa asiaa: osoite vaihtuu, kun uusi yhteys avataan.</p>
 <p>Rotating sopii silloin, kun jokaisen kyselyn kannattaa näkyä eri osoitteesta, esimerkiksi sivujen tarkistuksessa tai hintojen vertailussa. Maksat vain sen liikenteen, jonka ohjelma siirtää.</p>`,
       },
       {
@@ -49,7 +49,7 @@ export const FI_B: IntlPage[] = [
       },
     ],
     faqs: [
-      { q: 'Mikä ero on rotating proxy ja sticky proxy välillä?', a: `Rotating antaa uuden IP-osoitteen jokaiseen pyyntöön. Sticky pitää saman osoitteen enintään ${S} minuuttia, jonka jälkeen tulee uusi. Hinta per GB on molemmissa sama.` },
+      { q: 'Mikä ero on rotating proxy ja sticky proxy välillä?', a: `Rotating antaa uuden IP-osoitteen jokaiseen uuteen yhteyteen. Sticky pitää saman osoitteen enintään ${S} minuuttia, jonka jälkeen tulee uusi. Hinta per GB on molemmissa sama.` },
       { q: 'Mitä ip vaihtaja tarkoittaa?', a: 'Sana tarkoittaa samaa kuin rotating: osoite vaihtuu pyynnöstä toiseen. Valitse listassa rotating-tila.' },
       { q: 'Onko IP-osoite vain minun?', a: 'Ei. IP-osoitteet tulevat jaetusta altaasta. Käyttäjätunnus ja salasana ovat yksityisiä.' },
       { q: 'Miten usein IP-osoite vaihtuu rotating-tilassa?', a: `Jokaisessa pyynnössä. Sticky-tilassa osoite pysyy samana enintään ${S} minuuttia.` },
@@ -90,7 +90,7 @@ export const FI_B: IntlPage[] = [
         html: `<ul>
 <li>Jokainen rivi toimii HTTP:llä, HTTPS:llä ja SOCKS5:llä samalla käyttäjätunnuksella ja salasanalla.</li>
 <li>IP-listaa ei tarvitse sallia, eli yhteys ei vaadi kiinteää lähdeosoitetta.</li>
-<li>Samanaikaisille yhteyksille ei ole rajaa.</li>
+<li>Ison työn voi jakaa usealle riville.</li>
 <li>Maa valitaan jokaisessa listassa. Rotating ja sticky ovat listakohtaisia, katso <a href="/fi/vaihda-ip">vaihda ip</a>.</li>
 </ul>`,
       },
@@ -104,7 +104,7 @@ export const FI_B: IntlPage[] = [
       { q: 'Toimiiko socks5 proxy kaikissa ohjelmissa?', a: 'Se toimii ohjelmissa, jotka tukevat SOCKS5-asetusta. Selaimessa käytä HTTP-porttia.' },
       { q: 'Mikä portti pitää valita?', a: 'Käytä sen rivin porttia, joka näkyy hallintapaneelissa juuri kyseisen rivin kohdalla.' },
       { q: 'Miksi selain ei kirjaudu socks5 välityspalvelimeen?', a: 'Chrome ja Firefox eivät tue salasanakirjautumista SOCKS5-välityspalvelimeen. Käytä saman rivin HTTP-porttia selaimessa.' },
-      { q: 'Onko samanaikaisilla yhteyksillä raja?', a: 'Ei. Samanaikaisille yhteyksille ei aseteta rajaa.' },
+      { q: 'Onko samanaikaisilla yhteyksillä raja?', a: 'Datakeskusrivillä on katto. Toisella rivillä on omansa, joten iso työ jaetaan usealle riville.' },
       { q: 'Mitä kirjataan käytöstä?', a: 'Kirjataan sähköposti, rivikohtainen GB-käyttö ja lataukset. Sivuja tai sisältöä ei kirjata.' },
       { q: 'Onko SOCKS5 sama kuin VPN?', a: 'Ei. Proxy vaikuttaa vain siihen ohjelmaan, johon se on asetettu, eikä se salaa liikennettä.' },
     ],

@@ -35,7 +35,7 @@ export const DA_B: IntlPage[] = [
       },
       {
         h2: 'Hvad sker der med proxy ip adresse?',
-        html: `<p>Når du bruger en proxy, er det proxyens IP-adresse, der står i de logs, sitet selv fører. Mange søger efter „proxy ip adresse“, fordi de vil vide, om adressen ændrer sig. Svaret afhænger af listen: en roterende liste får en ny adresse ved hver forespørgsel, mens en sticky session holder den samme i op til ${S} minutter.</p>
+        html: `<p>Når du bruger en proxy, er det proxyens IP-adresse, der står i de logs, sitet selv fører. Mange søger efter „proxy ip adresse“, fordi de vil vide, om adressen ændrer sig. Svaret afhænger af listen: en roterende liste får en ny adresse ved hver ny forbindelse, mens en sticky session holder den samme i op til ${S} minutter.</p>
 <p>Adresserne kommer fra en fælles pulje. Ingen adresse er din alene, og brugernavn og adgangskode er private for dig.</p>`,
       },
       {
@@ -48,7 +48,7 @@ export const DA_B: IntlPage[] = [
         h2: 'Hvor en proxy bruges',
         html: `<ul>
 <li>Sammenligning af priser og varer, når et site viser forskelligt efter land. Se <a href="/da/proxy-danmark">proxy Danmark</a>, hvis det er danske priser, du vil se.</li>
-<li>Scripts, der skal have en ny adresse ved hver forespørgsel. Se <a href="/da/roterende-proxy">roterende proxy</a>.</li>
+<li>Scripts, der skal have en ny adresse ved hver ny forbindelse. Se <a href="/da/roterende-proxy">roterende proxy</a>.</li>
 <li>Test af en opsætning, hvor du vil se, hvilken adresse siden får. Se <a href="/da/proxy-checker">proxy checker</a>.</li>
 </ul>
 <p>Vil du have en adresse fra danske hjemmeforbindelser, står det på <a href="/da/boligproxy">boligproxy</a>. Mobile adresser fra operatører findes på <a href="/da/mobilproxy">mobilproxy</a>, og datacenteradresser på <a href="/da/datacenterproxy">datacenterproxy</a>.</p>`,
@@ -59,7 +59,7 @@ export const DA_B: IntlPage[] = [
       { q: 'Skal jeg oplyse mit navn for at bruge en proxy?', a: 'Nej. Oprettelse kræver kun en e-mailadresse og en adgangskode. Der er ingen ID, ingen selfie og intet telefonnummer, uanset hvor meget du oplader.' },
       { q: 'Hvad koster det at bruge en proxy?', a: `Du betaler pr. GB, og prisen pr. GB falder, når din største enkeltopladning bliver større. Laveste pris er ${R} pr. GB for boligproxy, ${M} for mobil og ${D} for datacenter. Krypto kræver mindst ${C} pr. opladning, kort mindst ${K}.` },
       { q: 'Er der et abonnement?', a: 'Nej. Der er intet abonnement, og intet fornyes automatisk. Kredit udløber ikke.' },
-      { q: 'Hvilke protokoller virker?', a: 'HTTP, HTTPS og SOCKS5, alle med brugernavn og adgangskode. Der er ingen IP-liste og ingen grænse for samtidige forbindelser.' },
+      { q: 'Hvilke protokoller virker?', a: 'HTTP, HTTPS og SOCKS5, alle med brugernavn og adgangskode. Der er ingen IP-liste.' },
       { q: 'Kan jeg få hjælp på dansk?', a: 'Support svarer i panelet, og svarene er på engelsk.' },
     ],
   },
@@ -70,13 +70,13 @@ export const DA_B: IntlPage[] = [
     nav: 'Roterende proxy',
     keywords: ['skift ip adresse', 'skift ip', 'roterende proxy', 'ip skifter', 'skift ip automatisk', 'proxy til scraping'],
     title: 'Skift IP adresse med roterende proxy | BurnerProxy',
-    description: 'Skift IP adresse ved hver forespørgsel med en roterende proxy. Vælg land, betal pr. GB og brug HTTP, HTTPS eller SOCKS5 med brugernavn og adgangskode.',
+    description: 'Skift IP adresse ved hver ny forbindelse med en roterende proxy. Vælg land, betal pr. GB og brug HTTP, HTTPS eller SOCKS5 med brugernavn og adgangskode.',
     h1: 'Skift IP adresse med en roterende proxy',
     lead: 'En roterende proxy giver en ny IP ved hvert kald. Den, der søger på „skift ip adresse“, vil netop have det: et site ser ikke den samme besøgende igen og igen. Du vælger land og betaler pr. GB.',
     sections: [
       {
         h2: 'Skift IP i panelet: roterende eller sticky',
-        html: `<p>Der er to tilstande på samme pris. Roterende betyder en ny IP ved hver forespørgsel. Sticky session betyder den samme IP i op til ${S} minutter, og du kan vælge en varighed fra 1 minut. Tilstanden vælges for hver liste, så du kan have en roterende og en sticky liste samtidig.</p>
+        html: `<p>Der er to tilstande på samme pris. Roterende betyder en ny IP ved hver ny forbindelse. Sticky session betyder den samme IP i op til ${S} minutter, og du kan vælge en varighed fra 1 minut. Tilstanden vælges for hver liste, så du kan have en roterende og en sticky liste samtidig.</p>
 <p>Den, der søger på „skift ip automatisk“, skal typisk bare vælge roterende. Så kommer den nye adresse uden et manuelt skift i programmet.</p>`,
       },
       {
@@ -90,26 +90,26 @@ export const DA_B: IntlPage[] = [
       },
       {
         h2: 'Roterende boligproxy',
-        html: `<p>En roterende boligproxy kombinerer en ny adresse ved hver forespørgsel med IP-adresser fra almindelige hjemmeforbindelser. Den type har sin egen side: <a href="/da/boligproxy">boligproxy</a>. Har du brug for danske adresser, står de på <a href="/da/proxy-danmark">proxy Danmark</a>.</p>
+        html: `<p>En roterende boligproxy kombinerer en ny adresse ved hver ny forbindelse med IP-adresser fra almindelige hjemmeforbindelser. Den type har sin egen side: <a href="/da/boligproxy">boligproxy</a>. Har du brug for danske adresser, står de på <a href="/da/proxy-danmark">proxy Danmark</a>.</p>
 <p>Boligadresser starter fra ${R} pr. GB. Det er den samme pris, uanset om listen er roterende eller sticky.</p>`,
       },
       {
         h2: 'Pris og fakturering',
-        html: `<p>Du betaler pr. GB, der går gennem listen. Prisen sættes af din største enkeltopladning, og en sats, du først har nået, stiger ikke igen. Minimum for krypto er ${C}, og for kort ${K}. Første opladning får ${B} ekstra kredit.</p>`,
+        html: `<p>Du betaler pr. GB, der går gennem listen. Prisen sættes af din største enkeltopladning, og trinnet er dit, når du har nået det. Minimum for krypto er ${C}, og for kort ${K}. Første opladning får ${B} ekstra kredit.</p>`,
       },
       {
         h2: 'Fakta om roterende proxy',
         html: facts([
-          ['Ny IP', 'ved hver forespørgsel i roterende tilstand'],
+          ['Ny IP', 'ved hver ny forbindelse i roterende tilstand'],
           ['Sticky session', `fra 1 minut til ${S} minutter`],
           ['Protokoller', 'HTTP, HTTPS og SOCKS5 med brugernavn og adgangskode'],
           ['Fra-pris, bolig', `${R} pr. GB`],
-          ['Adgang', 'ingen IP-liste og ingen grænse for samtidige forbindelser'],
+          ['Adgang', 'ingen IP-liste'],
         ]),
       },
     ],
     faqs: [
-      { q: 'Hvad betyder roterende proxy?', a: 'Roterende betyder, at listen giver en ny IP-adresse ved hver forespørgsel. Det modsatte er sticky session, hvor den samme adresse holder i den periode, du vælger.' },
+      { q: 'Hvad betyder roterende proxy?', a: 'Roterende betyder, at listen giver en ny IP-adresse ved hver ny forbindelse. Det modsatte er sticky session, hvor den samme adresse holder i den periode, du vælger.' },
       { q: 'Kan jeg skifte IP adresse uden kode?', a: 'Ja. Du vælger roterende i panelet og peger dit program på listen. Et script er dog den mest direkte vej, når mange sider skal hentes.' },
       { q: 'Hvor længe holder en sticky session?', a: `Fra 1 minut op til ${S} minutter. Derefter får forbindelsen en ny adresse.` },
       { q: 'Får jeg en IP, der kun er min?', a: 'Nej. Adresserne kommer fra en fælles pulje. En sticky session holder en adresse, men den er ikke eksklusiv for dig.' },
@@ -136,7 +136,7 @@ export const DA_B: IntlPage[] = [
       },
       {
         h2: 'Login med brugernavn og adgangskode',
-        html: `<p>Hver liste har et brugernavn og en adgangskode, og de er private for dig. Der er ingen IP-liste, så du skal ikke registrere din adresse hos os, og der er ingen grænse for samtidige forbindelser.</p>
+        html: `<p>Hver liste har et brugernavn og en adgangskode, og de er private for dig. Der er ingen IP-liste, så du skal ikke registrere din adresse hos os. Stort job? Åbn en linje mere.</p>
 <pre>curl -x socks5://USER:PASS@HOST:PORT https://ECHO-ADRESSE</pre>
 <p>Kommandoen sender forespørgslen gennem listen. ECHO-ADRESSE er en side, der svarer med den adresse, den ser. Erstat den med en side, du selv bruger, og erstat USER, PASS, HOST og PORT med værdierne fra din liste.</p>`,
       },
@@ -160,7 +160,7 @@ export const DA_B: IntlPage[] = [
         html: facts([
           ['Protokoller', 'HTTP, HTTPS og SOCKS5 på samme liste'],
           ['Login', 'brugernavn og adgangskode, ingen IP-liste'],
-          ['Samtidige forbindelser', 'ingen grænse'],
+          ['Samtidige forbindelser', 'en datacenterlinje har et loft; flere linjer til store job'],
           ['Browser', 'HTTP-porten, fordi Chrome og Firefox ikke kan logge ind på SOCKS5 med adgangskode'],
           ['Fra-pris, datacenter', `${D} pr. GB`],
         ]),
@@ -171,7 +171,7 @@ export const DA_B: IntlPage[] = [
       { q: 'Kan jeg bruge SOCKS5 i Chrome?', a: 'Ikke med adgangskode. Brug HTTP-porten fra samme liste i Chrome.' },
       { q: 'Hvilket portnummer har SOCKS5?', a: 'Porten står i panelet ved siden af hver liste, så du kan kopiere den direkte.' },
       { q: 'Kan jeg vælge dansk IP til SOCKS5?', a: 'Ja. Vælg Danmark som land, når du opretter listen. Antallet af adresser i Danmark står på landesiden.' },
-      { q: 'Er der en grænse for samtidige forbindelser?', a: 'Nej. Der er ingen grænse for samtidige forbindelser, og der er ingen IP-liste.' },
+      { q: 'Er der en grænse for samtidige forbindelser?', a: 'Ja, på en datacenterlinje. En linje mere har sit eget loft, så del et stort job op. En IP-liste er der ikke.' },
       { q: 'Hvordan betaler jeg?', a: `Med krypto fra ${C} eller med kort fra ${K}. Der er intet abonnement, og intet fornyes automatisk.` },
     ],
   },
@@ -213,7 +213,7 @@ export const DA_B: IntlPage[] = [
       },
       {
         h2: 'Roterende eller sticky: hvad testen viser',
-        html: `<p>I en roterende liste får hver forespørgsel en ny adresse, så to kald giver to forskellige adresser. I en sticky session holder listen den samme adresse i op til ${S} minutter. Begge tilstande kan du teste her, fordi boksen viser det, der er aktivt lige nu.</p>
+        html: `<p>I en roterende liste får hver ny forbindelse en ny adresse, så to kald giver to forskellige adresser. I en sticky session holder listen den samme adresse i op til ${S} minutter. Begge tilstande kan du teste her, fordi boksen viser det, der er aktivt lige nu.</p>
 <p>Læs mere om forskellen på <a href="/da/roterende-proxy">roterende proxy</a>, og om boligadresser på <a href="/da/boligproxy">boligproxy</a>.</p>`,
       },
       {
