@@ -42,7 +42,7 @@ to `.env`; every name is explained there.
 | Sitemap, `llms.txt`; robots.txt and the manifest are static | `server/routes/`, `public/` |
 | The question before Google Analytics | `app/data/visit-meter.ts`, `app/composables/useVisitMeter.ts`, `app/components/VisitMeter.vue` |
 | Sign-in ids, asked for by the browser instead of printed into every page | `server/api/signin.get.ts` |
-| How Render builds and starts the shop; the Node version | `render.yaml`, `.node-version` |
+| How Render builds and starts the shop, how Netlify does; the Node version | `render.yaml`, `netlify.toml`, `.node-version` |
 | One kept copy per public page, Render's own name closed to Google, patient connections | `nuxt.config.ts`, `server/plugins/own-server.ts` |
 | Crawler visits, reported to the admin that collects them | `server/utils/crawl-log.ts`, `server/plugins/crawl-log.ts` |
 | Colours, type, classes of the public site | `app/assets/css/main.css`, `tailwind.config.js` |

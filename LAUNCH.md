@@ -1,7 +1,8 @@
 # BurnerProxy: from a bought domain to a live shop
 
-The site is finished. It is released by Render and by nothing else: `render.yaml` holds the settings, a push to `main`
-is a release. It waits for a domain, a repository, the service on Render and a few changes in the shared backend. Do
+The site is finished. It runs on Render (`render.yaml`) or on Netlify (`netlify.toml`), and a push to `main` is a release.
+The steps below are written for Render; what is different on Netlify stands at the end of step 3. It waits for a domain, a
+repository, the service and a few changes in the shared backend. Do
 the steps in this order: each one needs the one before it.
 
 Backend file names and lines below are from commit `8c4ebbb`. Nothing was changed there.
@@ -59,6 +60,15 @@ memory of the small instance and walks every page:
    wake up. No customer waits for that, and neither does Googlebot. Before step 8 and before the first customer, write
    `plan: 0.5c-512mb` into `render.yaml` ($7 a month in December 2026) and push. Two domains of a small workspace are
    free, each further one costs $0.25 a month.
+
+### Netlify instead of Render
+
+1. Add new project > Import from GitHub > this repository. Build command `npm run build` and publish folder `dist` come from
+   `netlify.toml`, and so do `NUXT_PUBLIC_SITE_URL` and `BACKEND_API`. If the form shows a base directory, it stays empty.
+2. Environment variables: `RELAY_KEY` and `NUXT_PUBLIC_TURNSTILE_SITE_KEY`, for all scopes. The second one is public: do not
+   tick "secret" for it, or Netlify stops the build when it finds it. After a change: Trigger deploy.
+3. Domain management > Add a domain > `burnerproxy.com`, then in Cloudflare `@` and `www` as CNAME to the `….netlify.app` name.
+4. Every deploy costs credits, and so do the calls to `/api`, which run through the function.
 
 ## 4. Variables on Render (names only; `.env.example` explains each)
 

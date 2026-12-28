@@ -13,8 +13,10 @@ import { SITE } from './app/data/site'
 // page reads a query, cookie or account while it is rendered, so one copy is
 // right for every visitor; server/plugins/own-server.ts keeps it under the plain
 // address, and a restart begins with an empty memory.
-const SWR = { swr: 3600 } // fresh for 1h, then revalidate in the background
-type PublicRule = Partial<typeof SWR> & { headers?: Record<string, string> }
+// On Netlify its own cache does that job, under the address without the query (Netlify-Vary).
+const ON_NETLIFY = !!process.env.NETLIFY
+type PublicRule = { swr?: number, isr?: number, headers?: Record<string, string> }
+const SWR: PublicRule = ON_NETLIFY ? { isr: 3600, headers: { 'Netlify-Vary': 'query=offer' } } : { swr: 3600 } // fresh for 1h, then revalidate in the background
 const FOR_A_YEAR = { 'Cache-Control': 'public, max-age=31536000, immutable' }
 function publicSwrRules(): Record<string, PublicRule> {
   const rules: Record<string, PublicRule> = {}
@@ -52,10 +54,9 @@ export default defineNuxtConfig({
   // Route rules merge: a page matched by '/**' and by its own rule gets both.
   routeRules: { '/**': { headers: SECURITY_HEADERS }, ...publicSwrRules() },
 
-  // A Node server of our own: Render starts it (render.yaml). Named here, so that
-  // no other host is guessed from its variables at build time.
+  // Two homes: a Node server of our own that Render starts (render.yaml), or a function on Netlify (netlify.toml).
   nitro: {
-    preset: 'node-server',
+    preset: ON_NETLIFY ? 'netlify' : 'node-server',
     // Flags are pictures at /flags/<code>.svg, fetched one by one (components/FlagIcon.vue).
     // Emoji flags do not render on Windows at all.
     publicAssets: [{ baseURL: '/flags', dir: fileURLToPath(new URL('./node_modules/flag-icons/flags/4x3', import.meta.url)), maxAge: 60 * 60 * 24 * 30 }],
@@ -83,6 +84,10 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
+    // Server only. A function on Netlify does not see the values of netlify.toml while it runs, so they are kept from the
+    // build (server/api/[...path].ts, server/utils/visitor.ts).
+    onNetlify: ON_NETLIFY,
+    backendApi: process.env.BACKEND_API || '',
     // Server only: the sign-in forms ask /api/signin for these two.
     // Turnstile is Cloudflare's bot check on register, login and password reset;
     // empty = widget hidden and the forms work as before (the backend gate is
