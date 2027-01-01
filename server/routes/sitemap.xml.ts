@@ -2,10 +2,11 @@
  * The address robots.txt and Search Console know. It names the page list, so
  * a second list can be added later without telling anybody.
  */
+import { cleanAddress } from '../../app/data/address'
 import { SITE } from '../../app/data/site'
 
 export default defineEventHandler((event) => {
-  const base = (process.env.NUXT_PUBLIC_SITE_URL || SITE.url).replace(/\/$/, '')
+  const base = cleanAddress(process.env.NUXT_PUBLIC_SITE_URL) || SITE.url
   setHeader(event, 'Content-Type', 'application/xml; charset=UTF-8')
   return '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + `<sitemap><loc>${base}/sitemap-list.xml</loc></sitemap>\n</sitemapindex>`

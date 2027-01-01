@@ -5,6 +5,7 @@
  * names those versions as hreflang links, the same sets the pages print in
  * their head. Sign-in, sign-up and the dashboards are not listed.
  */
+import { cleanAddress } from '../../app/data/address'
 import { alternatesOf, GROUP_EN, INTL_PAGES } from '../../app/data/intl'
 import { PUBLIC_PAGES } from '../../app/data/pages'
 import { SITE } from '../../app/data/site'
@@ -13,7 +14,7 @@ import { SITE } from '../../app/data/site'
 const NATIVE_WRITTEN = '2026-12-06'
 
 export default defineEventHandler((event) => {
-  const base = (process.env.NUXT_PUBLIC_SITE_URL || SITE.url).replace(/\/$/, '')
+  const base = cleanAddress(process.env.NUXT_PUBLIC_SITE_URL) || SITE.url
   const groupOf = (path: string) => Object.keys(GROUP_EN).find(group => GROUP_EN[group] === path) || ''
   const pages = [
     ...Object.entries(PUBLIC_PAGES).map(([path, changed]) => ({ path, changed, group: groupOf(path) })),

@@ -3,6 +3,7 @@
  * AI assistants that ask for this address. The facts come from data/site.ts.
  * tests/public-pages.test.mjs checks that every public page is on the list.
  */
+import { cleanAddress } from '../../app/data/address'
 import { productOf, PRODUCTS } from '../../app/data/products'
 import { COINS, FACTS, KEPT, LADDERS, NOT_KEPT, POOLS, SITE, usd } from '../../app/data/site'
 
@@ -30,7 +31,7 @@ const ALL_POOLS: Record<string, string> = {
 }
 
 export default defineEventHandler((event) => {
-  const base = (process.env.NUXT_PUBLIC_SITE_URL || SITE.url).replace(/\/$/, '')
+  const base = cleanAddress(process.env.NUXT_PUBLIC_SITE_URL) || SITE.url
   const list = (rows: Array<{ label: string; short: string }>) => rows.map(r => `${r.label} (${r.short})`).join('; ')
   setHeader(event, 'Content-Type', 'text/plain; charset=UTF-8')
   return [
