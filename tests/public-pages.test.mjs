@@ -58,6 +58,12 @@ assert.deepEqual([LAUNCHED_MARKETS, INTL_PAGES], [[], []], 'app/data/launched.ts
 const base = SITE.url
 const index = await serve('sitemap.xml'), list = await serve('sitemap-list.xml')
 assert.deepEqual(index.body.match(/<loc>[^<]+<\/loc>/g), [`<loc>${base}/sitemap-list.xml</loc>`])
+// The same when the host's settings hold the address with a backslash before the colon
+process.env.NUXT_PUBLIC_SITE_URL = `${base.replace(':', '\\:')}/`
+assert.deepEqual([(await serve('sitemap.xml')).body, (await serve('sitemap-list.xml')).body], [index.body, list.body])
+const asPasted = (await import('../nuxt.config.ts?pasted')).default
+assert.deepEqual([asPasted.runtimeConfig.public.siteUrl, asPasted.i18n.baseUrl], [base, base])
+delete process.env.NUXT_PUBLIC_SITE_URL
 assert.match(index.type, /xml/)
 assert.match(list.type, /xml/)
 const urls = [...list.body.matchAll(/<url><loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>(.*)<\/url>/g)].map(([, loc, day, links]) => [loc.slice(base.length), day, links])

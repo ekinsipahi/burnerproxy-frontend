@@ -9,6 +9,7 @@
  * (X-Visitor-IP). It believes that only together with the key both sides hold
  * (RELAY_KEY here, SHOP_RELAY_KEY there); without the key nothing is sent.
  */
+import { cleanAddress } from '../../app/data/address'
 import { visitorOf } from '../utils/visitor'
 
 const AREAS = ['auth', 'billing', 'payments', 'proxies', 'support', 'assistant', 'keys', 'reseller', 'v1']
@@ -25,7 +26,7 @@ export default defineEventHandler(async (event) => {
   }
 
   const config = useRuntimeConfig(event)
-  const backend = new URL((process.env.BACKEND_API || config.backendApi || 'http://localhost:8000/api').replace(/\/+$/, ''))
+  const backend = new URL(cleanAddress(process.env.BACKEND_API || config.backendApi) || 'http://localhost:8000/api')
   // The address is read the way fetch will read it, so "/api/../admin" is already "/admin" here.
   const asked = new URL(event.path, 'http://here')
   const [, api, area, ...rest] = asked.pathname.split('/')
@@ -38,7 +39,7 @@ export default defineEventHandler(async (event) => {
     if (value) headers[name] = String(value)
   }
   // Which shop is asking: the backend picks name, prices and the way back after a payment by it.
-  headers.origin = String(process.env.NUXT_PUBLIC_SITE_URL || config.public.siteUrl).replace(/\/+$/, '')
+  headers.origin = cleanAddress(process.env.NUXT_PUBLIC_SITE_URL || config.public.siteUrl)
   const visitor = visitorOf(getRequestHeaders(event), config.onNetlify, event.node.req.socket?.remoteAddress)
   if (process.env.RELAY_KEY && visitor) {
     headers['x-relay-key'] = process.env.RELAY_KEY

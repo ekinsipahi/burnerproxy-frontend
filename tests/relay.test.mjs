@@ -59,6 +59,12 @@ assert.deepEqual([got.method, got.url, got.body], ['POST', '/api/auth/login/?nex
 assert.equal(got.headers.authorization, 'Bearer t')
 assert.equal(got.headers.origin, 'https://this-shop.example', 'the backend picks the shop by this')
 for (const name of ['cookie', 'cf-connecting-ip', 'x-visitor-ip', 'x-relay-key']) assert.equal(got.headers[name], undefined, `${name} is not passed on without the key`)
+// A settings form can put a backslash before every colon of a pasted list: signing in must not fail on that
+const [plain, shop] = [process.env.BACKEND_API, process.env.NUXT_PUBLIC_SITE_URL]
+Object.assign(process.env, { BACKEND_API: `${plain.replaceAll(':', '\\:')}/`, NUXT_PUBLIC_SITE_URL: ' https\\://this-shop.example/' })
+r = await ask('/api/auth/me/')
+assert.deepEqual([r.status, got?.url, got?.headers.origin], [200, '/api/auth/me/', 'https://this-shop.example'])
+Object.assign(process.env, { BACKEND_API: plain, NUXT_PUBLIC_SITE_URL: shop })
 process.env.RELAY_KEY = 'k'
 await ask('/api/billing/proxy-types/', { headers: { 'cf-connecting-ip': '203.0.113.9', 'x-visitor-ip': '1.1.1.1' } })
 assert.deepEqual([got.headers['x-relay-key'], got.headers['x-visitor-ip']], ['k', '203.0.113.9'], 'the address Cloudflare names, never one the visitor claims')
