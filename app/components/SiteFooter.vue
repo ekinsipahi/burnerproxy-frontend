@@ -92,6 +92,7 @@ const legal = [
 .tongues, .last { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.5rem; padding-block: 1.1rem; border-top: 1px solid rgb(var(--c-line)); }
 .last { padding-bottom: 2rem; font: 500 1rem/1.4 var(--f-mono); color: rgb(var(--c-muted)); }
 .last span { margin-right: auto; }
+@media (max-width: 359px) { .brand { gap: 0.6rem; } .brand :deep(svg) { width: 50px; height: 60px; } .brand span { font-size: 2.55rem; } }
 @media (min-width: 768px) { .over { grid-template-columns: auto minmax(0, 1fr); } .cols { grid-template-columns: 1.3fr 1.2fr 1fr 1fr; } }
 @media (prefers-reduced-motion: reduce) { .foot::before { animation: none; } }
 </style>

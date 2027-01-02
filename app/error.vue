@@ -26,7 +26,7 @@ const places = [
 <template>
   <div class="firelight flex min-h-screen items-center bg-bg px-5 py-16 text-fg">
     <main class="mx-auto grid w-full max-w-5xl items-center gap-x-20 gap-y-12 md:grid-cols-[minmax(0,19rem)_minmax(0,1fr)]">
-      <div class="pcard mx-auto flex aspect-[5/7] w-full max-w-[17rem] -rotate-6 flex-col justify-between p-6 md:max-w-none" aria-hidden="true">
+      <div class="pcard mx-auto flex aspect-[5/7] w-full max-w-[17rem] -rotate-6 flex-col justify-between p-6 md:max-w-[19rem] lg:max-w-none" aria-hidden="true">
         <LogoMark :size="52" />
         <span class="text-center font-head text-[7.5rem] font-extrabold leading-[0.7]">{{ code }}</span>
         <LogoMark :size="52" img-class="rotate-180 self-end" />

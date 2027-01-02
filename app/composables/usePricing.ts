@@ -1,4 +1,4 @@
-import { API } from '~/config/api'
+import { API, API_BASE } from '~/config/api'
 import { LADDERS, type PoolSlug } from '~/data/site'
 
 interface Tier { min_deposit_usd: string; price_per_gb: string }
@@ -7,14 +7,15 @@ interface ProxyType { slug: string; tiers: Tier[] }
 /**
  * "From" prices for the public pages: the lowest step of a pool's ladder, from
  * the pricing API when it answers, from data/site.ts until then and whenever it
- * does not. The whole table is shown in the dashboard only. The fetch is lazy,
- * so a slow backend never holds a page back.
+ * does not. The whole table is shown in the dashboard only. A browser never
+ * waits for the API; the server that writes the page waits a second and a half
+ * at most and keeps the answer (utils/priceList.ts).
  */
 export function usePricing() {
   const api = useApi()
-  const { data } = useAsyncData('proxy-types', () =>
-    // an address that answers with something else, a parking page for one, counts as no answer
-    api.get<ProxyType[]>(API.billing.proxyTypes).then(list => (Array.isArray(list) ? list : [])).catch(() => [] as ProxyType[]),
+  const { data } = useAsyncData('proxy-types', () => import.meta.server
+    ? keptPriceList<ProxyType>(() => $fetch(API.billing.proxyTypes, { baseURL: API_BASE, retry: 0 }))
+    : api.get<ProxyType[]>(API.billing.proxyTypes).then(list => (Array.isArray(list) ? list : [])).catch(() => [] as ProxyType[]),
   { lazy: true })
 
   function ladder(slug: PoolSlug): Array<[number, number]> {

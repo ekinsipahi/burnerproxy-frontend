@@ -5,7 +5,7 @@
  */
 import { exitsOf, sampleExit, type Suit } from '~/data/exits'
 
-const props = withDefaults(defineProps<{ suits?: Suit[]; count?: number; width?: number; step?: number; tilt?: number }>(), {
+const props = withDefaults(defineProps<{ suits?: Suit[]; count?: number; width?: number; step?: number; tilt?: number; top?: boolean }>(), {
   suits: () => ['home', 'rack', 'cell'], count: 5, width: 260, step: 0.34, tilt: 9,
 })
 const fan = useTemplateRef<HTMLElement>('fan')
@@ -18,7 +18,7 @@ onMounted(async () => {
   for (let i = 0; i < props.count; i++) {
     await new Promise(r => setTimeout(r, 30))
     if (gone || !fan.value) return
-    const c = drawFace(sampleExit(numbers[i % numbers.length]!), land, Math.round(props.width * Math.min(1.5, devicePixelRatio || 1)))
+    const c = drawFace(sampleExit(numbers[i % numbers.length]!), land, Math.round(props.width * Math.min(1.5, devicePixelRatio || 1)), props.top)
     c.style.cssText = `width:${props.width}px;transform:translate(-50%,-50%) translate(${(i - mid) * props.width * props.step}px,${Math.abs(i - mid) ** 1.6 * props.width * 0.035}px) rotate(${(i - mid) * props.tilt}deg);transition-delay:${i * 70}ms`
     fan.value.append(c)
     requestAnimationFrame(() => c.classList.add('up'))

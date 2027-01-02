@@ -102,7 +102,10 @@ const inGuides = computed(() => GUIDES.some(g => g.to === route.path))
       </nav>
 
       <NuxtLink v-if="!signedIn" :to="localePath('/login')" class="word login">Log in</NuxtLink>
-      <NuxtLink :to="localePath(signedIn ? '/dashboard' : '/register')" class="tab">{{ signedIn ? 'Dashboard' : 'Get a proxy' }}</NuxtLink>
+      <NuxtLink :to="localePath(signedIn ? '/dashboard' : '/register')" class="tab" :class="{ mine: signedIn }">
+        <template v-if="signedIn">Dashboard</template>
+        <template v-else><span class="long">Get a proxy</span><span class="short">Buy</span></template>
+      </NuxtLink>
       <button type="button" class="burger" :aria-expanded="open" aria-controls="site-menu" :aria-label="open ? 'Close menu' : 'Open menu'" @click="open = !open">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
           <path v-if="!open" d="M4 7h16M4 12h16M4 17h16" />
@@ -201,6 +204,16 @@ const inGuides = computed(() => GUIDES.some(g => g.to === route.path))
   .brand { gap: 0.45rem; }
   .brand span { font-size: 1.5rem; }
   .tab { display: flex; height: 79px; margin-inline: 0.25rem 0; padding: 0 0.8rem 1.15rem; font-size: 0.9375rem; }
+  .burger { width: 44px; }
+}
+/* on the smallest ones there is room for one short word */
+.short { display: none; }
+@media (max-width: 374.98px) {
+  .brand { gap: 0.4rem; }
+  .brand span { font-size: 1.4rem; }
+  .tab:not(.mine) { display: flex; height: 79px; margin-inline: 0.25rem 0; padding: 0 1rem 1.15rem; font-size: 0.9375rem; }
+  .long { display: none; }
+  .short { display: inline; }
   .burger { width: 44px; }
 }
 @media (min-width: 480px) { .half { grid-template-columns: 1fr 1fr; } }

@@ -65,4 +65,12 @@ const page = computed(() => productOf(picked.value))
 .pools .from { margin-top: 0.4rem; font: 600 clamp(0.8125rem, 2.6vw, 1rem)/1.3 var(--f-mono); letter-spacing: -0.02em; }
 .pools .from b { white-space: nowrap; }
 .pools .pcard-soot { box-shadow: inset 0 0 0 2px #4A3D33, 0 20px 36px -18px #000; }
+/* too narrow for three beside each other: one below the other, name and price in one line */
+@media (max-width: 389px) {
+  .pools { flex-flow: column nowrap; gap: 10px; padding-top: 0; }
+  .pools .pcard:nth-child(n), .pools .pcard[aria-selected='true'] { flex-direction: row; align-items: center; gap: 12px; width: 100%; aspect-ratio: auto; margin: 0; padding: 12px; transform: none; }
+  .pools .name { margin: 0; font-size: 1.4rem; }
+  .pools .from { width: min-content; margin: 0 0 0 auto; text-align: right; }
+  .pools p { flex-basis: auto; margin-top: 0.75rem; }
+}
 </style>

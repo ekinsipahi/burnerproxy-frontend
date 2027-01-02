@@ -30,7 +30,7 @@ onBeforeUnmount(() => { gone = true; table?.stop() })
     <div class="room">
       <div ref="glow" class="glow" aria-hidden="true" />
       <canvas ref="cards" aria-hidden="true" @click="table?.burn()" />
-      <CardFan v-if="state === 'still'" :suits="suits" :width="230" />
+      <CardFan v-if="state === 'still'" :suits="suits" :width="230" :top="!!$slots.default" />
       <button v-show="state === 'run'" type="button" class="again" @click="table?.burn()">New connection</button>
     </div>
     <div v-if="$slots.default" class="front"><slot /></div>
@@ -46,7 +46,7 @@ onBeforeUnmount(() => { gone = true; table?.stop() })
 .front { position: relative; z-index: 1; }
 .again {
   position: absolute; right: 0; bottom: 14px; min-height: 44px; padding: 0 16px; border: 2px solid #5F5045; border-radius: 12px; background: rgb(20 16 13 / 0.86);
-  font-weight: 700; color: #F1EFEB; transition: border-color 0.15s ease, color 0.15s ease;
+  font-weight: 700; white-space: nowrap; color: #F1EFEB; transition: border-color 0.15s ease, color 0.15s ease;
 }
 .again:hover { border-color: #FFB01F; color: #FFB01F; }
 /* the still hand needs the same room around it as the burning one */

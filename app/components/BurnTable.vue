@@ -85,6 +85,9 @@ function hold() { held.value = !held.value; table?.hold(held.value) }
   .stage { order: -1; height: min(92vw, 430px); }
   .ashes { margin-top: 0; }
 }
+/* a phone on its side is too low for both: the words come first */
+@media (max-width: 999px) and (max-height: 500px) { .stage { order: 0; } }
+@media (max-width: 359px) { .play { gap: 0.5rem; } .play button { padding-inline: 0.85rem; } }
 @media (min-width: 1000px) {
   .table { min-height: clamp(660px, calc(100vh - 20px), 880px); display: grid; align-items: center; }
   .say { width: 47%; padding-block: 3.5rem 7.5rem; }

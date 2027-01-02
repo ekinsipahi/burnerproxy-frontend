@@ -50,4 +50,5 @@ input[type='range']::-moz-range-thumb { width: 32px; height: 32px; border: 0; bo
 .cells .odd { background: rgb(var(--c-surface-2)); color: rgb(var(--c-brand)); }
 .cells .odd small { color: rgb(var(--c-muted)); }
 @media (min-width: 560px) { .cells { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+@media (max-width: 374px) { .cells { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ticks span:nth-child(even) { visibility: hidden; } }
 </style>

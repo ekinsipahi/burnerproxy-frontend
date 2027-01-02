@@ -59,7 +59,8 @@ function globe(x: CanvasRenderingContext2D, land: ImageData | null, r: number, l
   return at
 }
 
-export function drawFace(e: Exit, land: ImageData | null, width = FACE_W): HTMLCanvasElement {
+/** With `top` the address stands above the globe: the lower half of that card is behind something. */
+export function drawFace(e: Exit, land: ImageData | null, width = FACE_W, top = false): HTMLCanvasElement {
   const c = document.createElement('canvas'), k = width / 560, W = 560, H = 784
   c.width = width; c.height = Math.round(H * k)
   const x = c.getContext('2d')!
@@ -76,8 +77,8 @@ export function drawFace(e: Exit, land: ImageData | null, width = FACE_W): HTMLC
   for (const [r, colour] of [[25, BONE], [18, FLAME]] as const) { x.fillStyle = colour; x.beginPath(); x.arc(0, 0, r, 0, 7); x.fill() }
   x.fillStyle = BONE; suit(x, e.suit, 20); x.restore()
   x.fillStyle = INK; x.textAlign = 'center'
-  x.font = '700 47px "Sometype Mono",monospace'; x.fillText(e.ip, W / 2, H * 0.755)
-  x.font = '600 25px "Sometype Mono",monospace'; x.fillText(`${e.city}, ${e.country}`, W / 2, H * 0.755 + 40)
+  x.font = '700 47px "Sometype Mono",monospace'; x.fillText(e.ip, top ? 338 : W / 2, top ? 88 : H * 0.755)
+  x.font = '600 25px "Sometype Mono",monospace'; x.fillText(`${e.city}, ${e.country}`, top ? 338 : W / 2, top ? 126 : H * 0.755 + 40)
   x.strokeStyle = 'rgba(21,17,14,.28)'; x.lineWidth = 2; x.beginPath(); x.roundRect?.(14, 14, W - 28, H - 28, 26); x.stroke()
   return c
 }
