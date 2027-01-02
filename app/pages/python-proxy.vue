@@ -35,7 +35,7 @@ const contents = [
       lead="requests takes it inside the address, Playwright in two fields of its own, and Chrome under Selenium not at all until you catch its question. The code below runs as printed once your line stands in place of USER, PASS, HOST and PORT."
       :checked="`run on ${CHECKED.day} with Python ${CHECKED.python}, requests ${CHECKED.requests}, httpx ${CHECKED.httpx}, aiohttp ${CHECKED.aiohttp}, Playwright ${CHECKED.playwright}, Selenium ${CHECKED.selenium} and Chrome ${CHECKED.chrome}`"
     >
-      <template #title>Python proxy: every library wants the login <span class="text-brand">somewhere else</span></template>
+      <template #title>Python proxy: every library wants the login <span class="hot">somewhere else</span></template>
 
       <section id="requests">
         <h2>Python requests proxy, in five lines</h2>

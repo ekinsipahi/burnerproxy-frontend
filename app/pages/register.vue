@@ -1,6 +1,16 @@
 <script setup lang="ts">
 import { API, API_BASE } from '~/config/api'
 
+// Sign-in and sign-up are two faces of one card: between them the page turns, everywhere else it fades as usual.
+definePageMeta({
+  middleware: (to, from) => {
+    const face = (path: string) => /^\/(login|register)\/?$/.test(path)
+    const way = { name: face(to.path) && face(from.path) && to.path !== from.path ? 'turn' : 'page', mode: 'out-in' as const }
+    to.meta.pageTransition = way
+    from.meta.pageTransition = way
+  },
+})
+
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
 const auth = useAuthStore()
@@ -85,7 +95,7 @@ async function submit() {
 </script>
 
 <template>
-  <AuthCard command="signup" :title="t('auth.registerTitle')" line="An email and a password. No ID and no phone number, at any amount.">
+  <AuthCard :title="t('auth.registerTitle')" line="An email and a password. No ID and no phone number, at any amount.">
     <p v-if="offerCode" class="mt-5 flex items-start gap-2.5 rounded-lg border-2 border-brand px-3.5 py-3 text-[15px] text-fg">
       <AppIcon name="gift" class="mt-0.5 h-5 w-5 shrink-0 text-brand" />
       <span>{{ t('offer.signupNote', { cap: offerCap }) }}</span>
@@ -101,7 +111,7 @@ async function submit() {
       <AuthField id="signup-name" v-model="displayName" :label="t('auth.displayName')" type="text" autocomplete="nickname" maxlength="80" />
       <AuthField id="signup-password" v-model="password" :label="t('auth.password')" type="password" autocomplete="new-password" required minlength="8" />
       <TurnstileWidget ref="captcha" v-model="turnstileToken" />
-      <p v-if="error" role="alert" class="text-[15px] text-red-600 dark:text-red-400">{{ error }}</p>
+      <p v-if="error" role="alert" class="text-[15px] font-medium text-no">{{ error }}</p>
       <button type="submit" :disabled="loading || (needCaptcha && !turnstileToken)" class="btn-term min-h-[50px] w-full disabled:opacity-60">
         {{ loading ? '…' : t('auth.registerCta') }}
       </button>

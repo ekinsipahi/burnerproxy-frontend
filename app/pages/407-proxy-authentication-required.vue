@@ -53,7 +53,7 @@ const tools: Fix[] = [
       lead="This error comes from the proxy, not from the website, which never saw your request. Either no login was sent, or one that the proxy does not know. The two look alike and have different fixes, so find out first which one it is."
       :checked="`messages and fixes tried on ${CHECKED.day}`"
     >
-      <template #title>407 Proxy Authentication Required: <span class="text-brand">the proxy did not get your login</span></template>
+      <template #title>407 Proxy Authentication Required: <span class="hot">the proxy did not get your login</span></template>
 
       <section id="meaning">
         <h2>What does “proxy authentication required” mean?</h2>
@@ -64,7 +64,7 @@ const tools: Fix[] = [
         </p>
         <dl class="grid gap-3 sm:grid-cols-3">
           <div v-for="n in numbers" :key="n.code" class="rounded-xl border-2 p-4" :class="n.code === '407' ? 'border-brand' : 'border-line'">
-            <dt class="font-term text-3xl font-extrabold tracking-[-0.08em]" :class="n.code === '407' ? 'text-brand' : 'text-fg'">{{ n.code }}</dt>
+            <dt class="font-term text-3xl font-extrabold" :class="n.code === '407' ? 'text-brand' : 'text-fg'">{{ n.code }}</dt>
             <dd class="mt-2 text-base leading-relaxed"><strong>{{ n.who }}</strong> {{ n.what }}</dd>
           </div>
         </dl>

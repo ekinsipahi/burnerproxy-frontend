@@ -28,17 +28,17 @@ const localePath = useLocalePath()
 .fixes { margin: 1.5rem 0; border-top: 2px solid rgb(var(--c-line)); }
 .fix { display: grid; gap: 0.6rem 2rem; padding: 1.15rem 0; border-bottom: 2px solid rgb(var(--c-line)); }
 .fix > * { min-width: 0; margin: 0; }
-.tool { display: block; margin-bottom: 0.35rem; font: 700 16px/1.4 "Martian Mono", ui-monospace, monospace; letter-spacing: -0.045em; color: rgb(var(--c-fg)); }
-.says { display: block; font: 500 13.5px/1.6 "Martian Mono", ui-monospace, monospace; letter-spacing: -0.04em; color: rgb(var(--c-brand)); overflow-wrap: anywhere; }
+.tool { display: block; margin-bottom: 0.35rem; font: 700 16px/1.4 var(--f-mono); color: rgb(var(--c-fg)); }
+.says { display: block; font: 500 15px/1.6 var(--f-mono); color: rgb(var(--c-brand)); overflow-wrap: anywhere; }
 .fix p { margin: 0; }
 /* A long command wraps between its words, never inside an option or an address. */
 .cmd {
-  margin: 0.7rem 0 0; padding: 0.75rem 0.9rem; white-space: pre-wrap; border-radius: 8px; background: #171410; color: #EFE8D8;
-  font: 500 13px/1.7 "Martian Mono", ui-monospace, monospace; letter-spacing: -0.04em;
+  margin: 0.7rem 0 0; padding: 0.75rem 0.9rem; white-space: pre-wrap; border-radius: 8px; background: #0D0A08; color: #F1EFEB;
+  font: 500 15px/1.7 var(--f-mono);
 }
 .cmd code { font: inherit; }
 .word { display: inline-block; max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; }
 /* On a phone the longest words, an option with its address, still fit one line. */
-@media (max-width: 479px) { .cmd { font-size: 12px; letter-spacing: -0.05em; } }
+@media (max-width: 479px) { .cmd { font-size: 15px; } }
 @media (min-width: 768px) { .fix { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); } }
 </style>

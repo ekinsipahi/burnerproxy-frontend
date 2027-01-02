@@ -14,8 +14,8 @@ const after: Array<[string, string]> = [
 
 <template>
   <div class="term !shadow-none" role="img" aria-label="A log entry before and after: the IP, location and network that pointed at you are replaced by those of an exit IP.">
-    <div class="term-bar"><span class="term-dots" aria-hidden="true"><span /><span /><span /></span><span>access.log · one visit to a site</span></div>
-    <div class="py-3 text-[0.9rem] leading-8" aria-hidden="true">
+    <div class="term-bar"><span>access.log · one visit to a site</span></div>
+    <div class="py-3 leading-8" aria-hidden="true">
       <div class="px-5 text-[#E9957F]">--- without a proxy</div>
       <div class="px-5 text-term-amber">+++ through burnerproxy</div>
       <div v-for="row in before" :key="'b' + row[0]" class="flex gap-4 bg-[#E9957F]/10 px-5 text-[#E9957F]">

@@ -20,6 +20,7 @@ registerHooks({
 const { TEST_AGENT, isCrawl } = await import('../server/utils/crawl-log.ts')
 
 const SHOP = 'burnerproxy'
+const TO = process.env.CRAWL_REPORT_URL = 'https://reports.example/api/'
 const CACHED = new Set(['/', '/pricing'])
 const GOOGLE = 'Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'
 
@@ -65,7 +66,7 @@ async function ask(path, { agent = GOOGLE, method = 'GET', headers = {}, shows =
 // ── The crawl log ──
 let r = await ask('/buy-proxies?a=1', { headers: { 'cf-connecting-ip': '66.249.66.1', 'x-forwarded-for': '192.0.2.9, 10.0.0.1' }, shows: (event) => { page(event); event.node.res.setHeader('X-Robots-Tag', 'googlebot: noindex') } })
 assert.equal(reports.length, 1)
-assert.equal(reports[0].to, 'https://sterragency.com/api/crawl/')
+assert.equal(reports[0].to, TO)
 assert.equal(reports[0].site, SHOP)
 assert.deepEqual({ ...r.hit, ms: 0, t: 0 }, { p: '/buy-proxies?a=1', s: 200, ua: GOOGLE, ip: '66.249.66.1', ms: 0, c: 'text/html; charset=utf-8', x: true, t: 0 })
 assert.ok(Math.abs(r.hit.t - Date.now() / 1000) < 5 && r.hit.ms >= 0)
@@ -101,7 +102,7 @@ assert.match((await ask('/', { agent: TEST_AGENT })).response.headers['x-crawl-l
 reply = () => new Response('')
 
 // Neither forms nor files nor calls of the scripts are a look at a page
-for (const [path, method] of [['/', 'POST'], ['/_nuxt/entry.js', 'GET'], ['/og.png', 'GET'], ['/fonts/geist-latin.woff2', 'GET'], ['/api/whoami', 'GET'], ['/__nuxt_error?url=/x', 'GET']]) {
+for (const [path, method] of [['/', 'POST'], ['/_nuxt/entry.js', 'GET'], ['/og.png', 'GET'], ['/fonts/schibsted-latin.woff2', 'GET'], ['/api/whoami', 'GET'], ['/__nuxt_error?url=/x', 'GET']]) {
   await ask(path, { method })
   assert.equal(reports.length, 0, `${method} ${path}`)
 }
@@ -119,6 +120,12 @@ for (const agent of ['Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.
   'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) GSA/370.0.7 Mobile/15E148 Safari/604.1',
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 YaBrowser/25.8.0 Yowser/2.5 Safari/537.36',
   'Mozilla/5.0 (compatible; AhrefsBot/7.0; +http://ahrefs.com/robot/)', 'Render/1.0', '']) assert.ok(!seen(agent), agent || '(empty)')
+
+// ── No address for the reports: nothing leaves, and the test agent is told so ──
+delete process.env.CRAWL_REPORT_URL
+r = await ask('/', { agent: TEST_AGENT })
+assert.deepEqual([reports.length, r.response.headers['x-crawl-log']], [0, 'off'])
+process.env.CRAWL_REPORT_URL = TO
 
 // ── One copy of a public page, whatever its address carries. Other pages keep theirs ──
 for (const [path, kept] of [['/pricing?utm_source=x', '/pricing'], ['/pricing/', '/pricing'], ['/pricin%67/?a=1', '/pricing'], ['/?ref=abc', '/'], ['/register?plan=1', '/register?plan=1']]) {
@@ -153,11 +160,13 @@ assert.match(render, new RegExp(`domains:[^\\n]*\\n      - ${SHOP}\\.com\\n`))
 const asked = [...render.matchAll(/- key: (\w+)/g)].map(([, name]) => name).filter(name => name !== 'HOST')
 const explained = [...read('.env.example').matchAll(/^(\w+)=/gm)].map(([, name]) => name)
 assert.deepEqual(asked.filter(name => !explained.includes(name)), [], '.env.example explains every name in render.yaml')
-for (const name of explained) assert.ok(read('LAUNCH.md').includes(`\`${name}\``), `LAUNCH.md does not say when ${name} is set`)
 // ── netlify.toml: the same shop on the other host ──
 const toml = read('netlify.toml')
 assert.ok(toml.includes('command = "npm run build"') && toml.includes('publish = "dist"'))
-for (const name of ['NUXT_PUBLIC_SITE_URL', 'BACKEND_API']) assert.equal(toml.split(`${name} = "`)[1]?.split('"')[0], render.split(`key: ${name}`)[1].split('value: ')[1].split('\n')[0].trim(), `${name} is the same on both`)
+assert.equal(toml.match(/NUXT_PUBLIC_SITE_URL = "([^"]+)"/)?.[1], render.match(/key: NUXT_PUBLIC_SITE_URL\n\s+value: (\S+)/)?.[1], 'the address of the site is the same on both')
+// The address of the backend is typed in on the host and never stands in a file of this repository
+assert.match(render, /key: BACKEND_API[^\n]*\n\s+sync: false/)
+assert.ok(!/BACKEND_API = /.test(toml))
 for (const name of asked) assert.ok(toml.includes(name), `netlify.toml does not speak of ${name}`)
 
 server.closeAllConnections(); server.close()

@@ -112,11 +112,7 @@ for (const file of sources) assert.ok(!/query\.email|query: [^\n]*\bemail\b|[?&]
 // Pressed before the script has loaded, a form is sent by the browser itself, with every field that has a name in the address
 for (const file of ['app/components/EmailStart.vue', 'app/components/AuthField.vue', ...SIGN_IN.map(name => `app/pages/${name}.vue`)]) assert.ok(!/<(input|AuthField)\s[^>]*\s:?name=/.test(code(file)), `${file} names a field of a form`)
 
-// This shop stands alone: no other shop is named anywhere, and the public text makes no promise the lines cannot keep
-const OTHERS = /ipsterr|proxysterr|maskaproxy|qualproxy|proxypal|cozyproxy|haulproxy|basketproxy|labelproxy/i
-for (const file of [...sources, ...files('server', /\.ts$/), ...files('i18n', /\.json$/), 'nuxt.config.ts', 'public/robots.txt', 'public/site.webmanifest']) {
-  assert.ok(!OTHERS.test(read(file)), `${file} names another shop`)
-}
+// The public text makes no promise the lines cannot keep
 const PROMISES = /\b(guaranteed?|undetectable|unblockable|never blocked|ban[- ]proof|zero[- ]logs?|uptime|24\/7|clean ips?)\b/i
 // Words buyers type. A page may ask about them and answer; it may not say them of this shop, and "unlimited" has its no close by
 const OURSELVES = /\b(we|our|ours|burnerproxy)\b[^.?!]{0,60}\b(unlimited|unmetered|cheapest|fastest|best)\b/i

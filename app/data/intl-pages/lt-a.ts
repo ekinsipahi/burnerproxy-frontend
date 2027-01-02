@@ -1,7 +1,6 @@
 /**
  * Lithuanian pages, part A: the home page (pirkti-proxy) and the three pool
  * pages (rezidentiniai-proxy, mobilieji-proxy, duomenu-centro-proxy).
- * Written 2026-12-06 from seo-audits/new-sites/arastirma/burnerproxy-lt-plan.md.
  * Prices, minimums and session limits come from lt-util.ts.
  */
 import type { IntlPage } from '../intl-markets'

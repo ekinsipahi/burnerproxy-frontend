@@ -32,6 +32,15 @@ const ICONS: Record<string, string> = {
   bell: '<path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7.5l8.5 6 8.5-6"/>',
   star: '<path d="M12 3.2l2.5 5.4 5.9.8-4.3 4.1 1 5.9L12 16.7 6.9 19.4l1-5.9L3.6 9.4l5.9-.8z" fill="currentColor" stroke="none"/>',
+  plus: '<path d="M12 4v16M4 12h16"/>',
+  cards: '<path d="M3 6l8-3 5 14-8 3zM14 4h7v15h-4"/>',
+  receipt: '<path d="M5 3h14v18l-3.5-2.2L12 21l-3.5-2.2L5 21z"/><path d="M9 8h6M9 12h6"/>',
+  code: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>',
+  chat: '<path d="M4 5h16v11H11l-4.5 4V16H4z"/>',
+  help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.3c-.7.4-1.1.9-1.1 1.7"/><path d="M12 16.8v.1"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 2.900-5.5 6.5-5.5s6.5 2 6.5 5.5"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c2.2.7 3.5 2.5 3.5 5.2"/>',
+  swap: '<path d="M4 8h15l-4-4M20 16H5l4 4"/>',
+  leave: '<path d="M14 4H5v16h9M10 12h11M17.5 8.5L21 12l-3.5 3.5"/>',
   crown: '<path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z" /><path d="M5 20h14" />',
 }
 

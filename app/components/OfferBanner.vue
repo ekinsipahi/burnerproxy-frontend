@@ -48,7 +48,7 @@ const pct = computed(() => (cap.value > 0 ? Math.round((loaded.value / cap.value
     <div class="flex flex-wrap items-start justify-between gap-3">
       <div class="min-w-0">
         <h2 id="offer-banner-title" class="flex items-center gap-2 text-base font-bold text-fg">
-          <span class="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-emerald-400/20 text-emerald-600 dark:text-emerald-300"><AppIcon name="gift" class="h-4 w-4" /></span>
+          <span class="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-emerald-400/20 text-emerald-600"><AppIcon name="gift" class="h-4 w-4" /></span>
           {{ t('offer.title') }}
         </h2>
         <p class="mt-1.5 text-sm text-muted">{{ t('offer.lead', { cap: usd0(cap) }) }}</p>
@@ -60,7 +60,7 @@ const pct = computed(() => (cap.value > 0 ? Math.round((loaded.value / cap.value
       <div v-for="r in rows" :key="r.slug" class="flex items-baseline justify-between gap-3 rounded-xl border border-line bg-bg/60 px-3.5 py-2.5">
         <dt class="text-sm font-medium text-fg">{{ r.name }}</dt>
         <dd class="text-right">
-          <span class="text-base font-extrabold text-emerald-600 tabular-nums dark:text-emerald-400">{{ r.rate }}/GB</span>
+          <span class="text-base font-extrabold text-emerald-600 tabular-nums">{{ r.rate }}/GB</span>
           <span class="ms-2 text-xs text-muted tabular-nums line-through">{{ r.was }}</span>
         </dd>
       </div>

@@ -41,15 +41,15 @@ useJsonLd(() => ({
 
 <template>
   <div>
-    <section class="scanlines border-b-2 border-line">
-      <div class="container-x grid items-center gap-x-14 gap-y-10 py-12 md:py-16" :class="{ 'lg:grid-cols-[1.08fr_1fr]': $slots.aside }">
+    <section class="firelight overflow-hidden">
+      <div class="container-x grid items-center gap-x-14 gap-y-10 py-12 md:py-16 lg:grid-cols-[1.08fr_1fr]">
         <div class="flex flex-col items-start gap-5">
-          <span class="eyebrow">~/guides/{{ guide.dir }}</span>
-          <h1 class="h-display text-[clamp(1.8rem,3.7vw,2.9rem)]" :class="{ 'max-w-4xl': !$slots.aside }"><slot name="title" /></h1>
+          <h1 class="h-display"><slot name="title" /></h1>
           <p class="max-w-[62ch] text-[19px] leading-[1.6] text-soft">{{ lead }}</p>
-          <p class="max-w-[62ch] font-term text-[13px] leading-6 text-muted"># {{ checked }}</p>
+          <p class="max-w-[62ch] font-mono text-[15px] leading-6 text-muted">{{ checked }}</p>
         </div>
-        <slot name="aside" />
+        <CardHand v-if="$slots.aside"><slot name="aside" /></CardHand>
+        <CardHand v-else />
       </div>
     </section>
 
@@ -57,7 +57,7 @@ useJsonLd(() => ({
       <nav aria-label="On this page" class="lg:sticky lg:top-28 lg:self-start">
         <p class="label mb-3">On this page</p>
         <ul class="grid gap-x-6 sm:grid-cols-2 lg:grid-cols-1">
-          <li v-for="c in contents" :key="c.id"><a :href="`#${c.id}`" class="block border-l-2 border-line py-1.5 pl-3.5 text-[15px] leading-snug text-soft transition hover:border-brand hover:text-fg">{{ c.label }}</a></li>
+          <li v-for="c in contents" :key="c.id"><a :href="`#${c.id}`" class="block border-l-2 border-line py-2 pl-4 text-base leading-snug text-soft transition hover:border-brand hover:text-fg">{{ c.label }}</a></li>
         </ul>
       </nav>
       <article class="guide">
@@ -65,10 +65,10 @@ useJsonLd(() => ({
       </article>
     </div>
 
-    <section class="border-t-2 border-line bg-surface">
-      <div class="container-x grid gap-4 py-12 md:grid-cols-2">
-        <NuxtLink v-for="g in others" :key="g.to" :to="localePath(g.to)" class="grid gap-1 rounded-xl border-2 border-line bg-bg p-5 transition hover:border-brand">
-          <span class="font-term text-lg font-extrabold tracking-[-0.05em] text-brand">{{ g.label }}</span>
+    <section class="ash">
+      <div class="container-x grid gap-5 py-4 md:grid-cols-2">
+        <NuxtLink v-for="g in others" :key="g.to" :to="localePath(g.to)" class="box box-live grid gap-1">
+          <span class="h-small !mb-0 text-brand">{{ g.label }}</span>
           <span class="text-soft">{{ g.line }}</span>
         </NuxtLink>
       </div>

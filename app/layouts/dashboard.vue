@@ -5,17 +5,17 @@ const auth = useAuthStore()
 const router = useRouter()
 
 const nav = computed(() => [
-  { to: '/dashboard', icon: '📊', label: t('panel.dashboard') },
-  { to: '/dashboard/create', icon: '➕', label: t('panel.create'), highlight: true },
-  { to: '/dashboard/proxies', icon: '🌐', label: t('panel.myProxies') },
-  { to: '/dashboard/balance', icon: '💳', label: t('panel.balance') },
-  { to: '/dashboard/invoices', icon: '🧾', label: t('panel.invoices') },
-  { to: '/dashboard/traffic', icon: '📈', label: t('panel.traffic') },
-  { to: '/dashboard/api', icon: '🧩', label: t('panel.apiDocs') },
-  { to: '/dashboard/referral', icon: '🎁', label: t('panel.referral') },
-  { to: '/dashboard/support', icon: '💬', label: t('panel.support') },
-  { to: '/dashboard/account', icon: '👤', label: t('panel.account') },
-  { to: '/dashboard/faq', icon: '❓', label: t('panel.faq') },
+  { to: '/dashboard', icon: 'home', label: t('panel.dashboard') },
+  { to: '/dashboard/create', icon: 'plus', label: t('panel.create'), highlight: true },
+  { to: '/dashboard/proxies', icon: 'cards', label: t('panel.myProxies') },
+  { to: '/dashboard/balance', icon: 'wallet', label: t('panel.balance') },
+  { to: '/dashboard/invoices', icon: 'receipt', label: t('panel.invoices') },
+  { to: '/dashboard/traffic', icon: 'chart', label: t('panel.traffic') },
+  { to: '/dashboard/api', icon: 'code', label: t('panel.apiDocs') },
+  { to: '/dashboard/referral', icon: 'gift', label: t('panel.referral') },
+  { to: '/dashboard/support', icon: 'chat', label: t('panel.support') },
+  { to: '/dashboard/account', icon: 'user', label: t('panel.account') },
+  { to: '/dashboard/faq', icon: 'help', label: t('panel.faq') },
 ])
 
 // Balance chip in the header — always visible = spend feels frictionless.
@@ -68,8 +68,8 @@ function logout() {
     >
       <div class="flex h-16 items-center border-b border-line px-5">
         <NuxtLink :to="localePath('/')" class="flex items-center gap-2.5">
-          <LogoMark :size="30" alt="BurnerProxy" />
-          <span class="font-term text-[17px] font-extrabold tracking-[-0.05em] text-fg">burnerproxy</span>
+          <LogoMark :size="36" alt="BurnerProxy" />
+          <span class="pb-0.5 font-head text-[26px] font-extrabold leading-none text-fg">burnerproxy</span>
         </NuxtLink>
       </div>
 
@@ -78,23 +78,23 @@ function logout() {
           v-for="item in nav"
           :key="item.to"
           :to="localePath(item.to)"
-          class="group flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-medium transition"
+          class="group flex items-center gap-3 rounded-xl px-4 py-2.5 text-[15px] font-semibold transition"
           :class="item.highlight
             ? 'btn-primary !justify-start !rounded-xl !px-4 !py-2.5'
             : 'text-muted hover:bg-surface-2 hover:text-fg'"
-          active-class="!bg-brand/10 !text-brand !shadow-none"
+          active-class="!bg-brand/10 !bg-none !text-brand !shadow-none"
           @click="open = false"
         >
-          <span class="transition group-hover:scale-110">{{ item.icon }}</span> {{ item.label }}
+          <AppIcon :name="item.icon" class="h-5 w-5 shrink-0" /> {{ item.label }}
         </NuxtLink>
       </nav>
 
       <div class="mt-auto space-y-2 border-t border-line p-3">
         <button
-          class="flex w-full items-center gap-3 rounded-xl px-4 py-2.5 text-sm text-muted transition hover:bg-surface-2 hover:text-fg"
+          class="flex w-full items-center gap-3 rounded-xl px-4 py-2.5 text-[15px] font-medium text-muted transition hover:bg-surface-2 hover:text-fg"
           @click="logout"
         >
-          🚪 {{ t('panel.logout') }}
+          <AppIcon name="leave" class="h-5 w-5 shrink-0" /> {{ t('panel.logout') }}
         </button>
       </div>
     </aside>

@@ -33,8 +33,8 @@ function onKey(e: KeyboardEvent) {
       <button
         v-for="(t, i) in TOOLS" :id="`tool-${t.key}`" :key="t.key" ref="tabs" type="button" role="tab"
         :aria-selected="picked === i" :aria-controls="`panel-${t.key}`" :tabindex="picked === i ? 0 : -1"
-        class="min-h-[46px] whitespace-nowrap rounded-lg border-2 px-3 font-term text-[13px] font-semibold tracking-[-0.04em] transition sm:px-4 sm:text-sm"
-        :class="picked === i ? 'border-term-amber bg-term-amber text-term-bg' : 'border-line bg-bg text-soft hover:border-brand hover:text-fg'"
+        class="min-h-[46px] whitespace-nowrap rounded-xl border-2 px-3.5 font-semibold transition sm:px-4"
+        :class="picked === i ? 'border-fg bg-fg text-bg' : 'border-line bg-transparent text-soft hover:border-brand hover:text-fg'"
         @click="picked = i"
       >{{ t.tab }}</button>
     </div>

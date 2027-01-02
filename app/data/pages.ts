@@ -7,13 +7,13 @@
  * today teaches crawlers to ignore the field.
  */
 export const PUBLIC_PAGES: Record<string, string> = {
-  '/': '2026-12-28',
-  '/rotating-residential-proxies': '2026-12-28',
-  '/backconnect-proxies': '2026-12-28',
-  '/4g-mobile-proxies': '2026-12-28',
-  '/rotating-datacenter-proxies': '2026-12-28',
-  '/buy-socks5-proxies': '2026-12-28',
-  '/pricing': '2026-12-28',
+  '/': '2027-01-02',
+  '/rotating-residential-proxies': '2027-01-02',
+  '/backconnect-proxies': '2027-01-02',
+  '/4g-mobile-proxies': '2027-01-02',
+  '/rotating-datacenter-proxies': '2027-01-02',
+  '/buy-socks5-proxies': '2027-01-02',
+  '/pricing': '2027-01-02',
   '/how-it-works': '2026-12-28',
   '/what-we-keep': '2026-12-26',
   '/crypto': '2026-12-28',

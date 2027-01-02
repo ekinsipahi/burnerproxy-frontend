@@ -40,7 +40,7 @@ const stats = computed(() => [
 
     <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       <div v-for="s in stats" :key="s.label" class="card card-hover relative overflow-hidden">
-        <div v-if="s.accent" class="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_120%_at_100%_0%,rgba(255,176,0,0.10),transparent)]" />
+        <div v-if="s.accent" class="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_120%_at_100%_0%,rgba(255,100,18,0.14),transparent)]" />
         <div class="flex items-center gap-2 text-sm text-muted">
           <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-brand/15 to-accent/15 text-sm">{{ s.icon }}</span>
           {{ s.label }}

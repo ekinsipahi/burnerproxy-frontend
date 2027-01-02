@@ -226,7 +226,7 @@ function exportCsv() {
               <button
                 v-for="tr in ladder" :key="tr.min_deposit_usd" type="button"
                 class="flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-xs transition"
-                :class="activeTier && tr.min_deposit_usd === activeTier.min_deposit_usd ? 'bg-brand/15 font-semibold text-brand' : 'text-muted hover:bg-bg'"
+                :class="activeTier && tr.min_deposit_usd === activeTier.min_deposit_usd ? 'bg-brand/15 font-semibold text-fg' : 'text-muted hover:bg-bg'"
                 @click="amount = Math.max(Number(tr.min_deposit_usd) || effectiveMin, effectiveMin)"
               >
                 <span>{{ Number(tr.min_deposit_usd) === 0 ? t('balancePage.ladderBase') : '$' + Number(tr.min_deposit_usd).toLocaleString('en-US') + '+' }}</span>

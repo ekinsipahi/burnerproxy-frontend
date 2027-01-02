@@ -1,4 +1,14 @@
 <script setup lang="ts">
+// Sign-in and sign-up are two faces of one card: between them the page turns, everywhere else it fades as usual.
+definePageMeta({
+  middleware: (to, from) => {
+    const face = (path: string) => /^\/(login|register)\/?$/.test(path)
+    const way = { name: face(to.path) && face(from.path) && to.path !== from.path ? 'turn' : 'page', mode: 'out-in' as const }
+    to.meta.pageTransition = way
+    from.meta.pageTransition = way
+  },
+})
+
 const { t } = useI18n()
 const localePath = useLocalePath()
 const auth = useAuthStore()
@@ -66,7 +76,7 @@ async function submit() {
 </script>
 
 <template>
-  <AuthCard command="login" :title="t('auth.loginTitle')" line="Your lines are where you left them.">
+  <AuthCard :title="t('auth.loginTitle')" line="Your lines are where you left them.">
     <template v-if="googleOn">
       <div class="mt-6"><GoogleButton /></div>
       <div class="my-5 flex items-center gap-3 text-sm text-muted">
@@ -79,7 +89,7 @@ async function submit() {
         <template #aside><NuxtLink :to="localePath('/forgot-password')" class="text-sm text-brand underline underline-offset-2">{{ t('auth.forgot') }}</NuxtLink></template>
       </AuthField>
       <TurnstileWidget ref="captcha" v-model="turnstileToken" />
-      <p v-if="error" role="alert" class="text-[15px] text-red-600 dark:text-red-400">{{ error }}</p>
+      <p v-if="error" role="alert" class="text-[15px] font-medium text-no">{{ error }}</p>
       <button type="submit" :disabled="loading || (needCaptcha && !turnstileToken)" class="btn-term min-h-[50px] w-full disabled:opacity-60">
         {{ loading ? '…' : t('auth.loginCta') }}
       </button>

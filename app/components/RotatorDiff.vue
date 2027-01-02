@@ -9,22 +9,22 @@ const say = (n: number) => words[n] ?? String(n)
 
 <template>
   <div class="term">
-    <div class="term-bar"><span class="term-dots" aria-hidden="true"><span /><span /><span /></span><span>fetch.py · before and after</span></div>
+    <div class="term-bar"><span>fetch.py · before and after</span></div>
     <pre class="diff" tabindex="0"><code><span v-for="([mark, line], i) in ROTATOR" :key="i" class="row" :class="{ out: mark === '-', in: mark === '+' }"><span class="mark">{{ mark }}</span><span>{{ line }}</span>
 </span></code></pre>
-    <div class="border-t border-term-line px-5 py-3.5 text-[13px] text-term-soft">{{ say(count('-')) }} lines out, {{ say(count('+')) }} in, and no list to buy next week</div>
+    <div class="border-t border-term-line px-5 py-3.5 text-[15px] text-term-soft">{{ say(count('-')) }} lines out, {{ say(count('+')) }} in, and no list to buy next week</div>
   </div>
 </template>
 
 <style scoped>
 /* The longest line has to fit on a phone: less indentation there, and letters that shrink with the screen */
-.diff { margin: 0; padding: 12px 0; overflow-x: auto; tab-size: 2; font: 500 clamp(10.5px, 3.05vw, 12.5px)/1.85 "Martian Mono", ui-monospace, monospace; letter-spacing: -0.05em; }
+.diff { margin: 0; padding: 12px 0; overflow-x: auto; tab-size: 2; font: 500 clamp(10.5px, 3.05vw, 12.5px)/1.85 var(--f-mono); }
 @media (min-width: 480px) { .diff { tab-size: 4; } }
 .diff code { display: grid; min-width: max-content; font: inherit; }
-.row { display: flex; padding-inline: 9px; color: #D2C9B6; white-space: pre; }
+.row { display: flex; padding-inline: 9px; color: #DCD5CC; white-space: pre; }
 .mark { flex: 0 0 2ch; }
 @media (min-width: 480px) { .row { padding-inline: 16px; } }
 .out { background: rgb(233 149 127 / 0.1); color: #E9957F; }
-.in { background: rgb(255 176 0 / 0.12); color: #FFB000; font-weight: 700; }
-.diff:focus-visible { outline: 2px solid #FFB000; outline-offset: -2px; }
+.in { background: rgb(255 100 18 / 0.12); color: #FFB01F; font-weight: 700; }
+.diff:focus-visible { outline: 2px solid #FFB01F; outline-offset: -2px; }
 </style>

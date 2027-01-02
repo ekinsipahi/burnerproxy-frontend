@@ -50,6 +50,8 @@ const from = (pool: PoolSlug) => `${usd(Math.min(...LADDERS[pool].map(step => st
 const rate = (pool: PoolSlug) => Math.min(...LADDERS[pool].map(step => step[1]))
 /** The rate of the smallest top-up. It is not printed, only what a small amount comes to. */
 const entry = (pool: PoolSlug) => LADDERS[pool][0]![1]
+/** Whole gigabytes a small top-up buys at that rate. */
+const least = (pool: PoolSlug, amount: number) => Math.floor(amount / entry(pool))
 const { minCrypto, minCard, stickyMinMinutes: min, stickyMaxMinutes: max } = FACTS
 const bonus = `${FACTS.firstTopUpBonusPct}%`
 const smallest: [string, string] = ['smallest', `$${minCrypto} crypto, $${minCard} card`]
@@ -59,10 +61,10 @@ export const MONEY_PAGES: MoneyPage[] = [
   {
     slug: 'rotating-residential-proxies',
     pool: 'residential',
-    title: 'Rotating residential proxies: buy GBs, burn IPs | BurnerProxy',
-    description: `Buy rotating residential proxies with $${minCrypto}: ${FACTS.pool} home IPs in ${FACTS.countries} countries behind one login, rotating by default or held up to ${max} minutes. ${from('residential')} and up.`,
-    h1: `Buy residential rotating proxies: ${FACTS.pool} home lines, one login for all of them`,
-    lead: 'With a rotating residential proxy each new connection goes out over somebody’s home internet line. The site writes down a household in the country you picked. You keep one username, one password, and your own IP to yourself.',
+    title: 'Buy rotating residential proxies per GB, not per IP | BurnerProxy',
+    description: `Home IPs by the gigabyte: ${FACTS.pool} in ${FACTS.countries} countries behind one login, new with each connection or held for up to ${max} minutes. From $${minCrypto} in crypto, ${from('residential')} and up.`,
+    h1: `Buy rotating residential proxies: ${FACTS.pool} home lines, one login for all of them`,
+    lead: 'Each new connection goes out over somebody’s home internet line, and the site writes down a household in the country you picked. You keep one username, one password, and your own IP to yourself.',
     aside: 'log',
     sections: [
       {
@@ -100,13 +102,13 @@ export const MONEY_PAGES: MoneyPage[] = [
       {
         h2: 'Residential proxy: buy traffic, not addresses',
         text: [
-          'What a residential IP proxy service rents out is the way through a home line, counted in gigabytes. If you buy residential IP proxy traffic, the homes behind it come and go.',
-          'So "residential proxies for sale" is an odd sign for a shop like this one. There is nothing to carry home, and no list to download. People who buy residential proxy servers by the dozen want a dozen exits. One line has more.',
+          'What a residential IP proxy service rents out is the way through a home line, counted in gigabytes. If you buy residential IP proxy traffic, the homes behind it come and go, and none of them holds still for a price tag. That is why most shops sell residential proxies per GB.',
+          'So "residential proxies for sale" is an odd sign for a shop like this one. When you buy residential rotating proxies there is nothing to carry home, and no list to download. People who buy residential proxy servers by the dozen want a dozen exits. One line has more.',
           'When a program asks for a residential proxy server, give it the HOST:PORT from your dashboard. It is the only server in the picture. Behind it stand routers in hallways.',
         ],
       },
       {
-        h2: 'To buy rotating residential proxies, type five lines',
+        h2: 'Residential proxies: buy them in five lines',
         look: 'raised',
         steps: [
           'Your email, and a password you make up. No ID check, no phone.',
@@ -140,8 +142,20 @@ HOST:PORT:USER-2:PASS
         ],
       },
       {
+        h2: 'Rotating residential proxy price: what four jobs come to',
+        text: ['Your rate, times what goes through the line. There is no more to the sum than that. At the lowest rate:'],
+        rows: [
+          ['0.5 GB', `5,000 catalogue pages of 100 KB, without the pictures: from ${usd(rate('residential') * 0.5)}.`],
+          ['4 GB', `200 logins in a browser, ten pages each, 2 MB a page: from ${usd(rate('residential') * 4)}.`],
+          ['30 GB', `1,000 products in ten cities, 100 KB each, every day of a month: from ${usd(rate('residential') * 30)}.`],
+          ['100 GB', `50,000 pages in a browser that loads every picture, 2 MB each: from ${usd(rate('residential') * 100)}.`],
+        ],
+        after: ['That is the low end. With only a small top-up behind you a gigabyte costs more, and you see how much before you pay. Rotating residential proxy pricing has no extras here: country, city, hold time and SOCKS5 are in the rate. [5, 10, 50 and 100 GB, pool by pool](/pricing#amounts)'],
+      },
+      {
         h2: 'Cheap residential proxies: what moves the price per gigabyte',
         text: [
+          'With rotating residential proxies, price and pace are two different things. One home for an hour or a new one every second: the meter counts bytes.',
           `The residential proxy price is one number per gigabyte. One big top-up lowers it for good, and small ones after that do not raise it. ${usd(rate('residential'))} is the lowest step. The whole table is in your dashboard.`,
           'So this is how to get rotating residential proxies cheap: one larger top-up instead of five small ones. Credit has no date on it, so the larger one loses you nothing.',
           'The other way to buy cheap residential proxy traffic is to need less of it. Even the cheapest residential proxy cannot beat a request you never sent. Skip images and video, keep what you already loaded, and the same gigabyte goes further. [What a gigabyte is in pages](/pricing#sum)',
@@ -155,7 +169,7 @@ HOST:PORT:USER-2:PASS
       },
       {
         h2: 'The best residential proxy providers can answer five questions',
-        text: ['Titles like "Best residential proxy providers 2026" and "Top residential proxy providers 2026" promise what no list can know: whether your site answers. The best residential proxies for one site may get a captcha from the next. So put these to the best residential proxy service on the list, and to anybody else who sells you residential proxies, provider or reseller:'],
+        text: ['Titles like "Best residential proxy providers 2027" and "Top residential proxy providers 2027" promise what no list can know: whether your site answers. The best residential proxies for one site may get a captcha from the next. So put these to the best residential proxy service on the list, and to anybody else who sells you residential proxies, provider or reseller:'],
         steps: [
           'Can I start with a few dollars, or only with a plan?',
           'What happens to the traffic I do not use?',
@@ -165,7 +179,7 @@ HOST:PORT:USER-2:PASS
         ],
         after: [
           'Residential proxy services that want a call before they name a price have answered the first one. Our answers are on this page, and the last one has [a page of its own](/what-we-keep).',
-          'Then test. Two hundred requests to your own site separate the best rotating residential proxies from the well reviewed ones. The best residential proxy provider has no problem with selling you just those two hundred.',
+          'Then stop reading about residential proxies, buy the smallest amount and test. Two hundred requests to your own site separate the best rotating residential proxies from the well reviewed ones. The best residential proxy provider has no problem with selling you just those two hundred.',
           'The word premium in "premium residential proxies" is not a measurement. A premium residential proxy has to do something the plain one does not. Ask what, and ask for a number.',
         ],
       },
@@ -192,10 +206,11 @@ HOST:PORT:USER-2:PASS
       { q: 'Are these private residential proxies?', a: 'The login, the line and its gigabytes are private. The homes are shared with other customers. Taken literally, a private residential proxy would be a home that serves only you, and we have none of those.', link: { to: '/#private', label: 'What private means here' } },
       { q: 'Can I buy rotating residential proxy traffic once and stop?', a: 'Yes. Nothing renews, so there is nothing to cancel. What is left in the wallet waits there until you come back.' },
       { q: 'What is a 4G residential proxy?', a: 'A mobile residential proxy is two products in one name. Residential IPs come from home lines, 4G IPs from phone carriers. A "rotating residential mobile proxy" is the same mix with one more word. A shop that offers 4G residential proxies nearly always means the second, and so does one with mobile residential proxies. Here each kind has its own pool and its own price.', link: { to: '/4g-mobile-proxies', label: '4G and 5G mobile proxies' } },
-      { q: 'Does a rotating residential proxy work in Chrome?', a: 'Yes, through the HTTP entry. Chrome has no way to hand over a SOCKS5 password, so keep SOCKS5 for programs that have one.' },
+      { q: 'Does a residential proxy work in Chrome?', a: 'Yes, through the HTTP entry. Chrome has no way to hand over a SOCKS5 password, so keep SOCKS5 for programs that have one.' },
       { q: 'Residential proxy, 1GB: how far does it go?', a: `About 10,000 pages of 100 KB, which is a script that skips the pictures. A browser that loads 2 MB for every page gets through 500. The smallest top-up, $${minCrypto}, is at least ${Math.floor(minCrypto / entry('residential'))} GB.` },
       { q: 'Where are the fast residential proxies?', a: 'In households with a good upload, because a page has to leave that home before it reaches you. That is quick enough for web pages and slow for films. For large files take a server IP.' },
       { q: 'Who has the cheapest residential proxies?', a: `To compare cheap rotating residential proxies, read the residential proxy pricing of each shop for three things: the rate per gigabyte, the smallest payment, and the day unused traffic expires. Here that is from ${usd(rate('residential'))}, $${minCrypto}, and never. A cheap residential proxy with a monthly minimum is dear for a small job. To buy residential proxies cheap, add up what the first month costs you, not the first gigabyte.` },
+      { q: 'Is the cheapest residential proxy per GB also the cheapest per page?', a: 'Only if as many pages come back. Count a failed page like a full one and divide the rate by the share that arrives. With 95 pages in 100 you pay about 5% more than the tag says, with 60 in 100 two thirds more. That is how a cheap residential proxy per GB ends up dearer than the one next to it.' },
       { q: 'Rotating residential proxies, unlimited bandwidth, one flat price: real?', a: 'The price is real, and so is a limit you have not been told about. Ask the seller of residential rotating proxies, unlimited bandwidth on the label, what the line does after 100 GB in one day. The same question works on any list of the best residential proxies. Unlimited bandwidth is a headline until somebody answers it.' },
       { q: 'When I buy residential proxy server access, where does that server stand?', a: 'The one you type in is our gateway, and it is the same for everybody. The home behind it is not a server at all. It is a router, and somebody else watches films over it.' },
       { q: 'Do you have residential SOCKS5 proxies?', a: 'Every line is one. In a tool with a type menu choose SOCKS 5. Residential proxy lines answer there and on HTTP, with the same login.', link: { to: '/buy-socks5-proxies', label: 'What SOCKS5 carries and what it refuses' } },
@@ -257,7 +272,7 @@ HOST:PORT:USER-2:PASS
           { t: 'The site sees a household', price: 'residential', d: 'Shops, local prices, logins on a held IP. Often down to the city.', to: '/rotating-residential-proxies', label: 'Residential pool' },
           { t: 'The site sees a phone network', price: 'mobile', d: 'Apps, social platforms, Google result pages on a held IP.', to: '/4g-mobile-proxies', label: '4G and 5G pool' },
         ],
-        after: ['A cheap rotating proxy that gets turned away is the dear one. The error page goes through the line too, and you pay for it.'],
+        after: ['A cheap rotating proxy that gets turned away is the dear one. The error page goes through the line too, and you pay for it. In round numbers: [the rotating proxy price for 5, 10, 50 and 100 GB](/pricing#amounts)'],
       },
       {
         look: 'raised',
@@ -291,6 +306,8 @@ HOST:PORT:USER-2:PASS
     ],
     faqTitle: 'Backconnect proxies: known questions',
     faqs: [
+      { q: 'What should I know before I buy backconnect proxy access?', a: 'Three numbers: how many pages, how heavy one is, and how many connections you keep open at once. The first two make the gigabytes. The third matters on datacenter lines, where each line has a ceiling.', link: { to: '/pricing#sum', label: 'Pages into gigabytes' } },
+      { q: 'Should I buy backconnect proxies or a fixed list?', a: 'A list, if somebody has to know your IPs in advance. For everything else one address is less work: nothing to load, nothing to test, and nothing to buy again when half of it has died.' },
       { q: 'Backconnect proxy, backconnect rotating proxy: two products or one?', a: 'One, and rotating gateway is its third name. What makes the difference is the pool behind the address: homes, phones or servers.' },
       { q: 'Which are the cheapest rotating proxies here?', a: `The datacenter ones, from ${from('datacenter')}. They are the right ones as long as the site does not mind a server.` },
       { q: 'Do I get an IPv4 rotating proxy or an IPv6 one?', a: 'IPv4, in all three pools. IPv6 exits are not sold.' },
@@ -359,6 +376,7 @@ HOST:PORT:USER-2:PASS
         after: [
           'For mobile proxies, 4G or 5G is a question the site never asks. It sees the carrier, not the antenna. LTE is the engineers’ word for 4G, so an LTE proxy is nothing new, and "4G LTE mobile proxies" says it twice. Write your order down as proxy, mobile, 5G, in this sequence: the last word is the one that changes nothing.',
           '5G mobile proxies and 4G ones come from the same pool at the same rate here, so you cannot buy LTE proxies by themselves either. If a shop sells you a mobile proxy, 5G only, ask how you can check that from the outside.',
+          'If you came to buy 5G proxy access all the same, open a mobile line. Some of its exits are on 5G, and only the carrier knows which.',
         ],
       },
       {
@@ -375,10 +393,10 @@ HOST:PORT:USER-2:PASS
         steps: [
           'Sign up by email. There is no ID step, at any amount.',
           `$${minCrypto} of crypto is enough for the wallet, by card it is $${minCard}. The first payment is worth ${bonus} more.`,
-          `Open a mobile line. The wallet has to be good for about 1 GB, and with $${minCrypto} it is.`,
+          `Open a mobile line. The wallet has to be good for about 1 GB, and with $${minCrypto} it is. To buy mobile rotating proxies by the dozen, open this one line and make a dozen connections.`,
           'Choose country and protocol, copy the entry, paste it where the proxy goes.',
         ],
-        after: ['You buy 4G mobile proxy traffic and not a device. A 4G proxy service like this one has nothing to ship and nothing that has to charge overnight.'],
+        after: ['You buy 4G mobile proxy traffic and not a device. A 4G proxy service like this one has nothing to ship and nothing that has to charge overnight. Use it for a weekend, and on Monday there is nothing to send back.'],
         spec: [
           ['ips', '4G and 5G carriers, IPv4'],
           ['where', 'by country, often by city'],
@@ -389,6 +407,18 @@ HOST:PORT:USER-2:PASS
           smallest,
           ['not here', 'a carrier or a SIM card of your own'],
         ],
+      },
+      {
+        h2: 'Rotating mobile proxy price: the rate is high, the job is light',
+        id: 'jobs',
+        text: ['Apps eat small portions. Say an app’s API answers with 10 KB where the web page weighs 100. Four examples, at the lowest rate:'],
+        rows: [
+          ['an app’s API', `20,000 answers of 10 KB are 0.2 GB: from ${usd(rate('mobile') * 0.2)}.`],
+          ['result pages', `1,000 pages of 300 KB, each on a held IP, are 0.3 GB: from ${usd(rate('mobile') * 0.3)}.`],
+          ['price monitoring', `A mobile proxy for price monitoring earns its rate where a shop shows other prices in its app. 5,000 products of 10 KB are 0.05 GB a run: from ${usd(rate('mobile') * 0.05)}.`],
+          ['a feed of clips', `200 clips of 5 MB are a whole gigabyte: from ${usd(rate('mobile'))}. If you came for the captions, skip the clips.`],
+        ],
+        after: ['So a cheap rotating 4G proxy is not a lower rate, it is a lighter job. A small top-up starts at a higher rate than this one, and the dashboard tells you which. [All three pools, from 5 to 100 GB](/pricing#amounts)'],
       },
       {
         h2: 'Cheap mobile proxies: use the dearest pool for the short part',
@@ -404,6 +434,7 @@ HOST:PORT:USER-2:PASS
           ['Mobile proxies, rotating every 5 minutes', 'A modem with a timer. Ask what happens to an open connection when it rings.'],
           ['Mobile proxies, unlimited bandwidth', 'A SIM card has an amount after which it slows down. Ask for that amount.'],
           ['4G LTE mobile proxy', 'Two names for one network. Nothing to pay extra for.'],
+          ['Cheap LTE proxies', 'Same masts, shorter name. If a cheap rotating LTE proxy costs less than the 4G one in the same shop, the network is not the reason. Look at how many gigabytes come with it.'],
           ['Premium mobile proxies', 'An adjective. Ask how many customers share one exit.'],
           ['Cheap rotating 4G proxies', 'A price for a month and a button for the next IP. Count the days on which you will press it.'],
         ],
@@ -417,14 +448,18 @@ HOST:PORT:USER-2:PASS
           'Ask what is left of your money if you stop after a day.',
           'Ask for the country you need and look that up as well. A list of flags on a mobile proxy website proves nothing.',
         ],
+        after: ['With rotating mobile proxies, price comes after these four. Cheap 4G mobile proxies that fail one of them can keep their discount.'],
       },
     ],
     faqTitle: 'Mobile proxies: known questions',
     faqs: [
+      { q: 'Should I buy rotating mobile proxies or residential ones?', a: `Residential, as long as the site lets a home in: from ${from('residential')} there, from ${from('mobile')} here, and a home can hold one IP for up to ${max} minutes. Mobile, when the site wants a phone: an app, a social platform, a Google result page on a held IP.`, link: { to: '/rotating-residential-proxies', label: 'What a home IP does better' } },
+      { q: 'When I buy rotating mobile proxy access, how do I see the IP change?', a: 'Send the same curl command twice, to a page that prints your IP. Two commands are two connections, so two carrier IPs come back. A browser keeps its connection open, so there you can meet the same one twice.', link: { to: '/curl-proxy#exits', label: 'The commands' } },
+      { q: 'If I buy mobile rotating proxy access once, can three scripts share it?', a: 'Yes. The login works from any machine, and every connection gets an IP of its own. Only the meter is shared: gigabytes are counted per line. To see which script spent what, open a line for each. Every line needs about 1 GB of credit of its own.' },
       { q: 'Can I buy mobile proxy access for one day?', a: `There are no day tickets. $${minCrypto} of credit lasts until it is used, today or next year.` },
       { q: 'Is there a 4G SOCKS5 proxy?', a: 'Each mobile line is one. HTTP and SOCKS5 take the same login, so you have mobile rotating SOCKS5 proxies without asking for them.', link: { to: '/buy-socks5-proxies', label: 'Tools that take a SOCKS5 login' } },
       { q: 'Are these private mobile proxies?', a: 'The login is private. Behind it are shared 4G proxies and 5G proxies. A private mobile proxy would need its own modem and its own SIM card, and that is not sold here.' },
-      { q: 'Is a 4G proxy cheaper than a 5G proxy?', a: `No. The 4G proxy price is the 5G price: one pool, one rate, from ${from('mobile')}. A mobile 4G proxy in Brazil costs what it costs in France, too.` },
+      { q: 'Is a 4G proxy cheaper than a 5G proxy?', a: `No. The 4G proxy price is the 5G price: one pool, one rate, from ${from('mobile')}. A mobile 4G proxy in Brazil costs what it costs in France, too. If you buy LTE proxy traffic and the exit happens to be on 5G, the wallet does not notice.` },
       { q: 'Where do I get an unlimited rotating mobile proxy?', a: 'Not here. An unlimited mobile proxy, or an offer of "mobile proxy, unlimited bandwidth", is mostly a rented modem, so ask at how many gigabytes its SIM card slows down. Here you can rotate as often as you like, and the gigabytes are counted.' },
       { q: 'Proxy, mobile: buy or rent?', a: 'Rent when one job runs all day from one city. Buy gigabytes for everything else.' },
       { q: 'Is this proxy mobile IPv4 or IPv6?', a: 'IPv4. Phones often use IPv6 too, but there are no such exits here. And with a mobile proxy, mobile IP is all you get: home lines are a pool of their own.' },
@@ -443,7 +478,7 @@ HOST:PORT:USER-2:PASS
     pool: 'datacenter',
     title: 'Cheap datacenter proxies: buy these first | BurnerProxy',
     description: `Cheap datacenter proxies to try before anything dearer: server IPs behind one address, another one with each connection, HTTP and SOCKS5, from ${from('datacenter')}.`,
-    h1: 'Rotating datacenter proxy: pay the low rate until a site says no',
+    h1: 'Buy rotating datacenter proxies and pay the low rate until a site says no',
     lead: 'A datacenter proxy is a server in somebody’s rack. A site that looks the IP up finds a hosting company. Plenty of sites do not look, or do not mind, and for those this is the pool to pay for.',
     aside: 'tally',
     sections: [
@@ -464,7 +499,7 @@ HOST:PORT:USER-2:PASS
         after: ['The refusals are small pages and not in the sum.'],
       },
       {
-        h2: 'Rotating datacenter proxies for the first pass',
+        h2: 'Buy cheap rotating datacenter proxies for the first pass',
         text: ['First proxy: datacenter. Second proxy: a home line, and only for the pages that were refused. One wallet pays for both. Put one page address per line into `urls.txt`:'],
         code: { file: 'two_pass.py', body: TWO_PASS, lang: 'python' },
         after: [
@@ -472,11 +507,21 @@ HOST:PORT:USER-2:PASS
         ],
       },
       {
+        h2: 'Datacenter proxies for price monitoring: what each extra run costs',
+        text: ['Price monitoring is the same light pages over and over, so the bill depends on how often you look. Take 4,000 products at five shops, 100 KB a page. That is 2 GB a run:'],
+        rows: [
+          ['once a night', `60 GB a month: from ${usd(rate('datacenter') * 60)}.`],
+          ['every six hours', `240 GB a month: from ${usd(rate('datacenter') * 240)}.`],
+          ['every six hours, prices only', `If a shop loads its prices as JSON, ask for that file and not for the page. At 5 KB a product the month is 12 GB: from ${usd(rate('datacenter') * 12)}.`],
+        ],
+        after: ['So look first how often those shops change a price. And when one of them refuses servers, only that one goes out over home lines. The script above sorts it out.'],
+      },
+      {
         h2: 'Cheap datacenter proxy: ten fixed ones, or the whole pool?',
         text: [
           'Elsewhere you buy datacenter proxy servers like parking spaces: ten fixed IPs, a monthly price, the same ten next month. That is right when somebody has to know your address in advance. It is not what you get here.',
           'Here one address stands for the whole pool, and what you load is what you pay. A fixed IP stops being cheap on the day your site blocks it, and the month is still paid. [Per IP, per month, per GB](/pricing#compare)',
-          'Forums say DC proxies for both. A DC proxy is a server either way, and a site can look that up.',
+          'Forums say DC proxies for both. A DC proxy is a server either way, and a site can look that up. The word rotating does not settle it either. Before you buy datacenter rotating proxy access anywhere, ask what it rotates through: ten IPs that take turns, or a pool.',
         ],
       },
       {
@@ -489,7 +534,7 @@ HOST:PORT:USER-2:PASS
           'Job done? Delete the line. What is left in the wallet is still yours.',
         ],
         code: { file: 'request', body: API_OPEN },
-        after: ['The datacenter proxy API is the same one as for the other pools. You make the key in the dashboard, after your first top-up. The address that belongs in place of `$API` stands on the same page. If the wallet does not cover about 1 GB for the new line, the answer is a 402 and nothing is opened. [What else the API does](/#api)'],
+        after: ['The datacenter proxy API is the same one as for the other pools. You make the key in the dashboard, after your first top-up. The address that belongs in place of `$API` stands on the same page. If the wallet does not cover about 1 GB for the new line, the answer is a 402 and nothing is opened. [What else the API does](/#api)', 'If you buy datacenter rotating proxies for a nightly run, the script can do both ends: open the line in the evening, delete it in the morning. With a small wallet that matters, because an open line keeps about a gigabyte of your credit set aside.'],
         spec: [
           ['ips', 'hosting companies, IPv4'],
           ['where', 'by country, no choice of city'],
@@ -501,6 +546,16 @@ HOST:PORT:USER-2:PASS
           smallest,
           ['not here', 'a server IP of your own'],
         ],
+      },
+      {
+        h2: `Rotating datacenter proxy price: how far $${minCrypto} goes`,
+        text: ['Nobody thinks in gigabytes, so here it is in pages and files:'],
+        rows: [
+          [`$${minCrypto} in crypto`, `At least ${least('datacenter', minCrypto)} GB. That is ${(least('datacenter', minCrypto) * 10000).toLocaleString('en-US')} pages of 100 KB, or one every ten seconds for about ${Math.round(least('datacenter', minCrypto) * 100000 / 86400)} days.`],
+          [`$${minCard} by card`, `At least ${least('datacenter', minCard)} GB, or ${least('datacenter', minCard) * 4} files of 250 MB.`],
+          ['a large top-up', `With rotating datacenter proxies, price follows the top-up. The lowest step is ${from('datacenter')}, and a million of those 100 KB pages are ${usd(rate('datacenter') * 100)} then.`],
+        ],
+        after: ['What keeps datacenter proxies cheap after that is the script. Leave the pictures where they are, give up after three tries, and do not load again what you already have. [The same sums for all three pools](/pricing#amounts)'],
       },
       {
         id: 'connections',
@@ -517,8 +572,10 @@ HOST:PORT:USER-2:PASS
     ],
     faqTitle: 'Datacenter proxies: known questions',
     faqs: [
-      { q: 'What are data center proxies made of?', a: 'Servers. The exit IPs belong to hosting companies: low in price, good at large files, and easy to recognise. Data center rotating proxies change that IP with each connection.' },
-      { q: 'Which are the cheapest datacenter proxies?', a: `There is always somebody a cent below. Before you look at the cent, look at the smallest payment and at what expires. Here that is $${minCrypto} and nothing.` },
+      { q: 'What are data center proxies made of?', a: 'Servers. The exit IPs belong to hosting companies: low in price, good at large files, and easy to recognise. Bandwidth is what a server room has most of, hence cheap data center proxies. Data center rotating proxies change that IP with each connection.' },
+      { q: 'Can I buy rotating datacenter proxy access for one night?', a: `Yes. The night costs what goes through the line, out of a wallet that starts at $${minCrypto}, and the day after costs nothing. Where you buy cheap rotating datacenter proxy access by the month, the other 29 nights are on the bill too.` },
+      { q: 'When is the cheapest rotating datacenter proxy enough?', a: 'When the site hands its pages to any server: open data, feeds, sitemaps, downloads, tests of your own pages. It is not enough for a login or a cart on a site that takes every server for a bot.', link: { to: '/rotating-residential-proxies', label: 'The pool for those' } },
+      { q: 'Which are the cheapest datacenter proxies?', a: `There is always somebody a cent below, so the cheapest rotating datacenter proxies of today may be second by Friday. Look at the smallest payment and at what expires. Here that is $${minCrypto} and nothing.` },
       { q: 'If I buy datacenter proxy server access, can I install something on it?', a: 'No. It passes your requests on, and that is all it does. For a machine of your own you rent a server, and then you have one IP.' },
       { q: 'Is a server IP reserved for me?', a: 'No, only the login is. These are shared datacenter proxies: everybody in the pool leaves from the same server IPs.' },
       { q: 'HTTP or SOCKS5?', a: 'Both, on one login. You choose when you build the list.', link: { to: '/buy-socks5-proxies', label: 'SOCKS5, tool by tool' } },
@@ -566,7 +623,18 @@ HOST:PORT:USER-2:PASS
           [`homes, from ${usd(rate('residential'))}`, `A household, another one each time or one that stays for up to ${max} minutes. [Residential proxies that rotate or hold](/rotating-residential-proxies)`],
           [`phones, from ${usd(rate('mobile'))}`, 'A carrier, for about a minute at a time. [Mobile proxies on 4G and 5G](/4g-mobile-proxies)'],
         ],
-        after: ['The last row is what shops call 4G rotating SOCKS5 proxies. There is no unlimited rotating SOCKS5 proxy among the three. Every pool has a meter.'],
+        after: [
+          'The last row is what shops call 4G rotating SOCKS5 proxies. There is no unlimited rotating SOCKS5 proxy among the three. Every pool has a meter.',
+          `For a first try with SOCKS5 proxies, buy datacenter traffic: $${minCrypto} is at least ${least('datacenter', minCrypto)} GB there, enough to find out whether your tool and your site get along.`,
+        ],
+      },
+      {
+        h2: 'Buy private SOCKS5 proxy access or shared? It depends on who should know you',
+        rows: [
+          ['private', 'A firewall, a partner’s server, an account that panics at a new address: they have to meet the same IP next month. For that you buy private SOCKS5 proxies by the piece, one IP and one customer each. They are not sold here.'],
+          ['shared', 'Nobody should know you. The exits belong to everybody in the pool, and your next connection takes another one. That is this shop.'],
+        ],
+        after: ['A button that says "Buy SOCKS5 private proxy" can mean the IP or only the login. Ask which. Here it is the login.'],
       },
       {
         h2: 'SSH SOCKS5 proxy, or a bought one?',
@@ -574,6 +642,7 @@ HOST:PORT:USER-2:PASS
         code: { file: 'terminal', body: SSH_SOCKS },
         after: [
           'It has one IP, in one city, and a site sees a hosting company. It never rotates. Buy SOCKS5 proxy traffic when you need more exits than one, another country, or a home address.',
+          'If one exit that never changes is all you want, do not buy SOCKS5 proxy server access from anybody. Rent a small server and keep the command above.',
           'The other way round does not work: an SSH login through one of these lines is refused.',
         ],
       },
@@ -586,7 +655,7 @@ HOST:PORT:USER-2:PASS
           `Choose a pool and open a line in it. About 1 GB of credit is needed, and $${minCrypto} covers it.`,
           'In the list builder switch from HTTP to SOCKS5, set the country and the hold time, and copy.',
         ],
-        after: ['When you purchase SOCKS5 proxy access here, you pay for gigabytes. Three thousand entries cost no more than one.'],
+        after: ['When you purchase SOCKS5 proxy access here, you pay for gigabytes. Three thousand entries cost no more than one. Elsewhere you find SOCKS5 proxies for sale by the piece, and there the count is the price.'],
         spec: [
           ['speaks', 'SOCKS5 and HTTP, one login'],
           ['carries', 'web traffic over TCP'],
@@ -607,9 +676,11 @@ HOST:PORT:USER-2:PASS
     faqTitle: 'SOCKS5: known questions',
     faqs: [
       { q: 'Do I get a private SOCKS5 proxy?', a: 'A private login, yes. The exits behind it are shared, in all three pools.' },
-      { q: 'Does a SOCKS proxy service need my IP address?', a: 'One without a login does, or it would let everybody in. Here it is the password, so the line works from any network you sit in. SOCKS4 cannot carry a password at all, which is why it is missing here.' },
+      { q: 'Does a SOCKS proxy service need my IP address?', a: 'One without a login does, or it would let everybody in. Here it is the password, so the line works from any network you sit in. SOCKS4 cannot carry a password at all, which is why it is missing here. So if you see a SOCKS proxy for sale and nobody mentions a login, ask how it will know you.' },
       { q: 'What should I ask before I buy a cheap SOCKS5 proxy?', a: 'What the meter counts: days, threads or gigabytes. What is left when you stop early. And whether the port asks for a password, because an open one lets strangers leave through the same exit.' },
       { q: 'Do I buy proxy, SOCKS5 and HTTP separately?', a: 'No. One line answers to both, at one rate, and you switch in the list builder.' },
+      { q: 'Buy SOCKS5 proxy with credit card: from how much?', a: `From $${minCard}, on a page run by Stripe, and in some countries PayPal is on that page too. With coins it is $${minCrypto}, and no card company writes your name down. A gigabyte costs the same either way.`, link: { to: '/crypto#card', label: 'Card and coins, side by side' } },
+      { q: 'When I buy mobile SOCKS5 proxy access, where is the switch?', a: `In the list builder. Open a mobile line first, then turn HTTP into SOCKS5 there. It costs what the pool costs over HTTP, from ${from('mobile')}, and the carrier IP moves on after about a minute, whatever hold time you set.`, link: { to: '/4g-mobile-proxies', label: 'What a carrier IP is for' } },
       { q: 'Does SOCKS5 make anything faster?', a: 'No. SOCKS5 needs three round trips to the proxy before your first byte, an HTTP tunnel one. After that both just pass bytes along.' },
       { q: 'Does SOCKS5 encrypt anything?', a: 'No. The login crosses the wire as plain text. The standard wants it that way. A page with https stays encrypted between your tool and the site.' },
       { q: 'Where is the list of SOCKS5 proxy servers?', a: 'There is none to download. Yours is one line long, a host and a port, and the exits change behind them. If a tool insists on more lines, the builder writes up to 3,000.' },

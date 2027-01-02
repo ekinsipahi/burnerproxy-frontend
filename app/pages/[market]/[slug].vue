@@ -51,20 +51,20 @@ useJsonLd(() => ({
 
 <template>
   <div :dir="market!.dir" :lang="market!.hreflang" :class="{ 'native-sys': market!.systemType }">
-    <section class="scanlines">
+    <section class="firelight">
       <div class="container-x flex flex-col items-start gap-6 py-14 md:py-20">
         <NuxtLink v-if="market!.home !== page!.slug && pages.some(p => p.slug === market!.home)" :to="`/${market!.code}/${market!.home}`" class="eyebrow transition hover:text-brand">
-          ~/{{ market!.code }} · {{ market!.nativeName }}
+          {{ market!.nativeName }}
         </NuxtLink>
-        <span v-else class="eyebrow">~/{{ market!.code }} · {{ market!.nativeName }}</span>
-        <h1 class="h-display max-w-4xl text-[clamp(2rem,5vw,3.75rem)]">{{ page!.h1 }}</h1>
+        <span v-else class="eyebrow">{{ market!.nativeName }}</span>
+        <h1 class="h-display max-w-4xl">{{ page!.h1 }}</h1>
         <MyIp
           v-if="page!.tool === 'my-ip'"
           :title="market!.ui.ipTitle" :country="market!.ui.ipCountry" :note="market!.ui.ipNote"
           :wait="market!.ui.ipWait" :fail="market!.ui.ipFail" :lang="market!.hreflang"
         />
         <p class="max-w-2xl text-xl leading-relaxed text-soft">{{ page!.lead }}</p>
-        <p class="native-plain font-term text-sm text-brand">{{ priceFrom }}</p>
+        <p class="native-plain font-mono text-lg font-semibold text-brand">{{ priceFrom }}</p>
       </div>
     </section>
     <section v-if="page!.sections.length" class="container-x flex flex-col gap-12 py-16">
@@ -73,12 +73,12 @@ useJsonLd(() => ({
         <div class="prose-site native-prose min-w-0 text-lg" v-html="s.html" />
       </div>
     </section>
-    <section v-if="page!.faqs.length" class="border-t-2 border-line bg-surface">
-      <div class="container-x py-16">
+    <section v-if="page!.faqs.length" class="ash">
+      <div class="container-x band">
         <FaqMan :faqs="page!.faqs" :section="market!.ui.faqTitle" />
       </div>
     </section>
-    <section v-if="related.length" class="border-t-2 border-line">
+    <section v-if="related.length">
       <nav class="container-x flex flex-col gap-7 py-16" :aria-label="market!.ui.more">
         <h2 class="h-section">{{ market!.ui.more }}</h2>
         <ul class="grid grid-cols-1 gap-x-10 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">

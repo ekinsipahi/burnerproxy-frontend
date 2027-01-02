@@ -25,8 +25,8 @@ const rows = computed(() => Array.from({ length: 6 }, (_, n) => {
     <div class="mb-4 flex flex-wrap gap-2" role="group" aria-label="How the visits are made">
       <button
         v-for="(m, i) in MODES" :key="m.tab" type="button" :aria-pressed="mode === i"
-        class="min-h-[44px] rounded-lg border-2 px-3.5 text-[13px] font-semibold tracking-[-0.03em] transition"
-        :class="mode === i ? 'border-term-amber bg-term-amber text-term-bg' : 'border-[#5C4E33] text-term-soft hover:border-term-amber'"
+        class="min-h-[44px] rounded-xl border-2 px-3.5 text-[15px] font-semibold transition"
+        :class="mode === i ? 'border-transparent bg-term-amber text-term-bg' : 'border-[#5F5045] text-term-soft hover:border-term-amber'"
         @click="mode = i"
       >{{ m.tab }}</button>
     </div>
@@ -38,8 +38,8 @@ const rows = computed(() => Array.from({ length: 6 }, (_, n) => {
       </li>
     </ol>
     <template #footer>
-      <span class="font-term text-[13px] text-term-soft">{{ MODES[mode]!.said }}</span>
-      <span class="font-term text-xs text-term-muted">a site’s log, sample</span>
+      <span class="font-term text-[15px] text-term-soft">{{ MODES[mode]!.said }}</span>
+      <span class="font-term text-[15px] text-term-muted">a site’s log, sample</span>
     </template>
   </TermWindow>
 </template>

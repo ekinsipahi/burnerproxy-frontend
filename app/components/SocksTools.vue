@@ -33,15 +33,15 @@ const SAID = { yes: 'as it is', package: 'one package', no: 'no' }
 <style scoped>
 .tools { border-top: 2px solid rgb(var(--c-line)); }
 .tool { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.4rem 1.25rem; align-items: baseline; padding: 1rem 0; border-bottom: 2px solid rgb(var(--c-line)); }
-.tool dt { font: 700 16px/1.4 "Martian Mono", ui-monospace, monospace; letter-spacing: -0.05em; }
-.tool small { font: 500 14px/1.4 Geist, sans-serif; letter-spacing: 0; color: rgb(var(--c-muted)); }
-.takes { padding: 2px 9px 3px; border: 2px solid currentColor; border-radius: 7px; font: 700 13px/1.4 "Martian Mono", ui-monospace, monospace; letter-spacing: -0.04em; white-space: nowrap; }
-.yes { border-color: #FFB000; background: #FFB000; color: #0E0C09; }
+.tool dt { font-size: 18px; font-weight: 600; }
+.tool small { font: 500 15px/1.4 var(--f-body); letter-spacing: 0; color: rgb(var(--c-muted)); }
+.takes { padding: 2px 9px 3px; border: 2px solid currentColor; border-radius: 7px; font: 700 15px/1.4 var(--f-mono); white-space: nowrap; }
+.yes { border-color: transparent; background: linear-gradient(170deg, #FFB235, #FF7A1F); color: #17120F; }
 .package { color: rgb(var(--c-brand)); }
 .no { color: rgb(var(--c-muted)); }
 .how { grid-column: 1 / -1; min-width: 0; font-size: 16.5px; color: rgb(var(--c-soft)); }
 /* so that an entry fits on one line of a phone */
-@media (max-width: 479px) { .how :deep(.code-chip) { font-size: 12px; } }
+@media (max-width: 479px) { .how :deep(.code-chip) { font-size: 15px; } }
 @media (min-width: 900px) {
   .tool { grid-template-columns: 15.5rem 8.5rem minmax(0, 1fr); }
   .takes { justify-self: start; }

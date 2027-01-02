@@ -51,32 +51,33 @@ useJsonLd(() => ({
 
 <template>
   <div>
-    <section class="scanlines">
+    <section class="firelight">
       <div class="container-x grid items-center gap-x-14 gap-y-10 py-14 md:py-20 lg:grid-cols-[1.1fr_0.9fr]">
         <div class="flex flex-col items-start gap-6">
-          <span class="eyebrow">~/retention.conf</span>
-          <h1 class="h-display text-[clamp(2rem,4.6vw,3.6rem)]">Proxy privacy: what we write down, <span class="glow-amber text-brand">and what we do not</span></h1>
+          <h1 class="h-display">Proxy privacy: what we write down, <span class="hot">and what we do not</span></h1>
           <p class="max-w-xl text-xl leading-relaxed text-soft">Ask for a no log proxy and most answers are two words long. Here is the whole list instead.</p>
         </div>
-        <TermWindow title="retention.conf">
-          <div class="term-dim"># kept</div>
-          <div v-for="r in KEPT" :key="r.key" class="grid grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)] gap-x-3"><span class="term-amber">{{ r.key }}</span><span>= {{ r.short }}</span></div>
-          <div class="term-dim mt-3"># not kept</div>
-          <div v-for="r in NOT_KEPT" :key="r.key" class="grid grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)] gap-x-3"><span class="term-amber">{{ r.key }}</span><span>= {{ r.short }}</span></div>
-        </TermWindow>
+        <CardHand>
+          <TermWindow title="retention.conf">
+            <div class="term-dim"># kept</div>
+            <div v-for="r in KEPT" :key="r.key" class="grid grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)] gap-x-3"><span class="term-amber">{{ r.key }}</span><span>= {{ r.short }}</span></div>
+            <div class="term-dim mt-3"># not kept</div>
+            <div v-for="r in NOT_KEPT" :key="r.key" class="grid grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)] gap-x-3"><span class="term-amber">{{ r.key }}</span><span>= {{ r.short }}</span></div>
+          </TermWindow>
+        </CardHand>
       </div>
     </section>
 
     <!-- Every record, one row each -->
-    <section class="container-x grid gap-12 py-14 md:py-16">
+    <section class="container-x grid gap-12 band">
       <div v-for="part in [{ h: 'What an account leaves with us', rows: KEPT, mark: 'kept' }, { h: 'What it does not', rows: NOT_KEPT, mark: 'not kept' }]" :key="part.h">
         <h2 class="h-section mb-6">{{ part.h }}</h2>
         <dl class="flex flex-col">
           <div v-for="r in part.rows" :key="r.key" class="grid gap-x-10 gap-y-2 border-t-2 border-line py-6 md:grid-cols-[14rem_7.5rem_minmax(0,1fr)]">
-            <dt class="font-term text-[17px] font-extrabold leading-snug tracking-[-0.05em]">{{ r.label }}</dt>
+            <dt class="text-xl font-bold leading-snug">{{ r.label }}</dt>
             <dd>
               <span
-                class="inline-block whitespace-nowrap rounded border-2 px-2.5 py-1 font-term text-xs font-bold"
+                class="inline-block whitespace-nowrap rounded border-2 px-2.5 py-1 font-term text-[15px] font-bold"
                 :class="part.mark === 'kept' ? 'border-line text-soft' : 'border-brand text-brand'"
               >{{ part.mark }}</span>
             </dd>
@@ -87,16 +88,16 @@ useJsonLd(() => ({
     </section>
 
     <!-- What the slogan can mean -->
-    <section class="border-y-2 border-line bg-surface">
-      <div class="container-x grid gap-9 py-16 md:py-20">
+    <section class="ash">
+      <div class="container-x grid gap-9 band">
         <div class="grid max-w-3xl gap-4">
           <h2 class="h-section">“Proxy, no logs”: what the words can mean</h2>
           <p class="text-lg text-soft">Two different promises hide behind them. Only one can be kept by a shop that sends a bill.</p>
         </div>
         <div class="grid gap-4 md:grid-cols-3">
-          <div v-for="w in words" :key="w.title" class="grid content-start gap-2 rounded-xl border-2 border-line bg-bg p-6">
-            <span class="font-term text-[13px] font-semibold text-brand">{{ w.k }}</span>
-            <h3 class="font-term text-lg font-bold leading-snug tracking-[-0.045em]">{{ w.title }}</h3>
+          <div v-for="w in words" :key="w.title" class="grid content-start gap-2 box">
+            <span class="font-term text-[15px] font-semibold text-brand">{{ w.k }}</span>
+            <h3 class="h-small">{{ w.title }}</h3>
             <p class="text-soft">{{ w.body }}</p>
           </div>
         </div>
@@ -104,7 +105,7 @@ useJsonLd(() => ({
     </section>
 
     <!-- The parts around the proxy -->
-    <section class="container-x grid items-start gap-x-14 gap-y-10 py-16 md:py-20 lg:grid-cols-[0.8fr_1.2fr]">
+    <section class="container-x grid items-start gap-x-14 gap-y-10 band lg:grid-cols-[0.8fr_1.2fr]">
       <div class="flex flex-col gap-3">
         <h2 class="h-section">The parts around the proxy</h2>
         <p class="text-soft">
@@ -114,9 +115,9 @@ useJsonLd(() => ({
       </div>
       <dl class="flex flex-col">
         <div v-for="a in around" :key="a.k" class="grid gap-x-6 gap-y-1 border-t-2 border-line py-5 first:border-t-0 first:pt-0 sm:grid-cols-[5.5rem_minmax(0,1fr)]">
-          <span class="font-term text-sm font-semibold text-brand" aria-hidden="true">{{ a.k }}</span>
+          <span class="font-term text-[15px] font-semibold text-brand" aria-hidden="true">{{ a.k }}</span>
           <div class="flex flex-col gap-1.5">
-            <dt class="text-xl font-semibold leading-snug">{{ a.title }}</dt>
+            <dt class="text-xl font-bold leading-snug">{{ a.title }}</dt>
             <dd class="text-soft">{{ a.body }}</dd>
           </div>
         </div>
@@ -124,23 +125,23 @@ useJsonLd(() => ({
     </section>
 
     <!-- The limits, said plainly -->
-    <section class="border-y-2 border-line bg-surface">
-      <div class="container-x flex flex-col gap-10 py-16 md:py-20">
+    <section class="ash">
+      <div class="container-x flex flex-col gap-10 band">
         <div class="grid max-w-3xl gap-4">
           <h2 class="h-section">What no proxy hides</h2>
           <p class="text-lg text-soft">The IP is what changes. Everything below stays as it was, proxy or not.</p>
         </div>
         <ul class="grid gap-x-14 gap-y-8 md:grid-cols-2">
           <li v-for="l in limits" :key="l.title" class="grid content-start gap-1.5">
-            <h3 class="text-xl font-semibold leading-snug">{{ l.title }}</h3>
+            <h3 class="h-small">{{ l.title }}</h3>
             <p class="text-soft">{{ l.body }}</p>
           </li>
         </ul>
-        <NuxtLink :to="localePath('/acceptable-use-policy')" class="self-start font-term text-sm text-brand underline underline-offset-4">Read the acceptable use policy</NuxtLink>
+        <NuxtLink :to="localePath('/acceptable-use-policy')" class="self-start font-term text-[15px] text-brand underline underline-offset-4">Read the acceptable use policy</NuxtLink>
       </div>
     </section>
 
-    <section class="container-x py-16 md:py-20">
+    <section class="container-x band">
       <FaqMan :faqs="faqs" section="Asked often" />
     </section>
 

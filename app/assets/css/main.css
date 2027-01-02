@@ -10,44 +10,90 @@
     min-width: 0;
   }
 
-  /* Light mode: these signal colours are made for a dark ground. On a pale one they take their deep tones, or nobody can read them. */
-  html:not(.dark) :is(.text-emerald-400, .text-emerald-500, .text-emerald-600, .text-green-400) { color: #047857; }
-  html:not(.dark) :is(.text-amber-400, .text-amber-500) { color: #92400e; }
-  html:not(.dark) .text-red-400 { color: #b91c1c; }
-  html:not(.dark) .text-rose-400 { color: #be123c; }
+  /* The signal colours follow the ground: bright on soot, deep on ash. */
+  body :is(.text-emerald-400, .text-emerald-500, .text-emerald-600, .text-green-400) { color: rgb(var(--c-ok)); }
+  body :is(.text-amber-400, .text-amber-500) { color: rgb(var(--c-warn)); }
+  body :is(.text-red-400, .text-red-600, .text-rose-400) { color: rgb(var(--c-no)); }
 
-  /* Light: paper. The amber is burnt down so links and labels keep their
-     contrast on a pale ground. Declared first: `.dark` below has the same
-     specificity and must win when the class is on <html>. */
   :root {
-    --c-bg: 250 248 243;
-    --c-surface: 255 255 255;
-    --c-surface-2: 244 240 232;
-    --c-fg: 28 24 16;
-    --c-muted: 104 95 80;
-    --c-soft: 72 64 50;
-    --c-line: 228 221 208;
-    --c-brand: 146 66 0;
-    --c-on-brand: 255 255 255;
-    --shadow-card: 0 1px 2px rgb(40 30 10 / 0.05), 0 1px 3px rgb(40 30 10 / 0.07);
-    --shadow-card-hover: 0 4px 10px rgb(40 30 10 / 0.07), 0 12px 32px rgb(40 30 10 / 0.11);
-    --shadow-term: 0 18px 44px rgb(40 30 10 / 0.16);
+    --f-head: "Burn Caps", "Grenze Gotisch", Georgia, serif;
+    --f-body: "Schibsted Grotesk", Geist, ui-sans-serif, system-ui, sans-serif;
+    --f-mono: "Sometype Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --fl: #FF6412;
+    --fl2: #FFB01F;
+    --fire: linear-gradient(180deg, #FFA62B, #FF6412 62%, #F04C05);
   }
 
-  /* Dark (the default): warm black, the amber of an old terminal. */
-  .dark {
-    --c-bg: 14 12 9;
-    --c-surface: 23 20 16;
-    --c-surface-2: 31 27 21;
-    --c-fg: 239 232 216;
-    --c-muted: 168 159 139;
-    --c-soft: 214 205 186;
-    --c-line: 51 44 32;
-    --c-brand: 255 176 0;
-    --c-on-brand: 14 12 9;
+  /* Ash: pale paper with ink on it. The panel in its light dress, and every
+     pale part of a public page. The flame is burnt down so that links and
+     labels can still be read. */
+  :root, .ash, .bone {
+    --c-bg: 236 234 230;
+    --c-surface: 250 249 247;
+    --c-surface-2: 224 221 216;
+    --c-fg: 23 18 15;
+    --c-muted: 88 78 70;
+    --c-soft: 58 48 41;
+    --c-line: 198 192 185;
+    --c-brand: 166 51 0;
+    --c-on-brand: 255 255 255;
+    --c-ok: 4 120 87;
+    --c-warn: 146 64 14;
+    --c-no: 176 28 20;
+    --shadow-card: 0 1px 2px rgb(40 24 12 / 0.06), 0 1px 3px rgb(40 24 12 / 0.08);
+    --shadow-card-hover: 0 4px 10px rgb(40 24 12 / 0.08), 0 14px 34px rgb(160 60 10 / 0.16);
+    --shadow-term: 0 22px 48px -18px rgb(40 20 8 / 0.5);
+  }
+
+  /* Soot: the ground of every public page, and the panel in its dark dress. */
+  .dark, .soot {
+    --c-bg: 20 16 13;
+    --c-surface: 30 24 20;
+    --c-surface-2: 40 32 27;
+    --c-fg: 241 239 235;
+    --c-muted: 167 159 151;
+    --c-soft: 220 213 204;
+    --c-line: 58 49 42;
+    --c-brand: 255 122 40;
+    --c-on-brand: 25 11 3;
+    --c-ok: 52 211 153;
+    --c-warn: 251 191 36;
+    --c-no: 255 140 116;
     --shadow-card: 0 1px 2px rgb(0 0 0 / 0.35);
-    --shadow-card-hover: 0 8px 24px rgb(0 0 0 / 0.5), 0 0 24px rgb(255 176 0 / 0.05);
-    --shadow-term: 0 30px 80px rgb(0 0 0 / 0.45);
+    --shadow-card-hover: 0 10px 28px rgb(0 0 0 / 0.5), 0 0 34px rgb(255 100 18 / 0.14);
+    --shadow-term: 0 30px 80px rgb(0 0 0 / 0.5);
+  }
+  /* The pale parts stand on soot pages, so they come after it. */
+  .ash, .ash.ash {
+    --c-bg: 217 215 211;
+    --c-surface: 241 239 235;
+    --c-surface-2: 198 195 190;
+    --c-fg: 23 18 15;
+    --c-muted: 78 68 61;
+    --c-soft: 52 43 37;
+    --c-line: 168 160 152;
+    --c-brand: 146 43 0;
+    --c-on-brand: 255 255 255;
+    --c-ok: 4 104 76;
+    --c-warn: 130 56 10;
+    --c-no: 166 24 16;
+    --shadow-card: 0 18px 34px -18px rgb(30 16 8 / 0.6);
+    --shadow-card-hover: 0 34px 60px -22px rgb(200 60 0 / 0.7), 0 -4px 50px -6px rgb(255 120 20 / 0.5);
+    --shadow-term: 0 22px 48px -18px rgb(40 20 8 / 0.6);
+  }
+  .bone, .bone.bone {
+    --c-bg: 241 239 235;
+    --c-surface: 255 255 255;
+    --c-surface-2: 224 221 216;
+    --c-fg: 23 18 15;
+    --c-muted: 88 78 70;
+    --c-soft: 58 48 41;
+    --c-line: 180 172 164;
+    --c-brand: 166 51 0;
+    --c-on-brand: 255 255 255;
+    --c-ok: 4 120 87;
+    --c-warn: 146 64 14;
+    --c-no: 176 28 20;
   }
 
   html {
@@ -58,17 +104,24 @@
   body {
     background-color: rgb(var(--c-bg));
     color: rgb(var(--c-fg));
+    font-variant-numeric: lining-nums;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     transition: background-color 0.2s ease, color 0.2s ease;
   }
 
   h1, h2, h3, h4 {
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
   }
+  p { text-wrap: pretty; }
+
+  /* Titles of the panel: Grenze has Latin letters only, the other scripts take the text face. */
+  :root { --f-title: var(--f-body); }
+  :root:is(:lang(en), :lang(de), :lang(fr), :lang(es), :lang(pt), :lang(it), :lang(nl), :lang(pl), :lang(cs), :lang(ro), :lang(sv), :lang(tr), :lang(id), :lang(ms)) { --f-title: var(--f-head); }
+  .panel-main h1 { font-family: var(--f-title); font-size: 2.25rem; line-height: 1.02; }
 
   ::selection {
-    background: rgb(255 176 0 / 0.3);
+    background: rgb(255 100 18 / 0.35);
   }
 
   :focus-visible {
@@ -79,57 +132,51 @@
 
 @layer components {
   .btn {
-    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-lg px-5 py-3 text-sm font-semibold tracking-tight transition duration-150;
+    @apply relative inline-flex items-center justify-center gap-2 px-5 py-3 text-base font-bold;
+    min-height: 46px;
+    border-radius: 12px;
+    line-height: 1.15;
+    text-decoration: none;
+    transition: box-shadow 0.3s ease, transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
   }
-  /* Primary: solid amber, dark text, in both themes. */
+  /* The one thing to press: a flame. */
   .btn-primary {
     @apply btn;
-    color: #0E0C09;
-    background-color: #FFB000;
-    box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+    color: #190B03;
+    background: var(--fire);
   }
-  .btn-primary:hover {
-    background-color: #FFC233;
-    transform: translateY(-1px);
-    box-shadow: 0 6px 20px rgb(255 176 0 / 0.25);
-  }
-  .btn-primary:active {
-    transform: translateY(0);
-  }
-  .btn-primary:disabled {
-    transform: none;
-    box-shadow: none;
-  }
+  .btn-primary:hover { box-shadow: 0 -2px 30px rgb(255 120 20 / 0.6), 0 -12px 50px rgb(255 70 0 / 0.3); }
+  .btn-primary:active { transform: translateY(2px); }
+  .btn-primary:disabled { transform: none; box-shadow: none; }
   .btn-ghost {
     @apply btn;
-    border: 1px solid rgb(var(--c-line));
+    border: 2px solid rgb(var(--c-line));
     color: rgb(var(--c-fg));
     background-color: rgb(var(--c-surface));
   }
-  .btn-ghost:hover {
-    background-color: rgb(var(--c-surface-2));
-    border-color: rgb(var(--c-brand) / 0.6);
-  }
+  .btn-ghost:hover { border-color: rgb(var(--c-brand)); }
+  .btn-ghost[aria-pressed="true"] { border-color: var(--fl2); color: var(--fl2); }
   .container-x {
-    @apply mx-auto w-full max-w-6xl px-5;
+    @apply mx-auto w-full max-w-[78rem] px-5 lg:px-8;
   }
   .card {
-    @apply rounded-xl p-5;
+    @apply p-5;
+    border-radius: 18px;
     border: 1px solid rgb(var(--c-line));
     background-color: rgb(var(--c-surface));
     box-shadow: var(--shadow-card);
     transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
   }
   .card-hover:hover {
-    border-color: rgb(var(--c-brand) / 0.5);
-    transform: translateY(-2px);
+    border-color: rgb(var(--c-brand) / 0.6);
+    transform: translateY(-3px);
     box-shadow: var(--shadow-card-hover);
   }
   .card-featured {
     position: relative;
-    border: 1px solid rgb(var(--c-brand));
+    border: 2px solid rgb(var(--c-brand));
     background-color: rgb(var(--c-surface));
-    box-shadow: 0 10px 40px -16px rgb(255 176 0 / 0.3);
+    box-shadow: 0 -10px 50px -20px rgb(255 100 18 / 0.6);
   }
   .glass {
     border: 1px solid rgb(255 255 255 / 0.12);
@@ -138,19 +185,20 @@
     -webkit-backdrop-filter: blur(14px);
   }
   .input {
-    @apply w-full rounded-lg px-3.5 py-2.5 text-sm outline-none transition;
-    border: 1px solid rgb(var(--c-line));
+    @apply w-full px-3.5 py-2.5 text-base outline-none transition;
+    border-radius: 11px;
+    border: 2px solid rgb(var(--c-line));
     background-color: rgb(var(--c-bg));
     color: rgb(var(--c-fg));
   }
   .input:focus {
     border-color: rgb(var(--c-brand));
-    box-shadow: 0 0 0 3px rgb(var(--c-brand) / 0.18);
+    box-shadow: 0 0 0 3px rgb(var(--c-brand) / 0.2);
   }
 
   /* Badges / chips */
   .badge {
-    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold;
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-semibold;
   }
   .badge-brand {
     @apply badge;
@@ -160,28 +208,27 @@
   }
   .badge-success {
     @apply badge;
-    color: #34d399;
-    border: 1px solid rgb(52 211 153 / 0.35);
-    background: rgb(52 211 153 / 0.10);
+    color: rgb(var(--c-ok));
+    border: 1px solid rgb(var(--c-ok) / 0.4);
+    background: rgb(var(--c-ok) / 0.1);
   }
   .badge-gold {
     @apply badge;
-    color: #f59e0b;
-    border: 1px solid rgb(245 158 11 / 0.4);
-    background: rgb(245 158 11 / 0.10);
+    color: rgb(var(--c-warn));
+    border: 1px solid rgb(var(--c-warn) / 0.4);
+    background: rgb(var(--c-warn) / 0.1);
   }
-  html:not(.dark) .badge-success { color: #047857; }
-  html:not(.dark) .badge-gold { color: #92400e; }
 
-  /* Headline accent (dashboard figures). */
-  .gradient-text {
-    background-image: linear-gradient(100deg, #FFC94D 10%, #FF7A1A 55%, #FFC94D 90%);
-    background-size: 200% auto;
+  /* Words that glow: the hot half of a headline, the big figures of the panel. */
+  .hot, .gradient-text {
+    background-image: linear-gradient(100deg, #FFD36B, #FF8A1E 38%, #FF4A08 72%, #FF9A2A);
+    background-size: 220% 100%;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    animation: gradient-x 6s linear infinite;
+    animation: heat 5s ease-in-out infinite alternate;
   }
+  html:not(.dark) .panel-main .gradient-text { background-image: linear-gradient(100deg, #A63300, #D8430A 50%, #A63300); }
 
   /* Checkmark feature list */
   .tick-list li {
@@ -197,7 +244,7 @@
     flex-shrink: 0;
     font-weight: 700;
     font-size: 0.8rem;
-    color: #34d399;
+    color: rgb(var(--c-ok));
   }
 
   /* Legal and long-form pages */
@@ -209,8 +256,8 @@
   .article-body > p:first-of-type { font-size: 1.12rem; line-height: 1.7; color: rgb(var(--c-fg)); }
   .article-body p { margin: 1.2rem 0; color: rgb(var(--c-muted)); }
   .article-body h2 {
-    margin: 2.75rem 0 1rem; font-family: "Martian Mono", ui-monospace, monospace; font-size: 1.25rem; font-weight: 800;
-    letter-spacing: -0.05em; color: rgb(var(--c-fg)); scroll-margin-top: 5rem;
+    margin: 2.75rem 0 1rem; font-family: var(--f-head); font-size: 2rem; font-weight: 700; line-height: 1;
+    letter-spacing: 0; color: rgb(var(--c-fg)); scroll-margin-top: 7rem;
   }
   .article-body h3 { margin: 2rem 0 0.6rem; font-size: 1.12rem; font-weight: 700; color: rgb(var(--c-fg)); }
   .article-body ul, .article-body ol { margin: 1.2rem 0; padding-left: 1.4rem; color: rgb(var(--c-muted)); }
@@ -227,146 +274,201 @@
     border-left: 3px solid rgb(var(--c-brand)); color: rgb(var(--c-fg)); font-style: italic;
   }
   .article-body code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em;
+    font-family: var(--f-mono); font-size: 0.88em;
     background: rgb(var(--c-surface-2)); padding: 0.15em 0.4em;
     border-radius: 0.35rem; color: rgb(var(--c-fg));
   }
   .article-body pre {
     margin: 1.6rem 0; padding: 1.1rem 1.25rem; overflow-x: auto;
     background: rgb(var(--c-surface-2)); border: 1px solid rgb(var(--c-line)); border-radius: 0.6rem;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9rem;
+    font-family: var(--f-mono); font-size: 0.9rem;
     line-height: 1.6; color: rgb(var(--c-fg));
   }
   .article-body pre code { background: none; padding: 0; font-size: inherit; }
   .article-body hr { margin: 2.75rem 0; border: 0; border-top: 1px solid rgb(var(--c-line)); }
 
-  /* ---- Public site (terminal look) ---- */
-  /* Small label above a heading: // like a code comment. */
+  /* ---- Public site: burning cards ---- */
+  /* Small label above a heading. */
   .eyebrow {
-    font-family: "Martian Mono", ui-monospace, monospace;
-    font-size: 0.875rem;
+    font-family: var(--f-mono);
+    font-size: 1rem;
     font-weight: 600;
     line-height: 1.5;
     color: rgb(var(--c-brand));
   }
-  /* A boxed part of the screen with its name set into the top border, the way
-     a terminal multiplexer labels its panes. */
-  .pane {
-    position: relative;
-    border: 2px solid rgb(var(--c-line));
-    border-radius: 0.5rem;
-    background-color: rgb(var(--c-bg));
-  }
-  .pane-label {
-    position: absolute;
-    top: -0.7rem;
-    left: 1rem;
-    padding: 0 0.5rem;
-    background-color: inherit;
-    font-family: "Martian Mono", ui-monospace, monospace;
-    font-size: 0.75rem;
-    color: rgb(var(--c-muted));
-  }
   /* A full-width part of a public page: room above and below that grows with the screen. */
-  .band { padding-block: clamp(3.5rem, 7vw, 6.25rem); }
-  /* The loud band: amber in both themes. What sits on it is ink. */
-  .band-amber {
-    background-color: #FFB000;
-    color: #0E0C09;
+  .band { padding-block: clamp(3.25rem, 6.2vw, 5.75rem); }
+
+  /* The pale part of a page. Its two edges are burnt: the paper with its char is
+     part of the ground, the embers lie over it and only change how strongly they
+     glow. Both pictures repeat without a seam; --x moves them along, so that no
+     two edges of a page look the same. */
+  .ash {
+    --e: clamp(104px, 10.5vw, 150px);
+    --w: calc(var(--e) * 12.8);
+    position: relative;
+    padding-block: calc(var(--e) * 0.86);
+    color: rgb(var(--c-fg));
+    background:
+      url(/fire/edge-top.webp) var(--x, 0px) 0 / var(--w) var(--e) repeat-x,
+      url(/fire/edge-foot.webp) var(--y, -520px) 100% / var(--w) var(--e) repeat-x,
+      linear-gradient(rgb(var(--c-bg)), rgb(var(--c-bg))) 0 calc(var(--e) - 1px) / 100% calc(100% - 2 * var(--e) + 2px) no-repeat;
   }
-  .band-amber :focus-visible { outline-color: #0E0C09; }
-  .band-amber a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
-  /* Faint scan lines behind the first screen and the closing prompt. */
-  .scanlines {
-    background-image: repeating-linear-gradient(0deg, rgb(255 176 0 / 0.03) 0px, rgb(255 176 0 / 0.03) 1px, transparent 1px, transparent 4px);
+  .ash::before, .ash::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--e);
+    background: url(/fire/ember.webp) var(--x, 0px) 0 / var(--w) var(--e) repeat-x;
+    pointer-events: none;
+    animation: ember 5.5s ease-in-out infinite alternate;
   }
-  .glow-amber { text-shadow: 0 0 26px rgb(255 176 0 / 0.38); }
-  /* Display headings: the mono face, set tight. */
+  .ash::after {
+    top: auto;
+    bottom: 0;
+    background-position-x: var(--y, -520px);
+    transform: scaleY(-1);
+    animation-delay: -2.6s;
+  }
+  .ash > * { position: relative; z-index: 1; }
+  .ash .band, .ash.band { padding-block: clamp(0.5rem, 1.6vw, 1.5rem); }
+  /* Two pale parts in a row are one piece of paper. */
+  .ash-on { padding-top: 0; background-position: 0 -999px, var(--y, -520px) 100%, 0 0; background-size: 0 0, var(--w) var(--e), 100% calc(100% - var(--e) + 1px); }
+  .ash-on::before { display: none; }
+  .ash-off { padding-bottom: 0; background-position: var(--x, 0px) 0, 0 -999px, 0 calc(var(--e) - 1px); background-size: var(--w) var(--e), 0 0, 100% calc(100% - var(--e) + 1px); }
+  .ash-off::after { display: none; }
+  .ash-on.ash-off { background: rgb(var(--c-bg)); }
+
+  section:nth-of-type(3n).ash, .ash.ash-b { --x: -610px; --y: -1310px; }
+  section:nth-of-type(3n + 1).ash, .ash.ash-c { --x: -1180px; --y: -240px; }
+
+  /* Light of a fire behind the first screen: gone before the part ends. The closing prompt stands over the
+     fire, there it comes up from below. Cards may hang over the sides of the screen, the page does not get wider. */
+  .firelight {
+    overflow-x: clip;
+    background:
+      radial-gradient(56% 64% at 76% 46%, rgb(255 98 18 / 0.15), transparent 72%),
+      radial-gradient(74% 66% at 72% 50%, rgb(120 40 8 / 0.36), transparent 74%);
+  }
+  .firelight-low {
+    background:
+      radial-gradient(58% 78% at 76% 66%, rgb(255 98 18 / 0.16), transparent 70%),
+      radial-gradient(90% 60% at 70% 112%, rgb(120 40 8 / 0.42), transparent 70%);
+  }
+  .glow-fire { text-shadow: 0 0 30px rgb(255 100 18 / 0.5); }
+  /* Headings: blackletter with plain capitals. */
   .h-display {
-    font-family: "Martian Mono", ui-monospace, monospace;
-    font-weight: 800;
-    line-height: 1.08;
-    letter-spacing: -0.06em;
+    font-family: var(--f-head);
+    font-weight: 700;
+    font-size: clamp(2.6rem, 4.6vw, 4.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.005em;
     text-wrap: balance;
   }
   .h-section {
-    font-family: "Martian Mono", ui-monospace, monospace;
-    font-weight: 800;
-    font-size: clamp(1.75rem, 3.1vw, 2.625rem);
-    line-height: 1.14;
-    letter-spacing: -0.06em;
+    font-family: var(--f-head);
+    font-weight: 700;
+    font-size: clamp(2.2rem, 3.8vw, 3.6rem);
+    line-height: 0.98;
+    letter-spacing: -0.005em;
     text-wrap: balance;
   }
-  /* Tiny uppercase field label (POOL, COUNTRIES…). */
+  .h-small {
+    margin-bottom: 0.4rem;
+    font-family: var(--f-body);
+    font-weight: 700;
+    font-size: 1.25rem;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  /* Small field label (Pool, Countries…). */
   .label {
-    font-family: "Martian Mono", ui-monospace, monospace;
-    font-size: 0.6875rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-family: var(--f-mono);
+    font-size: 0.9375rem;
+    font-weight: 500;
     color: rgb(var(--c-muted));
   }
-  /* Mono call-to-action, as on the first screen. */
-  .btn-term {
-    @apply btn-primary;
-    font-family: "Martian Mono", ui-monospace, monospace;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-  }
+  .btn-term { @apply btn-primary; }
   .btn-term-ghost {
     @apply btn;
-    font-family: "Martian Mono", ui-monospace, monospace;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    border: 1px solid rgb(var(--c-brand) / 0.45);
+    border: 2px solid rgb(var(--c-line));
     color: rgb(var(--c-fg));
     background: transparent;
   }
-  .btn-term-ghost:hover {
-    border-color: rgb(var(--c-brand));
-    color: rgb(var(--c-brand));
-  }
+  .btn-term-ghost:hover { border-color: rgb(var(--c-brand)); color: rgb(var(--c-brand)); }
   /* A panel on the page: one line of border, no shadow. */
   .panel {
     border: 1px solid rgb(var(--c-line));
     background-color: rgb(var(--c-surface));
-    border-radius: 0.75rem;
+    border-radius: 18px;
   }
-  /* The terminal window. Fixed colours: it stays dark on paper too. */
+  /* A smaller card with a few lines on it. */
+  .box {
+    border-radius: 18px;
+    padding: 1.5rem;
+    background: rgb(var(--c-surface));
+    box-shadow: inset 0 0 0 1px rgb(var(--c-line) / 0.9);
+  }
+  .ash .box { box-shadow: 0 1px 0 #fff inset, 0 16px 30px -18px rgb(30 16 8 / 0.65); }
+  .box-live { transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 0.25s ease; }
+  .box-live:hover { transform: translateY(-5px); box-shadow: 0 -2px 36px -4px rgb(255 110 20 / 0.6), 0 24px 40px -20px rgb(20 10 4 / 0.9); }
+  /* A playing card lying on the page. */
+  .pcard {
+    position: relative;
+    border-radius: 20px;
+    background: #F1EFEB;
+    color: #17120F;
+    box-shadow: 0 1px 0 #fff inset, 0 20px 36px -18px rgb(20 10 4 / 0.75);
+    transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 0.35s ease;
+  }
+  .pcard-fire { background: linear-gradient(170deg, #FFB235, #FF6D14 48%, #E8420B); }
+  .pcard-soot { background: #1B1512; color: #F1EFEB; box-shadow: 0 1px 0 rgb(255 255 255 / 0.1) inset, 0 20px 36px -18px rgb(20 10 4 / 0.9); }
+  a.pcard:hover, .pcard-live:hover {
+    transform: translateY(-14px) rotate(0deg);
+    z-index: 2;
+    box-shadow: 0 34px 60px -22px rgb(200 60 0 / 0.75), 0 -4px 50px -6px rgb(255 120 20 / 0.55);
+  }
+  /* The window of code and logs. Fixed colours: it stays black on ash too. */
   .term {
     overflow: hidden;
-    border: 1px solid #332C20;
-    border-radius: 0.875rem;
-    background-color: #171410;
-    color: #EFE8D8;
-    font-family: "Martian Mono", ui-monospace, monospace;
+    border: 1px solid #3A312A;
+    border-radius: 18px;
+    background-color: #0D0A08;
+    color: #F1EFEB;
+    font-family: var(--f-mono);
     box-shadow: var(--shadow-term);
   }
   .term-bar {
     display: flex;
     align-items: center;
-    gap: 0.875rem;
-    padding: 0.75rem 1rem;
-    border-bottom: 1px solid #332C20;
-    font-size: 0.75rem;
-    color: #A89F8B;
+    gap: 0.75rem;
+    min-height: 48px;
+    padding: 0.625rem 1.125rem;
+    border-bottom: 1px solid #3A312A;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: #A79F97;
   }
-  .term-dots { display: flex; gap: 7px; }
-  .term-dots > span { width: 11px; height: 11px; border-radius: 9999px; background: #4A4031; }
+  /* an ember where other windows have three buttons */
+  .term-bar::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(#FFE3A0, #FF8A1E 45%, #E8420B 75%); box-shadow: 0 0 12px 2px rgb(255 100 18 / 0.75); }
   .term-body {
     padding: 1.25rem;
-    font-size: 0.84rem;
-    line-height: 1.75;
+    font-size: 1rem;
+    line-height: 1.65;
     overflow-wrap: anywhere;
   }
-  .term-amber { color: #FFB000; }
-  .term-dim { color: #A89F8B; }
+  .term-amber { color: #FFB01F; }
+  .term-dim { color: #A79F97; }
   /* key / value rows, as in a config file */
   .kv {
     display: grid;
     grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr);
     gap: 0.5rem 1rem;
-    font-family: "Martian Mono", ui-monospace, monospace;
-    font-size: 0.8125rem;
+    font-family: var(--f-mono);
+    font-size: 1rem;
     line-height: 1.6;
   }
   .kv > dt { color: rgb(var(--c-muted)); }
@@ -376,9 +478,10 @@
   .kv > dd { margin: 0; }
   /* inline code on the public pages */
   .code-chip {
-    font-family: "Martian Mono", ui-monospace, monospace;
-    font-size: 0.8em;
-    padding: 0.15em 0.45em;
+    font-family: var(--f-mono);
+    font-size: 0.92em;
+    font-weight: 500;
+    padding: 0.1em 0.4em;
     border: 1px solid rgb(var(--c-line));
     border-radius: 0.375rem;
     background: rgb(var(--c-surface-2));
@@ -401,13 +504,13 @@
 
   /* The text of a guide: sections with an id, code blocks between paragraphs. */
   .guide { min-width: 0; font-size: 1.0625rem; line-height: 1.7; color: rgb(var(--c-soft)); }
-  .guide > section { scroll-margin-top: 6.5rem; }
+  .guide > section { scroll-margin-top: 7rem; }
   .guide > section + section { margin-top: 3.75rem; }
   .guide h2 {
-    margin-bottom: 1rem; font: 800 clamp(1.35rem, 2.3vw, 1.75rem)/1.25 "Martian Mono", ui-monospace, monospace;
-    letter-spacing: -0.06em; color: rgb(var(--c-fg)); text-wrap: balance;
+    margin-bottom: 1rem; font: 700 clamp(1.9rem, 3vw, 2.6rem)/1 var(--f-head);
+    letter-spacing: 0; color: rgb(var(--c-fg)); text-wrap: balance;
   }
-  .guide h3 { margin: 1.9rem 0 0.5rem; font: 700 1.0625rem/1.4 "Martian Mono", ui-monospace, monospace; letter-spacing: -0.045em; color: rgb(var(--c-fg)); }
+  .guide h3 { margin: 1.9rem 0 0.5rem; font: 700 1.25rem/1.3 var(--f-body); letter-spacing: -0.01em; color: rgb(var(--c-fg)); }
   .guide p, .guide ul { max-width: 68ch; margin: 1rem 0; }
   .guide ul { display: grid; gap: 0.55rem; padding-left: 1.2rem; list-style: square; }
   .guide li::marker { color: rgb(var(--c-brand)); }
@@ -434,20 +537,19 @@
     line-height: 1.6;
   }
   .native-prose pre code { border: 0; padding: 0; background: none; font-size: inherit; overflow-wrap: normal; }
-  /* Languages the display face cannot set (Martian Mono has Latin and
-     Cyrillic only): Vietnamese, Japanese, Korean, Chinese, Thai, Hindi.
+  /* Languages the display face cannot set (Grenze has Latin only): Vietnamese, Japanese, Korean, Chinese, Thai, Hindi.
      Headings, labels and buttons use the text face, then the system font of
      the script, with room for stacked marks and without the tight tracking. */
-  .native-sys { --native-font: Geist, ui-sans-serif, system-ui, sans-serif; font-family: var(--native-font); }
+  .native-sys { --native-font: var(--f-body); font-family: var(--native-font); }
   /* The system font of each script, by name. With a bare `system-ui` a
      browser may take kana from one family and kanji from another, in
      different weights; a named list keeps one family per script. */
-  .native-sys:lang(ja) { --native-font: Geist, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", "Noto Sans CJK JP", sans-serif; }
-  .native-sys:lang(ko) { --native-font: Geist, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", sans-serif; }
-  .native-sys:lang(zh-Hans) { --native-font: Geist, "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", sans-serif; }
-  .native-sys:lang(zh-Hant) { --native-font: Geist, "PingFang TC", "Microsoft JhengHei UI", "Microsoft JhengHei", "Noto Sans TC", "Noto Sans CJK TC", sans-serif; }
-  .native-sys:lang(th) { --native-font: Geist, "Leelawadee UI", Thonburi, "Noto Sans Thai", sans-serif; }
-  .native-sys:lang(hi) { --native-font: Geist, "Nirmala UI", "Kohinoor Devanagari", "Noto Sans Devanagari", sans-serif; }
+  .native-sys:lang(ja) { --native-font: "Schibsted Grotesk", Geist, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", "Noto Sans CJK JP", sans-serif; }
+  .native-sys:lang(ko) { --native-font: "Schibsted Grotesk", Geist, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", sans-serif; }
+  .native-sys:lang(zh-Hans) { --native-font: "Schibsted Grotesk", Geist, "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", sans-serif; }
+  .native-sys:lang(zh-Hant) { --native-font: "Schibsted Grotesk", Geist, "PingFang TC", "Microsoft JhengHei UI", "Microsoft JhengHei", "Noto Sans TC", "Noto Sans CJK TC", sans-serif; }
+  .native-sys:lang(th) { --native-font: "Schibsted Grotesk", Geist, "Leelawadee UI", Thonburi, "Noto Sans Thai", sans-serif; }
+  .native-sys:lang(hi) { --native-font: "Schibsted Grotesk", Geist, "Nirmala UI", "Kohinoor Devanagari", "Noto Sans Devanagari", sans-serif; }
   .native-sys .h-display,
   .native-sys .h-section,
   .native-sys .eyebrow,
@@ -486,18 +588,27 @@
   @media (prefers-reduced-motion: reduce) {
     html.reveal-on .reveal,
     html.reveal-on .reveal.reveal-in { opacity: 1; transform: none; transition: none; }
-    .gradient-text, .cursor-blink { animation: none; }
+    .hot, .gradient-text, .cursor-blink, .ash::before, .ash::after { animation: none; }
   }
 
-  /* Page transition — kept short so navigation feels instant. */
+  /* Sign-in and sign-up are two faces of one card: going from one to the other turns it. */
+  .turn-enter-active, .turn-leave-active { transition: transform 0.26s ease-in, opacity 0.26s ease-in; transform-origin: 50% 40%; }
+  .turn-enter-active { transition-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1); }
+  .turn-enter-from { transform: perspective(1600px) rotateY(-90deg); }
+  .turn-leave-to { transform: perspective(1600px) rotateY(90deg); }
+  /* Page transition, kept short so navigation feels instant. */
   .page-enter-active, .page-leave-active { transition: opacity 0.13s ease, transform 0.13s ease; }
   .page-enter-from { opacity: 0; transform: translateY(5px); }
   .page-leave-to { opacity: 0; transform: translateY(-5px); }
 }
 
-@keyframes gradient-x {
-  0% { background-position: 0% center; }
-  100% { background-position: -200% center; }
+@keyframes heat {
+  to { background-position: 100% 0; }
+}
+@keyframes ember {
+  0% { opacity: 1; }
+  60% { opacity: 0.72; }
+  100% { opacity: 0.38; }
 }
 @keyframes shimmer {
   0% { background-position: 200% 0; }

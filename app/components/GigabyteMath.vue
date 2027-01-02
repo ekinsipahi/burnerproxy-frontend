@@ -22,7 +22,7 @@ const cost = (rate: number) => {
 </script>
 
 <template>
-  <div class="grid gap-5 rounded-2xl border-2 border-line bg-surface p-5 sm:p-7">
+  <div class="box grid gap-5 sm:!p-8">
     <div class="grid gap-4 sm:grid-cols-2">
       <label class="grid gap-1.5 text-[15px] text-soft" for="math-pages">Pages you want to load
         <input id="math-pages" v-model.number="pages" type="number" inputmode="numeric" min="0" step="1000" class="math-input">
@@ -32,9 +32,9 @@ const cost = (rate: number) => {
       </label>
     </div>
     <output for="math-pages math-size" class="grid gap-4 border-t-2 border-line pt-5">
-      <span class="font-term text-[clamp(1.9rem,4vw,2.9rem)] font-extrabold leading-none tracking-[-0.07em] text-brand">{{ shown }} GB</span>
+      <span class="font-head text-[clamp(3rem,6vw,4.5rem)] font-extrabold leading-[0.85] text-brand">{{ shown }} GB</span>
       <span class="grid gap-2">
-        <span v-for="p in POOLS" :key="p.slug" class="leader font-term text-sm">
+        <span v-for="p in POOLS" :key="p.slug" class="leader font-term text-[15px]">
           <span>{{ p.name }}</span><i aria-hidden="true" /><span class="font-semibold">from {{ cost(floor(p.slug)) }}</span>
         </span>
       </span>
@@ -45,7 +45,7 @@ const cost = (rate: number) => {
 <style scoped>
 .math-input {
   width: 100%; min-height: 50px; padding: 0 14px; border: 2px solid rgb(var(--c-line)); border-radius: 10px; background: rgb(var(--c-bg)); color: rgb(var(--c-fg));
-  font: 700 18px/1 "Martian Mono", ui-monospace, monospace; letter-spacing: -0.04em;
+  font: 700 18px/1 var(--f-mono);
 }
 .math-input:focus { border-color: rgb(var(--c-brand)); outline: none; }
 </style>

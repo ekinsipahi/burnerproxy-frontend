@@ -7,7 +7,7 @@
  * The backend counts sign-ins, payments and mistakes per visitor. It would see
  * this server's address for everybody, so the visitor's own goes along
  * (X-Visitor-IP). It believes that only together with the key both sides hold
- * (RELAY_KEY here, SHOP_RELAY_KEY there); without the key nothing is sent.
+ * (RELAY_KEY); without the key nothing is sent.
  */
 import { cleanAddress } from '../../app/data/address'
 import { visitorOf } from '../utils/visitor'

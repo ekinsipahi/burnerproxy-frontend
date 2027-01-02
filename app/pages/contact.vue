@@ -31,11 +31,10 @@ const guides = [
 
 <template>
   <div>
-    <section class="scanlines">
+    <section class="firelight">
       <div class="container-x grid items-center gap-x-14 gap-y-10 py-14 md:py-20 lg:grid-cols-[1.1fr_0.9fr]">
         <div class="flex flex-col items-start gap-6">
-          <span class="eyebrow">~/support</span>
-          <h1 class="h-display text-[clamp(2rem,4.6vw,3.6rem)]">Contact: open a ticket, <span class="glow-amber text-brand">a person reads it</span></h1>
+          <h1 class="h-display">Contact: open a ticket, <span class="hot">a person reads it</span></h1>
           <p class="max-w-xl text-xl leading-relaxed text-soft">
             Tickets live in your dashboard. The whole conversation stays in one thread, so you never have to explain it twice.
           </p>
@@ -48,21 +47,23 @@ const guides = [
             <a :href="`mailto:${supportEmail}`" class="text-brand underline underline-offset-2">{{ supportEmail }}</a>.
           </p>
         </div>
-        <TermWindow title="a ticket that needs one answer">
-          <dl class="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-x-4 gap-y-1.5">
-            <dt class="term-amber">line</dt><dd>residential, “price check”</dd>
-            <dt class="term-amber">country</dt><dd>Germany, sticky 30 min</dd>
-            <dt class="term-amber">tool</dt><dd>curl 8.5 on Ubuntu</dd>
-            <dt class="term-amber">error</dt><dd>curl: (56) CONNECT tunnel failed, response 407</dd>
-            <dt class="term-amber">since</dt><dd>today, 14:10 UTC</dd>
-          </dl>
-          <div class="term-dim mt-3"># no passwords, no card numbers</div>
-        </TermWindow>
+        <CardHand>
+          <TermWindow title="a ticket that needs one answer">
+            <dl class="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-x-4 gap-y-1.5">
+              <dt class="term-amber">line</dt><dd>residential, “price check”</dd>
+              <dt class="term-amber">country</dt><dd>Germany, sticky 30 min</dd>
+              <dt class="term-amber">tool</dt><dd>curl 8.5 on Ubuntu</dd>
+              <dt class="term-amber">error</dt><dd>curl: (56) CONNECT tunnel failed, response 407</dd>
+              <dt class="term-amber">since</dt><dd>today, 14:10 UTC</dd>
+            </dl>
+            <div class="term-dim mt-3"># no passwords, no card numbers</div>
+          </TermWindow>
+        </CardHand>
       </div>
     </section>
 
-    <section class="border-y-2 border-line bg-surface">
-      <div class="container-x grid items-start gap-x-14 gap-y-10 py-16 md:py-20 lg:grid-cols-[0.8fr_1.2fr]">
+    <section class="ash">
+      <div class="container-x grid items-start gap-x-14 gap-y-10 band lg:grid-cols-[0.8fr_1.2fr]">
         <div class="flex flex-col gap-3">
           <h2 class="h-section">What to write, so that one answer is enough</h2>
           <p class="text-soft">
@@ -72,9 +73,9 @@ const guides = [
         </div>
         <dl class="flex flex-col">
           <div v-for="i in include" :key="i.k" class="grid gap-x-6 gap-y-1 border-t-2 border-line py-5 first:border-t-0 first:pt-0 sm:grid-cols-[5.5rem_minmax(0,1fr)]">
-            <span class="font-term text-sm font-semibold text-brand" aria-hidden="true">{{ i.k }}</span>
+            <span class="font-term text-[15px] font-semibold text-brand" aria-hidden="true">{{ i.k }}</span>
             <div class="flex flex-col gap-1.5">
-              <dt class="text-xl font-semibold leading-snug">{{ i.t }}</dt>
+              <dt class="text-xl font-bold leading-snug">{{ i.t }}</dt>
               <dd class="text-soft">{{ i.d }}</dd>
             </div>
           </div>
@@ -82,11 +83,11 @@ const guides = [
       </div>
     </section>
 
-    <section class="container-x grid gap-8 py-16 md:py-20">
+    <section class="container-x grid gap-8 band">
       <h2 class="h-section">Maybe it is one of these three</h2>
       <div class="grid gap-4 md:grid-cols-3">
-        <NuxtLink v-for="g in guides" :key="g.to" :to="localePath(g.to)" class="grid content-start gap-1 rounded-xl border-2 border-line p-5 transition hover:border-brand">
-          <span class="font-term text-[17px] font-extrabold tracking-[-0.05em] text-brand">{{ g.label }}</span>
+        <NuxtLink v-for="g in guides" :key="g.to" :to="localePath(g.to)" class="grid content-start gap-1 box box-live">
+          <span class="font-term text-[17px] font-extrabold text-brand">{{ g.label }}</span>
           <span class="text-soft">{{ g.line }}</span>
         </NuxtLink>
       </div>

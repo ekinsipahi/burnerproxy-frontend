@@ -2,7 +2,7 @@
 /**
  * Servers first, home lines for the pages that refused them: what a gigabyte costs on
  * average, by the share of pages that refuse. At the lowest rate of both pools. Stands
- * on the amber band.
+ * on ash.
  */
 import { usd } from '~/data/site'
 
@@ -29,14 +29,14 @@ const ROWS = ([['No page', 0], ['1 page in 10', 0.1], ['1 page in 4', 0.25], ['E
 </template>
 
 <style scoped>
-.bill { width: 100%; border-collapse: collapse; font-family: "Martian Mono", ui-monospace, monospace; letter-spacing: -0.04em; color: #0E0C09; }
-.bill th, .bill td { padding: 11px 0; border-top: 2px solid rgb(14 12 9 / 0.22); text-align: left; font-size: 15px; font-weight: 600; }
-.bill thead th { padding: 0 0 10px; border-top: 0; font-size: 12.5px; font-weight: 500; }
+.bill { width: 100%; border-collapse: collapse; font-family: var(--f-mono); color: #17120F; }
+.bill th, .bill td { padding: 11px 0; border-top: 2px solid rgb(23 18 15 / 0.22); text-align: left; font-size: 16px; font-weight: 600; }
+.bill thead th { padding: 0 0 10px; border-top: 0; font-size: 15px; font-weight: 500; }
 .bill th:last-child, .bill .sum { text-align: right; }
-.bill .sum { font-size: clamp(18px, 2.2vw, 23px); font-weight: 800; letter-spacing: -0.06em; }
+.bill .sum { font-size: clamp(18px, 2.2vw, 23px); font-weight: 800; }
 .mid { display: none; }
 .bar { display: flex; width: 100%; height: 22px; }
-.bar i { display: block; background: #0E0C09; }
-.bar b { display: block; background: repeating-linear-gradient(90deg, #0E0C09 0 5px, transparent 5px 9px); }
+.bar i { display: block; background: #17120F; }
+.bar b { display: block; background: linear-gradient(180deg, #FFA62B, #F04C05); }
 @media (min-width: 720px) { .bill .mid { display: table-cell; width: 54%; padding-inline: 24px; } }
 </style>

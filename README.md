@@ -3,11 +3,8 @@
 Public site and customer dashboard for BurnerProxy: rotating residential, mobile
 and datacenter proxies for people who point scripts, bots and browsers at a
 proxy. Paid per GB from a prepaid wallet. The public pages, the look and the copy
-are this shop's own; dashboard and reseller panel are shared code. It talks to a
-backend that serves several shops. It runs as a Node server on Render, which
-releases every push to `main`.
-
-What has to be done on the day the domain exists is in [LAUNCH.md](LAUNCH.md).
+are this shop's own. It runs as a Node server on Render, which releases every
+push to `main`.
 
 ## Run
 
@@ -44,9 +41,9 @@ to `.env`; every name is explained there.
 | Sign-in ids, asked for by the browser instead of printed into every page | `server/api/signin.get.ts` |
 | How Render builds and starts the shop, how Netlify does; the Node version | `render.yaml`, `netlify.toml`, `.node-version` |
 | One kept copy per public page, Render's own name closed to Google, patient connections | `nuxt.config.ts`, `server/plugins/own-server.ts` |
-| Crawler visits, reported to the admin that collects them | `server/utils/crawl-log.ts`, `server/plugins/crawl-log.ts` |
+| Crawler visits, reported to `CRAWL_REPORT_URL` | `server/utils/crawl-log.ts`, `server/plugins/crawl-log.ts` |
 | Colours, type, classes of the public site | `app/assets/css/main.css`, `tailwind.config.js` |
-| Dashboard and reseller panel (shared code, 27 languages) | `app/pages/dashboard/`, `app/pages/reseller/`, `i18n/locales/` |
+| Dashboard and reseller panel (27 languages) | `app/pages/dashboard/`, `app/pages/reseller/`, `i18n/locales/` |
 
 ## Rules for copy
 

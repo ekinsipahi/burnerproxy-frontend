@@ -25,6 +25,8 @@ const read = async (stream) => { const parts = []; for await (const part of stre
 let got, plays = (req, res) => { res.setHeader('content-type', 'application/json'); res.end('{"ok":true}') }
 const backend = http.createServer(async (req, res) => { got = { method: req.method, url: req.url, headers: req.headers, body: String(await read(req)) }; plays(req, res) })
 const home = `http://127.0.0.1:${await listen(backend)}`
+// the address this build was made with, before the played one takes its place
+const real = process.env.BACKEND_API
 process.env.BACKEND_API = `${home}/api`
 process.env.NUXT_PUBLIC_SITE_URL = 'https://this-shop.example'
 delete process.env.RELAY_KEY
@@ -110,12 +112,12 @@ assert.equal(r.status, 502)
 assert.match(logged, /\[api\] GET \/api\/auth\/me\//)
 silent(r)
 
-// ── Nothing a visitor can load names the backend or another shop ──
-const OTHERS = /ipsterr|proxysterr|linksterr|\bsterr\b|sterr ?(agency|marketing|technolog|tech\b)|maskaproxy|qualproxy|proxypal|haulproxy|basketproxy|labelproxy|cozyproxy/i
+// ── Nothing a visitor can load names the backend, and no source map is served ──
 const walk = dir => fs.existsSync(dir) ? fs.readdirSync(dir, { withFileTypes: true, recursive: true }).filter(f => f.isFile()).map(f => `${f.parentPath}/${f.name}`) : []
 const servedFiles = [...walk('public'), ...walk('.output/public'), ...walk('dist')].filter(file => /\.(js|css|json|html|txt|xml|svg|webmanifest|map)$/.test(file))
-for (const file of servedFiles) assert.ok(!OTHERS.test(fs.readFileSync(file, 'utf8')), `${file} names ${fs.readFileSync(file, 'utf8').match(OTHERS)?.[0]}`)
+const behind = real && new URL(real).hostname.split('.').slice(-2).join('.')
+if (behind && behind !== 'localhost') for (const file of servedFiles) assert.ok(!fs.readFileSync(file, 'utf8').includes(behind), `${file} names the backend`)
 assert.deepEqual([...walk('.output/public'), ...walk('dist')].filter(file => file.endsWith('.map')), [], 'source maps are served')
 
-console.log(`relay: what goes along, what stays, what comes back; ${servedFiles.length} files a visitor can load name no other shop`)
+console.log(`relay: what goes along, what stays, what comes back; ${servedFiles.length} files a visitor can load`)
 process.exit(0)

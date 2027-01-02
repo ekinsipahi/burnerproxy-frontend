@@ -6,7 +6,7 @@
  *     memory is full. The copy is the same anyway (app/plugins/shared-copy.server.ts), so it is
  *     kept under the plain address.
  *  2. The name Render gives the service (….onrender.com) shows the same pages as the domain.
- *     Search engines are told to leave that name alone. LAUNCH.md says where it is switched off.
+ *     Search engines are told to leave that name alone.
  *  3. Render keeps its connections to us open and uses them again. Node hangs up after a few quiet
  *     seconds, and a request that arrives in that moment ends as "502". So Node waits longer.
  */

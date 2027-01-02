@@ -187,12 +187,12 @@ export default defineNuxtConfig({
       htmlAttrs: { lang: 'en' },
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'theme-color', content: '#0E0C09' },
+        { name: 'theme-color', content: '#14100D' },
       ],
       link: [
-        // The two text faces are preloaded: they are on every first screen.
-        { rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/martian-mono-latin.woff2', crossorigin: '' },
-        { rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/geist-latin.woff2', crossorigin: '' },
+        // The faces of the heading and of the text are on every first screen.
+        { rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/grenze-gotisch-latin.woff2', crossorigin: '' },
+        { rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/schibsted-latin.woff2', crossorigin: '' },
         // PNG icons first; .ico kept last as a fallback for legacy clients.
         { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32.png' },
         { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16.png' },

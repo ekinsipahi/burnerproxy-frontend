@@ -1,8 +1,8 @@
 <script setup lang="ts">
 /**
- * The three pools as a file browser: pick one on the left, read what it is
- * for on the right. Public pages show the "from" price only; the full rate
- * table by top-up size lives in the dashboard (owner's decision).
+ * The three pools as three cards in one hand: pick one, read what it is for
+ * beside it. Public pages show the "from" price only; the full rate
+ * table by top-up size lives in the dashboard.
  */
 import { productOf } from '~/data/products'
 import { POOLS, usd, type PoolSlug } from '~/data/site'
@@ -15,28 +15,23 @@ const page = computed(() => productOf(picked.value))
 </script>
 
 <template>
-  <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
-    <div class="flex flex-col gap-3" role="tablist" aria-label="Pools">
+  <div class="grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center lg:gap-12">
+    <div class="pools" role="tablist" aria-label="Pools">
       <button
-        v-for="p in POOLS" :key="p.slug" type="button" role="tab" :aria-selected="picked === p.slug" aria-controls="pool-panel"
-        class="grid min-h-[84px] w-full grid-cols-[0.9rem_minmax(0,1fr)_auto] items-center gap-3 rounded-lg border-2 px-4 py-4 text-left font-term transition sm:grid-cols-[1.25rem_minmax(0,1fr)_auto] sm:px-5"
-        :class="picked === p.slug ? 'border-brand bg-surface-2' : 'border-line bg-surface hover:border-brand/50'"
-        @click="picked = p.slug"
+        v-for="(p, i) in POOLS" :key="p.slug" type="button" role="tab" :aria-selected="picked === p.slug" aria-controls="pool-panel"
+        class="pcard" :class="['pcard-fire', 'pcard-soot', ''][i]" @click="picked = p.slug"
       >
-        <span class="text-lg font-extrabold text-brand" aria-hidden="true">{{ picked === p.slug ? '>' : '' }}</span>
-        <span class="flex min-w-0 flex-col gap-1">
-          <span class="text-base font-extrabold tracking-[-0.06em] text-brand sm:text-lg sm:tracking-[-0.05em]">{{ p.dir }}</span>
-          <span class="text-xs text-muted">{{ p.what }}</span>
-        </span>
-        <span class="whitespace-nowrap text-[13px] font-semibold tracking-[-0.04em] text-fg sm:text-sm sm:tracking-normal">from {{ usd(floor(p.slug)) }}/GB</span>
+        <SuitIcon :kind="p.slug" />
+        <span class="name">{{ p.name }}</span>
+        <span class="from">from <b>{{ usd(floor(p.slug)) }} a GB</b></span>
       </button>
-      <p class="mt-1 text-[15px] text-muted">One wallet pays for all three.</p>
+      <p>One wallet pays for all three.</p>
     </div>
 
-    <div id="pool-panel" class="flex flex-col gap-6 rounded-lg border-2 border-line bg-surface p-6 sm:p-7" role="tabpanel" :aria-label="pool.name">
+    <div id="pool-panel" class="box flex flex-col gap-6 sm:!p-8" role="tabpanel" :aria-label="pool.name">
       <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-        <h3 class="font-term text-2xl font-extrabold tracking-[-0.05em]">{{ pool.name }}</h3>
-        <span class="font-term text-3xl font-extrabold tracking-[-0.06em] text-brand">from {{ usd(floor(pool.slug)) }}<span class="text-base tracking-normal">/GB</span></span>
+        <h3 class="font-head text-4xl font-bold leading-none">{{ pool.name }}</h3>
+        <span class="font-mono text-lg font-semibold text-brand">from {{ usd(floor(pool.slug)) }}/GB</span>
       </div>
       <p class="text-lg text-soft">{{ pool.summary }}</p>
       <dl class="kv border-t border-line pt-5">
@@ -46,10 +41,28 @@ const page = computed(() => productOf(picked.value))
         <dt>billing</dt><dd>per GB from one wallet</dd>
         <dt>your rate</dt><dd>lower after a larger top-up</dd>
       </dl>
-      <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
-        <NuxtLink :to="localePath('/register')" class="btn-term !text-[13px]">Open a {{ pool.slug }} line</NuxtLink>
-        <NuxtLink :to="localePath(`/${page.slug}`)" class="font-term text-sm text-brand underline underline-offset-4">Read on: {{ page.name }}</NuxtLink>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+        <NuxtLink :to="localePath('/register')" class="btn-term">Open a {{ pool.slug }} line</NuxtLink>
+        <NuxtLink :to="localePath(`/${page.slug}`)" class="font-semibold text-brand underline underline-offset-4">Read on: {{ page.name }}</NuxtLink>
       </div>
     </div>
   </div>
 </template>
+
+<style scoped>
+/* three cards held in one hand; the picked one stands out and burns */
+.pools { display: flex; flex-wrap: wrap; justify-content: center; padding-top: 1.5rem; }
+.pools p { flex-basis: 100%; margin-top: 2.25rem; text-align: center; color: rgb(var(--c-muted)); }
+.pools .pcard {
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; width: min(32%, 205px); aspect-ratio: 5 / 7; margin-inline: -4px; padding: clamp(0.7rem, 2.6vw, 1.25rem); border-radius: clamp(12px, 3vw, 20px);
+  text-align: left; cursor: pointer;
+}
+.pools .pcard:nth-child(1) { transform: rotate(-6deg) translateY(10px); }
+.pools .pcard:nth-child(3) { transform: rotate(6deg) translateY(10px); }
+.pools .pcard svg { width: clamp(28px, 7vw, 46px); height: auto; aspect-ratio: 1; }
+.pools .pcard[aria-selected='true'] { z-index: 2; transform: translateY(-16px); box-shadow: 0 -6px 60px 0 rgb(255 110 20 / 0.7), 0 30px 50px -20px #000; }
+.pools .name { margin-top: auto; font: 700 clamp(1.25rem, 4.6vw, 2.1rem)/0.95 var(--f-head); }
+.pools .from { margin-top: 0.4rem; font: 600 clamp(0.8125rem, 2.6vw, 1rem)/1.3 var(--f-mono); letter-spacing: -0.02em; }
+.pools .from b { white-space: nowrap; }
+.pools .pcard-soot { box-shadow: inset 0 0 0 2px #4A3D33, 0 20px 36px -18px #000; }
+</style>

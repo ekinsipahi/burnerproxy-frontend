@@ -1,7 +1,7 @@
-# How Render builds and runs this shop. In Render: New > Blueprint > this repository. It asks for the value marked
+# How Render builds and runs this shop. In Render: New > Blueprint > this repository. It asks for the values marked
 # "sync: false" and starts the service. A push to main releases the next version.
 # The other variables are added in the dashboard when they exist (Environment). Render keeps those, but whatever stands
-# in this file wins over a change in the dashboard. Meaning of each name: .env.example. Before and after: LAUNCH.md.
+# in this file wins over a change in the dashboard. Meaning of each name: .env.example.
 services:
   - type: web
     name: burnerproxy
@@ -22,8 +22,8 @@ services:
       - key: NUXT_PUBLIC_SITE_URL
         value: https://burnerproxy.com
       - key: BACKEND_API          # read by the server only (server/api/[...path].ts), never sent to a browser
-        value: https://api.proxysterr.com/api
-      - key: RELAY_KEY            # the same long random text as SHOP_RELAY_KEY at the backend
+        sync: false
+      - key: RELAY_KEY            # the same long random text as at the backend
         sync: false
       - key: NUXT_PUBLIC_TURNSTILE_SITE_KEY
         sync: false

@@ -45,7 +45,7 @@ const errors: Fix[] = [
       lead="Everything it takes to send curl through a proxy, in the order you will need it. Put your own line in place of USER, PASS, HOST and PORT, and the commands work as they stand."
       :checked="`every command run on ${CHECKED.day} with curl ${CHECKED.curl}`"
     >
-      <template #title>curl proxy: one flag, one login, <span class="text-brand">and what breaks</span></template>
+      <template #title>curl proxy: one flag, one login, <span class="hot">and what breaks</span></template>
       <template #aside><ExitDemo /></template>
 
       <section id="short">

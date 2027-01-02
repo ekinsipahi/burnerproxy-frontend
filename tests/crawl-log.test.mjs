@@ -7,6 +7,10 @@ import crawlLog, { config } from '../netlify/edge-functions/crawl-log.js'
 const site = fs.readFileSync('netlify/edge-functions/crawl-log.js', 'utf8').match(/SITE = '(\w+)'/)[1]
 const GOOGLE = 'Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'
 
+const TO = 'https://reports.example/api/'
+const settings = { CRAWL_REPORT_URL: TO }
+globalThis.Netlify = { env: { get: name => settings[name] } }
+
 async function run({ agent = GOOGLE, headers = {}, url = `https://${site}.com/buy-proxies?a=1`, page, answer } = {}) {
   const calls = [], waiting = []
   globalThis.fetch = async (to, init) => { calls.push({ to, init }); return answer ? answer() : new Response('{"ok":true,"n":1}') }
@@ -22,7 +26,7 @@ let r = await run({ headers: { 'cf-connecting-ip': '66.249.66.1', 'x-forwarded-f
 assert.equal(r.response, r.origin, 'the page is returned as it came')
 assert.deepEqual(r.nexts, [{ sendConditionalRequest: true }])
 assert.equal(r.waiting.length, 1, 'the report runs after the answer')
-assert.equal(r.calls[0].to, 'https://sterragency.com/api/crawl/')
+assert.equal(r.calls[0].to, TO)
 assert.equal(r.body.site, site)
 assert.deepEqual({ ...r.hit, ms: 0, t: 0 }, { p: '/buy-proxies?a=1', s: 200, ua: GOOGLE, ip: '66.249.66.1', ms: 0, c: 'text/html; charset=utf-8', x: true, t: 0 })
 assert.ok(Math.abs(r.hit.t - Date.now() / 1000) < 5)
@@ -53,6 +57,12 @@ assert.equal(r.response.headers.get('x-crawl-log'), '200 {"ok":true,"n":1}')
 assert.equal(await r.response.text(), '<html>')
 assert.equal(r.waiting.length, 0)
 assert.match((await run({ agent: 'crawl-log-test', answer: () => { throw new TypeError('x') } })).response.headers.get('x-crawl-log'), /^failed TypeError/)
+
+// No address set: the page comes, nothing is sent
+delete settings.CRAWL_REPORT_URL
+r = await run({ agent: 'crawl-log-test' })
+assert.deepEqual([r.calls.length, r.response.headers.get('x-crawl-log')], [0, 'off'])
+settings.CRAWL_REPORT_URL = TO
 
 // Tokens in private links stay here
 for (const [path, sent] of [['/reset-password?uid=MQ&token=secret', '/reset-password'], ['/zh-TW/reset-password?token=secret', '/zh-TW/reset-password'],

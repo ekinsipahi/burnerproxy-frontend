@@ -58,29 +58,29 @@ onBeforeUnmount(() => clearTimeout(timer))
 </template>
 
 <style scoped>
-.cb { min-width: 0; border: 2px solid #3A3224; border-radius: 12px; background: #171410; color: #EFE8D8; overflow: hidden; }
+.cb { min-width: 0; border: 1px solid #3A312A; border-radius: 16px; background: #0D0A08; color: #F1EFEB; overflow: hidden; }
 .cb-top {
   display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 6px 8px 6px 18px;
-  border-bottom: 1px solid #332C20; font-family: "Martian Mono", ui-monospace, monospace; font-size: 12.5px; line-height: 1.4; color: #A89F8B;
+  border-bottom: 1px solid #3A312A; font-family: var(--f-mono); font-size: 15px; line-height: 1.4; color: #A79F97;
 }
 .cb-copy {
-  flex-shrink: 0; min-height: 36px; padding: 4px 12px; border: 1px solid #5C4E33; border-radius: 7px;
-  font-size: 12.5px; font-weight: 600; color: #EFE8D8; transition: border-color 0.15s ease, color 0.15s ease;
+  flex-shrink: 0; min-height: 36px; padding: 4px 12px; border: 2px solid #5F5045; border-radius: 10px;
+  font-size: 15px; font-weight: 600; color: #F1EFEB; transition: border-color 0.15s ease, color 0.15s ease;
 }
-.cb-copy:hover { border-color: #FFB000; color: #FFB000; }
+.cb-copy:hover { border-color: #FFB01F; color: #FFB01F; }
 /* The glow at the right edge says that a line goes on. The first gradient is
    the colour of the box, sits at the end of the longest line and covers it. */
 .cb-code {
   margin: 0; padding: 16px 18px 18px; overflow-x: auto; tab-size: 4;
   background:
-    linear-gradient(to left, #171410 45%, rgb(23 20 16 / 0)) right / 44px 100% no-repeat local,
-    linear-gradient(to left, rgb(255 176 0 / 0.2), rgb(255 176 0 / 0)) right / 20px 100% no-repeat scroll;
-  font-family: "Martian Mono", ui-monospace, monospace; font-size: 13px; line-height: 1.75; letter-spacing: -0.03em;
+    linear-gradient(to left, #0D0A08 45%, rgb(13 10 8 / 0)) right / 44px 100% no-repeat local,
+    linear-gradient(to left, rgb(255 100 18 / 0.2), rgb(255 100 18 / 0)) right / 20px 100% no-repeat scroll;
+  font-family: var(--f-mono); font-size: 16px; font-weight: 500; line-height: 1.6;
 }
 .cb-code code { font: inherit; }
-.cb-output { color: #D2C9B6; }
+.cb-output { color: #DCD5CC; }
 @media (max-width: 639px) { .cb-wrap { white-space: pre-wrap; overflow-wrap: anywhere; } }
-.cb-string { color: #FFB000; }
-.cb-comment { color: #A89F8B; }
-.cb-code:focus-visible { outline: 2px solid #FFB000; outline-offset: -2px; }
+.cb-string { color: #FFB01F; }
+.cb-comment { color: #A79F97; }
+.cb-code:focus-visible { outline: 2px solid #FFB01F; outline-offset: -2px; }
 </style>

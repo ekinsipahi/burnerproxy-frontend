@@ -103,30 +103,31 @@ useJsonLd(() => ({
 
 <template>
   <div>
-    <section class="scanlines">
+    <section class="firelight">
       <div class="container-x grid items-center gap-x-14 gap-y-10 py-14 md:py-20 lg:grid-cols-[1.15fr_0.85fr]">
         <div class="flex flex-col items-start gap-6">
-          <span class="eyebrow">~/locations</span>
-          <h1 class="h-display text-[clamp(2rem,4.6vw,3.6rem)]">US proxy or UK proxy: <span class="glow-amber text-brand">the meter does not read flags</span></h1>
+          <h1 class="h-display">US proxy or UK proxy: <span class="hot">the meter does not read flags</span></h1>
           <p class="max-w-xl text-xl leading-relaxed text-soft">
             One rate per pool, the same in all {{ FACTS.countries }} countries. Call it a US proxy service, a UK proxy service or a Kenyan
             one: the country is a setting, and you can change it between two runs.
           </p>
         </div>
-        <TermWindow title="residential, asked three times">
-          <dl class="grid gap-3.5 py-1">
-            <div v-for="a in asked" :key="a[0]" class="grid gap-0.5">
-              <dt class="font-semibold"><span class="term-amber" aria-hidden="true">$ </span>{{ a[0] }}</dt>
-              <dd class="term-dim">{{ a[1] }}</dd>
-            </div>
-          </dl>
-        </TermWindow>
+        <CardHand>
+          <TermWindow title="residential, asked three times">
+            <dl class="grid gap-3.5 py-1">
+              <div v-for="a in asked" :key="a[0]" class="grid gap-0.5">
+                <dt class="font-semibold"><span class="term-amber" aria-hidden="true">$ </span>{{ a[0] }}</dt>
+                <dd class="term-dim">{{ a[1] }}</dd>
+              </div>
+            </dl>
+          </TermWindow>
+        </CardHand>
       </div>
     </section>
 
     <!-- What to know before you set one of the countries people ask for most -->
-    <section class="border-y-2 border-line bg-surface">
-      <div class="container-x py-16 md:py-20">
+    <section class="ash">
+      <div class="container-x band">
         <div class="grid max-w-3xl gap-4">
           <h2 class="h-section">The rate stays. The details change with the country</h2>
           <p class="text-lg text-soft">
@@ -138,12 +139,12 @@ useJsonLd(() => ({
           <div v-for="e in entries" :key="e.h" class="grid content-start gap-x-6 gap-y-2.5 border-t-2 border-line py-7 sm:grid-cols-[4.75rem_minmax(0,1fr)]">
             <p class="flex gap-x-6 gap-y-4 font-term sm:flex-col">
               <span v-for="c in e.codes" :key="c" class="flex items-baseline gap-x-2 sm:flex-col sm:gap-y-1.5">
-                <span class="text-[1.6rem] font-extrabold leading-none tracking-[-0.06em] text-brand">{{ c }}</span>
-                <span class="text-[13px] leading-none text-muted">{{ homes(c) }}<span class="sr-only"> homes</span></span>
+                <span class="text-[1.6rem] font-extrabold leading-none text-brand">{{ c }}</span>
+                <span class="text-[15px] leading-none text-muted">{{ homes(c) }}<span class="sr-only"> homes</span></span>
               </span>
             </p>
             <div class="grid content-start gap-2">
-              <h3 class="font-term text-[17px] font-bold leading-snug tracking-[-0.045em]">{{ e.h }}</h3>
+              <h3 class="h-small">{{ e.h }}</h3>
               <p class="text-soft">{{ e.p }}</p>
             </div>
           </div>
@@ -152,22 +153,22 @@ useJsonLd(() => ({
     </section>
 
     <!-- The whole list, with a filter -->
-    <section class="container-x py-16 md:py-20">
+    <section class="container-x band">
       <h2 class="h-section">The list, largest first</h2>
       <p class="mt-4 max-w-2xl text-lg text-soft">Homes the pool has reported in each country. A * means home lines only: the mobile pool has no entry there.</p>
-      <div class="mt-7 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border-2 border-[#6A5A3B] bg-term-panel px-5 py-4 font-term text-[15px] text-term-fg transition focus-within:border-term-amber">
+      <div class="mt-7 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border-2 border-[#5F5045] bg-term-panel px-5 py-4 font-term text-[15px] text-term-fg transition focus-within:border-term-amber">
         <label for="grep-country" class="flex items-center gap-2"><span class="term-amber" aria-hidden="true">$</span><span aria-hidden="true">ls ~/locations | grep -i</span><span class="sr-only">Country or two-letter code</span></label>
         <input
           id="grep-country" v-model="query" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="japan"
-          class="min-h-[44px] min-w-0 flex-1 basis-40 rounded-none border-0 border-b-2 border-dashed border-[#6A5A3B] bg-transparent px-1 text-base text-term-fg outline-none placeholder:text-term-muted"
+          class="min-h-[44px] min-w-0 flex-1 basis-40 rounded-none border-0 border-b-2 border-dashed border-[#5F5045] bg-transparent px-1 text-base text-term-fg outline-none placeholder:text-term-muted"
         >
-        <p class="term-dim basis-full text-[13px]" aria-live="polite"># {{ answer }}</p>
+        <p class="term-dim basis-full text-[15px]" aria-live="polite"># {{ answer }}</p>
       </div>
       <div class="mt-12 flex flex-col gap-12">
         <div v-for="g in groups" :key="g.region" class="grid gap-x-12 gap-y-5 lg:grid-cols-[14rem_minmax(0,1fr)]">
-          <h3 class="font-term text-xl font-extrabold tracking-[-0.05em]">{{ g.region }} <span class="text-sm font-semibold text-muted">{{ g.list.length }}</span></h3>
+          <h3 class="h-small">{{ g.region }} <span class="text-[15px] font-semibold text-muted">{{ g.list.length }}</span></h3>
           <ul class="grid grid-cols-1 content-start gap-x-8 gap-y-1 sm:grid-cols-2 xl:grid-cols-3">
-            <li v-for="c in g.list" :key="c.code" class="leader py-1.5 font-term text-sm">
+            <li v-for="c in g.list" :key="c.code" class="leader py-1.5 font-term text-[15px]">
               <span class="text-brand" aria-hidden="true">{{ c.code }}</span><span>{{ c.name }}<template v-if="HOMES_ONLY.has(c.code)"><span class="text-brand" aria-hidden="true">*</span><span class="sr-only"> (home lines only)</span></template></span><template v-if="c.ips"><i aria-hidden="true" /><span class="text-muted">{{ fmtIps(c.ips) }}</span></template>
             </li>
           </ul>
@@ -175,8 +176,8 @@ useJsonLd(() => ({
       </div>
     </section>
 
-    <section class="border-t-2 border-line bg-surface">
-      <div class="container-x py-16 md:py-20">
+    <section class="ash">
+      <div class="container-x band">
         <FaqMan :faqs="faqs" section="Before you set a country" />
       </div>
     </section>

@@ -9,7 +9,7 @@ import { COINS, FACTS, KEPT, LADDERS, NOT_KEPT, POOLS, SITE, usd } from '../../a
 
 const PAGES: Array<[path: string, name: string, line: string]> = [
   ['/', 'Home', 'What a private proxy service is here: which part is yours and which is shared, what it costs, how to buy, and how to judge any proxy provider'],
-  ['/pricing', 'Pricing', 'Three rates per GB, when a cheap proxy turns expensive, prices per IP, per month and per GB side by side, what a job costs'],
+  ['/pricing', 'Pricing', 'The rotating proxy price per GB in three pools, what 5, 10, 50 and 100 GB come to, when a cheap proxy turns expensive, prices per IP, per month and per GB side by side, what a job costs'],
   ['/locations', 'Countries', 'One rate in every country, what does change with the country, and the home IPs in each'],
   ['/how-it-works', 'How to buy proxies', 'Five steps from an email to a working line, and the formats a proxy address comes in'],
   ['/crypto', 'Pay with crypto or a card', 'Seven coins and their networks, a top-up step by step, what can go wrong, and the card page, with PayPal where Stripe offers it'],

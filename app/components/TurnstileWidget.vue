@@ -47,7 +47,7 @@ async function renderWidget() {
   if (!ts || !el.value) return
   widgetId = ts.render(el.value, {
     sitekey: siteKey.value,
-    theme: 'auto',
+    theme: 'light',
     callback: (token: string) => emit('update:modelValue', token),
     'expired-callback': () => emit('update:modelValue', ''),
     'error-callback': () => emit('update:modelValue', ''),

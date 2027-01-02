@@ -30,7 +30,7 @@ const said = computed(() => `${hold.value ? `Hold ${hold.value} minutes` : 'New 
   background: rgb(var(--c-surface));
 }
 .hold label { color: rgb(var(--c-soft)); }
-.hold output { font: 800 clamp(16.5px, 2.4vw, 27px)/1.2 "Martian Mono", ui-monospace, monospace; letter-spacing: -0.065em; color: rgb(var(--c-brand)); }
+.hold output { font: 700 clamp(1.7rem, 3vw, 2.4rem)/1 var(--f-head); color: rgb(var(--c-brand)); }
 input[type='range'] { appearance: none; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; }
 input[type='range']::-webkit-slider-runnable-track { height: 10px; border-radius: 5px; background: rgb(var(--c-line)); }
 input[type='range']::-moz-range-track { height: 10px; border-radius: 5px; background: rgb(var(--c-line)); }
@@ -39,14 +39,14 @@ input[type='range']::-moz-range-thumb { width: 32px; height: 32px; border: 0; bo
 /* five marks under the middle of the thumb at each step */
 .ticks {
   display: grid; grid-template-columns: repeat(5, 0); justify-content: space-between; justify-items: center; margin-top: -12px; padding-inline: 16px;
-  white-space: nowrap; font: 600 13px/1.2 "Martian Mono", ui-monospace, monospace; letter-spacing: -0.03em; color: rgb(var(--c-muted));
+  white-space: nowrap; font: 600 15px/1.2 var(--f-mono); color: rgb(var(--c-muted));
 }
 .cells { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .cells li {
-  padding: 9px 4px 10px; border-radius: 7px; background: #FFB000; color: #0E0C09; text-align: center;
-  font: 700 14px/1.35 "Martian Mono", ui-monospace, monospace; letter-spacing: -0.06em;
+  padding: 9px 4px 10px; border-radius: 8px; background: linear-gradient(170deg, #FFB235, #FF7A1F); color: #17120F; text-align: center;
+  font: 700 15px/1.35 var(--f-mono);
 }
-.cells small { display: block; font: 500 13px/1.3 Geist, sans-serif; letter-spacing: 0; color: #3A2A05; }
+.cells small { display: block; font: 500 15px/1.3 var(--f-body); letter-spacing: 0; color: #2A1304; }
 .cells .odd { background: rgb(var(--c-surface-2)); color: rgb(var(--c-brand)); }
 .cells .odd small { color: rgb(var(--c-muted)); }
 @media (min-width: 560px) { .cells { grid-template-columns: repeat(6, minmax(0, 1fr)); } }

@@ -34,7 +34,7 @@ const fmtUsd = (v: string | number) => Number(v).toLocaleString('en-US', { maxim
 
     <div class="mt-6 grid gap-4 sm:grid-cols-3">
       <div class="card relative overflow-hidden">
-        <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_120%_at_100%_0%,rgba(255,176,0,0.10),transparent)]" />
+        <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_120%_at_100%_0%,rgba(255,100,18,0.14),transparent)]" />
         <div class="text-sm text-muted">{{ t('reseller.balance') }}</div>
         <div class="mt-2 text-3xl font-extrabold gradient-text">${{ balance.toFixed(2) }}</div>
       </div>

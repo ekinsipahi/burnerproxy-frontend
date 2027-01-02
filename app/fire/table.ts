@@ -1,17 +1,21 @@
-/* The table on the first screen: a hand of cards, each an exit IP. A spark runs along the fuse from your script
- * through the card in front to the site, then that card burns to ash and the next one is dealt.
+/* A hand of cards, each an exit IP. On the first page a spark runs along the fuse from your script through the card
+ * in front to the site, then that card burns to ash and the next one is dealt. On the other pages the hand stands
+ * behind a window, without the fuse.
  *
  * Made to be light: the noise and the card faces are drawn once and kept, only the one burning card has the
  * expensive drawing, its ash is worked out when it catches fire and not with every picture, and nothing at all is
  * drawn while nothing moves. A computer that falls behind gets a coarser picture by itself. */
 import { EXIT_COUNT, sampleExit, type Exit } from '~/data/exits'
-import { cardFont, drawFace, FACE_H, FACE_W, loadEarth } from './face'
+import { cardFont, drawFace, loadEarth } from './face'
 import { BURN, burnTime, NOISE, noiseTexture, program } from './noise'
 
 export interface TableOptions {
-  /** the picture of the cards, and the fuse behind it */
+  /** the picture of the cards */
   cards: HTMLCanvasElement
-  fuse: HTMLCanvasElement
+  /** the fuse behind it, where there is one */
+  fuse?: HTMLCanvasElement | null
+  /** the hand stands low and wide, its lower part is behind something */
+  low?: boolean
   /** lights up with the fire; only its opacity changes */
   glow?: HTMLElement | null
   /** a card is in front: which exit, and the number of the connection */
@@ -35,9 +39,10 @@ const FLAKES = 1500
 const POSE = `uniform vec2 R,P,Z;uniform vec3 A;vec4 put(vec2 l){float c=cos(A.x),s=sin(A.x),x=l.x*c,z=l.x*s;float y=l.y*cos(A.y)-z*sin(A.y);z=l.y*sin(A.y)+z*cos(A.y);vec2 q=vec2(x*cos(A.z)-y*sin(A.z),x*sin(A.z)+y*cos(A.z));float w=1.-z/1500.;vec2 k=(P+q/w)/R*2.-1.;return vec4(vec2(k.x,-k.y)*w,0.,w);}`
 const HEAD = 'precision highp float;varying vec2 u;uniform sampler2D C;uniform vec2 Z;float rr(vec2 p){vec2 q=abs((p-.5)*Z)-Z*.5+Z.x*.055;return length(max(q,0.))-Z.x*.055;}'
 const QUAD = (x0: number, x1: number, y0: number, y1: number) => `attribute vec2 a;varying vec2 u;${POSE}void main(){u=vec2(mix(${x0.toFixed(2)},${x1.toFixed(2)},a.x),mix(${y0.toFixed(2)},${y1.toFixed(2)},a.y));gl_Position=put((u-.5)*Z);}`
-/** A card that is not burning: its face, the light of the fire on it, its shadow. */
-const FS_CARD = `${HEAD}uniform float L,D,G;void main(){float d=rr(u),in0=smoothstep(1.,-1.,d);vec3 c=texture2D(C,u).rgb*D+vec3(1.,.42,.1)*L*(.12+.28*u.y)+vec3(1.,.5,.12)*G*exp(min(d,0.)*.05)*1.3;
-float sh=exp(-max(rr(u-vec2(0.,.03)),0.)*.07)*.55*(1.-in0);gl_FragColor=vec4(c*in0+vec3(1.,.38,.06)*G*exp(-max(d,0.)*.055)*(1.-in0)*.8,max(in0,sh));}`
+/** A card that is not burning: its face, the light of the fire on it, its shadow. Light and shadow are gone before the
+ * edge of the square they are drawn in (w), however coarse the picture is. */
+const FS_CARD = `${HEAD}uniform float L,D,G;void main(){float d=rr(u),in0=smoothstep(1.,-1.,d),r=d/Z.x,w=smoothstep(0.,.09,min(min(u.x+.14,1.14-u.x),min(u.y+.10,1.14-u.y)));vec3 c=texture2D(C,u).rgb*D+vec3(1.,.42,.1)*L*(.12+.28*u.y)+vec3(1.,.5,.12)*G*exp(min(r,0.)*18.)*1.3;
+float sh=exp(-max(rr(u-vec2(0.,.03)),0.)/Z.x*24.)*.55*(1.-in0)*w;gl_FragColor=vec4(c*in0+vec3(1.,.38,.06)*G*exp(-max(r,0.)*20.)*(1.-in0)*.8*w,max(in0,sh));}`
 /** The burning card. The flames above a point are the fire found on six looks down from it. */
 const FS_FIRE = `${HEAD}uniform float B,S,T,D;${NOISE}${BURN}
 vec3 fire(float k){return mix(mix(mix(vec3(.45,.05,.0),vec3(1.,.27,.02),smoothstep(0.,.4,k)),vec3(1.,.66,.14),smoothstep(.35,.72,k)),vec3(1.,.96,.78),smoothstep(.7,1.,k));}
@@ -58,13 +63,13 @@ const SCALES = [1, 0.75, 0.55, 0.42]
 const MEMO = 'fire-size'
 
 export function startTable(o: TableOptions): Table | null {
-  const { cards: cv, fuse } = o
+  const { cards: cv, fuse, low } = o
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
   const gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'low-power' })
   if (!gl) return null
   const still = program(gl, QUAD(-0.14, 1.14, -0.1, 1.14), FS_CARD), burning = program(gl, QUAD(-0.18, 1.18, -0.5, 1.04), FS_FIRE), ash = program(gl, VS_ASH, FS_ASH)
   if (!still || !burning || !ash) return null
-  const x = fuse.getContext('2d')!, exits = o.exits ?? Array.from({ length: EXIT_COUNT }, (_, i) => sampleExit(i + 1))
+  const x = fuse?.getContext('2d'), exits = o.exits ?? Array.from({ length: EXIT_COUNT }, (_, i) => sampleExit(i + 1))
   const quad = gl.createBuffer(), flakes = gl.createBuffer()
   gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW)
   gl.bindBuffer(gl.ARRAY_BUFFER, flakes); gl.bufferData(gl.ARRAY_BUFFER, FLAKES * 16, gl.DYNAMIC_DRAW)
@@ -74,7 +79,7 @@ export function startTable(o: TableOptions): Table | null {
 
   let W = 0, H = 0, dp = 1, lp = 1, over = false, ready = false, on = false, raf = 0
   let land: ImageData | null = null
-  const G = { ch: 0, cw: 0, x: 0, y: 0, you: [0, 0] as XY, site: [0, 0] as XY, small: false }
+  const G = { ch: 0, cw: 0, x: 0, y: 0, you: [0, 0] as XY, site: [0, 0] as XY }
   const T0 = performance.now(), now = () => (performance.now() - T0) / 1e3
 
   /* --- the faces: the five on the table at once, the others while the page has nothing to do --- */
@@ -95,19 +100,25 @@ export function startTable(o: TableOptions): Table | null {
   }
 
   /* --- the size of the picture, and how fine it is drawn --- */
-  let level = (navigator.hardwareConcurrency || 8) <= 4 ? 1 : 0, trying = false, settled = false, skip = 6, gaps: number[] = []
-  try { level = Math.min(SCALES.length - 1, Math.max(level, Number(sessionStorage.getItem(MEMO)) || 0)) } catch { /* private window */ }
+  let level = !calm && (navigator.hardwareConcurrency || 8) <= 4 ? 1 : 0, trying = false, settled = false, skip = 6, gaps: number[] = []
+  try { if (!calm) level = Math.min(SCALES.length - 1, Math.max(level, Number(sessionStorage.getItem(MEMO)) || 0)) } catch { /* private window */ }
   let bed: HTMLCanvasElement | null = null, ways: [XY[], XY[]] = [[], []]
+  /** While something burns the picture may be coarse. The moment the hand lies still it is drawn once more, sharp. */
+  let sharp = false
+  function grain(fine: boolean) {
+    sharp = fine; dp = lp * (fine ? 1 : SCALES[level]!)
+    cv.width = Math.round(W * dp); cv.height = Math.round(H * dp)
+    gl!.viewport(0, 0, cv.width, cv.height)
+  }
   function size() {
     W = cv.clientWidth; H = cv.clientHeight
     if (!W || !H) return
-    const full = Math.min(devicePixelRatio || 1, 1.5, Math.max(1, Math.sqrt(1.6e6 / (W * H))))
-    dp = full * SCALES[level]!; lp = full
-    cv.width = Math.round(W * dp); cv.height = Math.round(H * dp); fuse.width = Math.round(W * lp); fuse.height = Math.round(H * lp)
-    gl!.viewport(0, 0, cv.width, cv.height)
-    const small = W < 700, ch = small ? Math.min(H * 0.74, W * 0.78) : Math.min(H * 0.62, W * 0.62)
-    Object.assign(G, { small, ch, cw: ch / 1.4, x: W * 0.5, y: small ? H * 0.5 : H * 0.47, you: small ? [W * 0.05, H * 0.88] : [W * 0.06, H * 0.78], site: small ? [W * 0.95, H * 0.1] : [W * 0.93, H * 0.13] })
-    layFuse()
+    lp = Math.min(devicePixelRatio || 1, 1.5, Math.max(1, Math.sqrt(1.6e6 / (W * H))))
+    grain(false)
+    // the whole hand stays inside the picture, so that no card is cut off in the middle of the page
+    const ch = low ? Math.min(H * 0.66, W * 0.57) : Math.min(H * 0.64, W * 0.59)
+    Object.assign(G, { ch, cw: ch / 1.4, x: W * 0.5, y: low ? H * 0.25 + ch * 0.5 : H * 0.49, you: [W * 0.05, H * 0.82], site: [W * 0.95, H * 0.14] })
+    if (fuse && x) { fuse.width = Math.round(W * lp); fuse.height = Math.round(H * lp); layFuse(fuse) }
     for (const c of hand) if (c.k >= 0) c.p = pose(c.k)
   }
   /** Looks at how far apart the browser's frames come while something burns. */
@@ -133,8 +144,8 @@ export function startTable(o: TableOptions): Table | null {
   function pose(k: number): number[] {
     const { x, y, ch } = G
     if (k <= 0) return [x, y, -0.1, 0.02, -0.045, 1, 1]
-    const a = [0, 0.19, -0.18, 0.36, -0.34][k] ?? 0, R = ch * 1.25
-    return [x + Math.sin(a) * R, y + R * 0.8 - Math.cos(a) * R * 0.86, a * 0.25, 0, a, 0.8, k < 3 ? 0.5 : 0.3]
+    const a = ([0, 0.19, -0.18, 0.36, -0.34][k] ?? 0), R = ch * 1.25
+    return [x + Math.sin(a) * R, y + R * 0.8 - Math.cos(a) * R * 0.86, a * 0.25, 0, a, low ? 0.86 : 0.8, k < 3 ? 0.56 : 0.34]
   }
   function deal(k: number, p = pose(k)) {
     const e = exits[next++ % exits.length]!
@@ -159,7 +170,7 @@ export function startTable(o: TableOptions): Table | null {
   let times: number[] = []
 
   /* --- the fuse: you, the card, the site --- */
-  function layFuse() {
+  function layFuse(fuse: HTMLCanvasElement) {
     const { you, site, x: cx, y: cy, cw, ch } = G
     const curve = (P: XY[]) => Array.from({ length: 41 }, (_, i): XY => { const k = i / 40, j = 1 - k, f = (q: 0 | 1) => j * j * j * P[0]![q] + 3 * j * j * k * P[1]![q] + 3 * j * k * k * P[2]![q] + k * k * k * P[3]![q]; return [f(0), f(1)] })
     ways = [curve([you, [you[0] + cw * 0.3, you[1] + ch * 0.16], [cx - cw * 0.9, cy + ch * 0.32], [cx, cy + ch * 0.1]]), curve([[cx, cy - ch * 0.1], [cx + cw * 0.8, cy - ch * 0.36], [site[0] - cw * 0.35, site[1] + ch * 0.2], site])]
@@ -167,7 +178,7 @@ export function startTable(o: TableOptions): Table | null {
     const b = bed.getContext('2d')!; b.scale(lp, lp); b.lineWidth = 5
     for (const w of ways) for (const [colour, dash] of [['#3A2C22', []], ['#8A6A4C', [3, 4]]] as Array<[string, number[]]>) { b.strokeStyle = colour; b.setLineDash(dash); b.beginPath(); w.forEach(q => b.lineTo(...q)); b.stroke() }
   }
-  function spark(q: XY) {
+  function spark(x: CanvasRenderingContext2D, q: XY) {
     const s = 26 + 8 * Math.random(), g = x.createRadialGradient(q[0], q[1], 0, q[0], q[1], s)
     g.addColorStop(0, '#FFFBE6'); g.addColorStop(0.18, '#FFC34A'); g.addColorStop(0.45, 'rgba(255,96,10,.55)'); g.addColorStop(1, 'rgba(255,60,0,0)')
     x.fillStyle = g; x.fillRect(q[0] - s, q[1] - s, s * 2, s * 2); x.fillStyle = '#FFC34A'
@@ -178,15 +189,16 @@ export function startTable(o: TableOptions): Table | null {
     const a = Math.max(0, Math.min(1, h / 0.75)), b = Math.max(0, Math.min(1, (h - 0.95) / 0.6))
     if (a + b === drawn) return
     drawn = a + b
+    if (b >= 1 && !said) { said = true; o.answered?.(true) }
+    if (!fuse || !x) return
     x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, fuse.width, fuse.height); if (bed) x.drawImage(bed, 0, 0)
     x.setTransform(lp, 0, 0, lp, 0, 0)
     ways.forEach((w, i) => {
       const k = i ? b : a, m = Math.round(k * 40)
       if (!m) return
       for (const [colour, wide] of [['rgba(255,100,18,.22)', 11], ['rgba(255,120,30,.95)', 2.6]] as const) { x.strokeStyle = colour; x.lineWidth = wide; x.beginPath(); for (let j = 0; j <= m; j++) x.lineTo(...w[j]!); x.stroke() }
-      if (k < 1) spark(w[m]!)
+      if (k < 1) spark(x, w[m]!)
     })
-    if (b >= 1 && !said) { said = true; o.answered?.(true) }
   }
 
   /* --- one picture --- */
@@ -246,24 +258,34 @@ export function startTable(o: TableOptions): Table | null {
     const d = (ms - last) / 1e3
     if (d < 0.0145) { raf = requestAnimationFrame(loop); return }
     last = ms
+    if (sharp) grain(false)
     if (hand.some(c => c.k < 0)) pace(d)
-    if (frame(now(), Math.min(0.05, d))) raf = requestAnimationFrame(loop)
-    else if (left > 0 && !held) { left--; clearTimeout(rest); rest = window.setTimeout(burn, 900) }
+    if (frame(now(), Math.min(0.05, d))) { raf = requestAnimationFrame(loop); return }
+    if (level) { grain(true); frame(now(), 0) }
+    if (left > 0 && !held) { left--; clearTimeout(rest); rest = window.setTimeout(burn, 900) }
   }
   function wake() { if (!raf && !over) { last = performance.now(); raf = requestAnimationFrame(loop) } }
 
   const io = new IntersectionObserver((e) => { on = e[0]!.isIntersecting; if (on) wake() })
-  const ro = new ResizeObserver(() => { size(); if (ready) { frame(now(), 0.016); wake() } })
+  const ro = new ResizeObserver(() => { if (cv.clientWidth === W && cv.clientHeight === H) return; size(); if (ready) { frame(now(), 0.016); wake() } })
   const seen = () => { if (!document.hidden) wake() }
   document.addEventListener('visibilitychange', seen)
-  Promise.all([loadEarth(), cardFont()]).then(([l]) => {
+  Promise.all([loadEarth(), cardFont()]).then(async ([l]) => {
     if (over) return
-    land = l; size()
-    for (let k = 0; k < 5; k++) deal(k)
-    ready = true; t0 = now() + 0.4
+    land = l; size(); ready = true; t0 = now() + 99
+    ro.observe(cv); io.observe(cv)
+    // the hand comes up from below, one card after the other: each face is drawn on its own, so the page never stands still
+    for (let k = 4; k >= 0; k--) {
+      deal(k, calm ? pose(k) : [W * 0.5 + (k % 2 ? 1 : -1) * G.cw * 0.5, H + G.ch * 0.6, 0, 0, k % 2 ? 0.6 : -0.6, 0.8, 0.3])
+      if (!calm) wake()
+      await new Promise(r => setTimeout(r, 45))
+      if (over) return
+    }
+    t0 = calm ? -9 : now() + 0.6
     const f = front(); if (f) o.dealt?.(f.e, connection)
-    if (calm) { t0 = -9; frame(0, 1) }
-    ro.observe(cv); io.observe(cv); prepare()
+    if (calm) frame(0, 1)
+    else wake()
+    prepare()
   })
   return {
     burn() { left = 0; clearTimeout(rest); burn() },
@@ -271,4 +293,3 @@ export function startTable(o: TableOptions): Table | null {
     stop() { over = true; cancelAnimationFrame(raf); clearTimeout(rest); io.disconnect(); ro.disconnect(); document.removeEventListener('visibilitychange', seen); gl.getExtension('WEBGL_lose_context')?.loseContext() },
   }
 }
-export { FACE_W, FACE_H }

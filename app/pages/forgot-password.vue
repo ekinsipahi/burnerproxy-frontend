@@ -31,12 +31,12 @@ async function submit() {
 </script>
 
 <template>
-  <AuthCard command="passwd --reset" :title="t('auth.resetTitle')" :line="sent ? '' : t('auth.resetSubtitle')">
+  <AuthCard :title="t('auth.resetTitle')" :line="sent ? '' : t('auth.resetSubtitle')">
     <p v-if="sent" role="status" class="mt-6 rounded-lg border-2 border-brand px-4 py-3.5 text-fg">{{ t('auth.resetSent') }}</p>
     <form v-else class="mt-6 grid gap-4" @submit.prevent="submit">
       <AuthField id="forgot-email" v-model="email" :label="t('auth.email')" type="email" inputmode="email" autocomplete="email" required />
       <TurnstileWidget ref="captcha" v-model="turnstileToken" />
-      <p v-if="error" role="alert" class="text-[15px] text-red-600 dark:text-red-400">{{ error }}</p>
+      <p v-if="error" role="alert" class="text-[15px] font-medium text-no">{{ error }}</p>
       <button type="submit" :disabled="loading || (needCaptcha && !turnstileToken)" class="btn-term min-h-[50px] w-full disabled:opacity-60">
         {{ loading ? '…' : t('auth.sendReset') }}
       </button>

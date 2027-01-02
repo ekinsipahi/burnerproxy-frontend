@@ -22,7 +22,7 @@ const LINES: Array<[string, string, string]> = [
       </li>
     </ol>
     <template #footer>
-      <span class="font-term text-[13px] text-term-soft">0b is 11, the length of the name. 01 bb is 443.</span>
+      <span class="font-term text-[15px] text-term-soft">0b is 11, the length of the name. 01 bb is 443.</span>
     </template>
   </TermWindow>
 </template>

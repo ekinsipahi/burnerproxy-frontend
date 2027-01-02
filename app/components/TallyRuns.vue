@@ -17,7 +17,7 @@ const RUNS = [
       </div>
     </div>
     <template #footer>
-      <span class="font-term text-[13px] text-term-soft">20 requests, 20 exits, one answer</span>
+      <span class="font-term text-[15px] text-term-soft">20 requests, 20 exits, one answer</span>
     </template>
   </TermWindow>
 </template>

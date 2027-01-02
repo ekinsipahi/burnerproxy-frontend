@@ -26,8 +26,8 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="w-full max-w-xl rounded-lg border-2 border-line bg-surface p-5" aria-live="polite">
-    <p class="text-sm text-muted">{{ props.title }}</p>
+  <div class="box w-full max-w-xl" aria-live="polite">
+    <p class="text-[15px] text-muted">{{ props.title }}</p>
     <p class="mt-2 min-h-[2.6rem] break-all font-mono text-[clamp(1.35rem,4.2vw,2.1rem)] font-bold leading-tight text-brand" dir="ltr">
       {{ state === 'ok' ? ip : state === 'wait' ? props.wait : '·' }}
     </p>
@@ -35,6 +35,6 @@ onMounted(async () => {
       <template v-if="state === 'ok' && place">{{ props.country }}: <strong class="text-fg">{{ place }}</strong></template>
       <template v-else-if="state === 'fail'">{{ props.fail }}</template>
     </p>
-    <p class="mt-3 text-sm text-muted">{{ props.note }}</p>
+    <p class="mt-3 text-[15px] text-muted">{{ props.note }}</p>
   </div>
 </template>

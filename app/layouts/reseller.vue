@@ -6,11 +6,11 @@ const router = useRouter()
 const { summary } = useResellerStatus()
 
 const nav = computed(() => [
-  { to: '/reseller', icon: '📊', label: t('reseller.navOverview') },
-  { to: '/reseller/subusers', icon: '👥', label: t('reseller.navSubusers'), highlight: true },
-  { to: '/reseller/usage', icon: '📈', label: t('reseller.navUsage') },
-  { to: '/reseller/balance', icon: '💳', label: t('reseller.navBalance') },
-  { to: '/reseller/api', icon: '🧩', label: t('reseller.navApi') },
+  { to: '/reseller', icon: 'home', label: t('reseller.navOverview') },
+  { to: '/reseller/subusers', icon: 'users', label: t('reseller.navSubusers'), highlight: true },
+  { to: '/reseller/usage', icon: 'chart', label: t('reseller.navUsage') },
+  { to: '/reseller/balance', icon: 'wallet', label: t('reseller.navBalance') },
+  { to: '/reseller/api', icon: 'code', label: t('reseller.navApi') },
 ])
 
 const balance = computed(() => Number(summary.value?.balance_usd || 0))
@@ -33,14 +33,14 @@ function logout() {
     >
       <div class="flex h-16 items-center border-b border-line px-5">
         <NuxtLink :to="localePath('/reseller')" class="flex items-center gap-2.5">
-          <LogoMark :size="30" alt="BurnerProxy" />
-          <span class="font-term text-[17px] font-extrabold tracking-[-0.05em] text-fg">burnerproxy</span>
+          <LogoMark :size="36" alt="BurnerProxy" />
+          <span class="pb-0.5 font-head text-[26px] font-extrabold leading-none text-fg">burnerproxy</span>
         </NuxtLink>
       </div>
 
       <div class="border-b border-line px-5 py-3">
         <span class="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-brand/20 to-accent/20 px-3 py-1 text-xs font-bold text-brand">
-          🤝 {{ t('reseller.badge') }}
+          <AppIcon name="users" class="h-4 w-4" /> {{ t('reseller.badge') }}
         </span>
       </div>
 
@@ -49,29 +49,29 @@ function logout() {
           v-for="item in nav"
           :key="item.to"
           :to="localePath(item.to)"
-          class="group flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-medium transition"
+          class="group flex items-center gap-3 rounded-xl px-4 py-2.5 text-[15px] font-semibold transition"
           :class="item.highlight
             ? 'btn-primary !justify-start !rounded-xl !px-4 !py-2.5'
             : 'text-muted hover:bg-surface-2 hover:text-fg'"
-          active-class="!bg-brand/10 !text-brand !shadow-none"
+          active-class="!bg-brand/10 !bg-none !text-brand !shadow-none"
           @click="open = false"
         >
-          <span class="transition group-hover:scale-110">{{ item.icon }}</span> {{ item.label }}
+          <AppIcon :name="item.icon" class="h-5 w-5 shrink-0" /> {{ item.label }}
         </NuxtLink>
       </nav>
 
       <div class="mt-auto space-y-2 border-t border-line p-3">
         <NuxtLink
           :to="localePath('/dashboard')"
-          class="flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm text-muted transition hover:bg-surface-2 hover:text-fg"
+          class="flex items-center gap-3 rounded-xl px-4 py-2.5 text-[15px] font-medium text-muted transition hover:bg-surface-2 hover:text-fg"
         >
-          🔁 {{ t('reseller.toDashboard') }}
+          <AppIcon name="swap" class="h-5 w-5 shrink-0" /> {{ t('reseller.toDashboard') }}
         </NuxtLink>
         <button
-          class="flex w-full items-center gap-3 rounded-xl px-4 py-2.5 text-sm text-muted transition hover:bg-surface-2 hover:text-fg"
+          class="flex w-full items-center gap-3 rounded-xl px-4 py-2.5 text-[15px] font-medium text-muted transition hover:bg-surface-2 hover:text-fg"
           @click="logout"
         >
-          🚪 {{ t('panel.logout') }}
+          <AppIcon name="leave" class="h-5 w-5 shrink-0" /> {{ t('panel.logout') }}
         </button>
       </div>
     </aside>

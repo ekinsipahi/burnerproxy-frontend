@@ -1,12 +1,11 @@
 <script setup lang="ts">
-/** A terminal window: title bar, body, optional footer row. Fixed dark colours. */
+/** A window of code or logs: an ember and a title, the body, an optional last row. Always black. */
 defineProps<{ title: string }>()
 </script>
 
 <template>
   <div class="term">
     <div class="term-bar">
-      <span class="term-dots" aria-hidden="true"><span /><span /><span /></span>
       <span>{{ title }}</span>
     </div>
     <div class="term-body">

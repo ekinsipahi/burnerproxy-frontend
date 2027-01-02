@@ -17,10 +17,9 @@ const rows = computed(() => {
 <template>
   <div class="term flex flex-col">
     <div class="term-bar">
-      <span class="term-dots" aria-hidden="true"><span /><span /><span /></span>
       <span>exit-ip-check · sample output</span>
     </div>
-    <div class="term-body flex flex-1 flex-col !text-[0.92rem] !leading-8 sm:!p-6">
+    <div class="term-body flex flex-1 flex-col !leading-8 sm:!p-6">
       <div><span class="term-amber">$</span> curl -x HOST:PORT -U USER:PASS https://ifconfig.me/ip</div>
       <div class="mt-3 flex min-h-[12rem] flex-1 flex-col" aria-live="polite">
         <div v-for="r in rows" :key="r.n" class="flex flex-wrap gap-x-4">
@@ -33,10 +32,10 @@ const rows = computed(() => {
     <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5 border-t border-term-line px-5 py-4 sm:px-6">
       <button
         type="button"
-        class="min-h-[46px] rounded-lg border-2 border-term-amber px-4 py-2 font-term text-sm font-semibold text-term-amber transition hover:bg-term-amber hover:text-term-bg"
+        class="min-h-[46px] rounded-xl border-2 border-term-amber px-5 font-sans font-bold text-term-amber transition hover:bg-term-amber hover:text-term-bg"
         @click="runs += 1"
       >Run it again</button>
-      <span class="font-term text-xs text-term-muted">{{ runs }} commands · {{ runs }} connections · {{ runs }} exit IPs</span>
+      <span class="font-term text-[15px] text-term-muted">{{ runs }} commands · {{ runs }} connections · {{ runs }} exit IPs</span>
     </div>
   </div>
 </template>

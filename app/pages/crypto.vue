@@ -52,36 +52,37 @@ useJsonLd(() => ({
 
 <template>
   <div>
-    <section class="scanlines">
+    <section class="firelight">
       <div class="container-x grid items-center gap-x-14 gap-y-10 py-14 md:py-20 lg:grid-cols-[1fr_1fr]">
         <div class="flex flex-col items-start gap-6">
-          <span class="eyebrow">~/topup</span>
-          <h1 class="h-display text-[clamp(2rem,4.6vw,3.6rem)]">Buy proxies with crypto. <span class="glow-amber text-brand">Check the network twice</span></h1>
+          <h1 class="h-display">Buy proxies with crypto. <span class="hot">Check the network twice</span></h1>
           <p class="max-w-xl text-xl leading-relaxed text-soft">
             No card, no bank, no name on a form. You send one of {{ COUNT }} coins, the wallet fills up, and every gigabyte comes off it
             until it is empty. ${{ FACTS.minCrypto }} is enough to open a line in any pool.
           </p>
         </div>
-        <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
-          <li v-for="c in COINS" :key="c.slug" class="flex items-center gap-3 rounded-lg border-2 border-line bg-surface px-4 py-4">
-            <CoinIcon :slug="c.slug" class="h-9 w-9 shrink-0" />
-            <span class="flex min-w-0 flex-col">
-              <span class="font-term text-base font-extrabold tracking-[-0.04em]">{{ c.ticker }}</span>
-              <span class="text-[13px] leading-snug text-muted">{{ c.note || c.name }}</span>
-            </span>
-          </li>
-        </ul>
+        <CardHand>
+          <ul class="grid grid-cols-2 gap-px overflow-hidden rounded-[18px] border border-line bg-line shadow-[0_30px_80px_rgba(0,0,0,0.5)] sm:grid-cols-3">
+            <li v-for="c in COINS" :key="c.slug" class="flex items-center gap-3 bg-term-panel px-4 py-4 last:col-span-full">
+              <CoinIcon :slug="c.slug" class="h-9 w-9 shrink-0" />
+              <span class="flex min-w-0 flex-col">
+                <span class="font-bold">{{ c.ticker }}</span>
+                <span class="text-[15px] leading-snug text-muted">{{ c.note || c.name }}</span>
+              </span>
+            </li>
+          </ul>
+        </CardHand>
       </div>
     </section>
 
     <!-- A top-up, step by step -->
-    <section class="border-t-2 border-line">
-      <div class="container-x py-14 md:py-16">
+    <section>
+      <div class="container-x band">
         <h2 class="h-section mb-8">What it takes to buy proxy with crypto</h2>
         <ol class="flex flex-col">
           <li v-for="s in steps" :key="s.n" class="grid gap-x-10 gap-y-2 border-t-2 border-line py-7 md:grid-cols-[5rem_minmax(0,15rem)_minmax(0,1fr)] lg:grid-cols-[7rem_minmax(0,18rem)_minmax(0,1fr)]">
-            <span class="font-term text-[clamp(2.25rem,4vw,3.25rem)] font-extrabold leading-none tracking-[-0.07em] text-brand" aria-hidden="true">{{ s.n }}</span>
-            <h3 class="font-term text-xl font-extrabold leading-snug tracking-[-0.05em]">{{ s.title }}</h3>
+            <span class="font-head text-[clamp(3rem,5.4vw,4.5rem)] font-extrabold leading-[0.8] text-brand" aria-hidden="true">{{ s.n }}</span>
+            <h3 class="h-small">{{ s.title }}</h3>
             <p class="text-lg text-soft">{{ s.body }}</p>
           </li>
         </ol>
@@ -89,39 +90,39 @@ useJsonLd(() => ({
     </section>
 
     <!-- One note per coin -->
-    <section id="coins" class="scroll-mt-20 border-y-2 border-line bg-surface">
-      <div class="container-x py-16 md:py-20">
+    <section id="coins" class="scroll-mt-28 ash">
+      <div class="container-x band">
         <div class="grid max-w-3xl gap-4">
           <h2 class="h-section">Same credit, different coins</h2>
           <p class="text-lg text-soft">${{ FACTS.minCrypto }} of one coin buys as many gigabytes as ${{ FACTS.minCrypto }} of another. What differs is the fee, the wait and what the chain tells other people.</p>
         </div>
         <div class="mt-9 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          <div v-for="n in notes" :key="n.cmd" class="grid content-start gap-3 rounded-2xl border-2 border-line bg-bg p-6">
+          <div v-for="n in notes" :key="n.cmd" class="grid content-start gap-3 box">
             <div class="flex items-center gap-2">
               <CoinIcon v-for="i in n.icons" :key="i" :slug="i" class="h-8 w-8" />
-              <span class="ml-1 font-term text-[13px] tracking-[-0.04em] text-muted"><span class="text-brand" aria-hidden="true">$ </span>{{ n.cmd }}</span>
+              <span class="ml-1 font-term text-[15px] text-muted"><span class="text-brand" aria-hidden="true">$ </span>{{ n.cmd }}</span>
             </div>
-            <h3 class="font-term text-[17px] font-bold leading-snug tracking-[-0.045em]">{{ n.h }}</h3>
+            <h3 class="h-small">{{ n.h }}</h3>
             <p class="text-soft">{{ n.p }}</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="container-x py-16 md:py-20">
+    <section class="container-x band">
       <FaqMan :faqs="faqs" section="Before you send" />
     </section>
 
     <!-- The card route -->
-    <section id="card" class="scroll-mt-20 border-t-2 border-line bg-surface">
-      <div class="container-x grid items-center gap-x-14 gap-y-10 py-16 md:py-20 lg:grid-cols-2">
+    <section id="card" class="scroll-mt-28 ash">
+      <div class="container-x grid items-center gap-x-14 gap-y-10 band lg:grid-cols-2">
         <div class="flex flex-col gap-4">
           <h2 class="h-section">No coins? Buy proxy with credit card, from ${{ FACTS.minCard }}</h2>
           <p class="text-lg text-soft">
             The card page belongs to Stripe, and your card number goes there and not to us. Your bank may want you to approve the payment.
           </p>
           <div>
-            <h3 class="font-term text-[17px] font-bold leading-snug tracking-[-0.045em]">Where can I buy proxy with PayPal?</h3>
+            <h3 class="h-small">Where can I buy proxy with PayPal?</h3>
             <p class="mt-1.5 text-soft">
               On the card page, if Stripe offers it in your country. Look for the button before you type in a card number. Buy
               proxies with PayPal, a card or a coin: a gigabyte costs the same.

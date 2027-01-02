@@ -70,18 +70,19 @@ useJsonLd(() => ({
 
 <template>
   <div>
-    <section class="scanlines">
+    <section class="firelight">
       <div class="container-x grid items-center gap-x-14 gap-y-10 py-14 md:py-20 lg:grid-cols-[1.1fr_0.9fr]">
         <div class="flex flex-col items-start gap-6">
-          <span class="eyebrow">~/quickstart</span>
-          <h1 class="h-display text-[clamp(1.95rem,4.3vw,3.35rem)]">How to buy proxies: from an email to <span class="glow-amber inline-block text-brand">a working line</span></h1>
+          <h1 class="h-display">How to buy proxies: from an email to <span class="hot">a working line</span></h1>
           <p class="max-w-xl text-xl leading-relaxed text-soft">Where to buy proxies: here, obviously. How: four steps you do once, in the dashboard, and a fifth that is pasting a line into your tool. Nothing gets installed.</p>
         </div>
-        <TermWindow title="steps">
-          <a v-for="s in steps" :key="s.n" :href="`#step-${s.n}`" class="flex gap-4 py-1 text-term-fg hover:text-term-amber">
-            <span class="term-amber font-semibold">{{ s.n }}</span><span>{{ s.title.toLowerCase() }}</span>
-          </a>
-        </TermWindow>
+        <CardHand>
+          <TermWindow title="steps">
+            <a v-for="s in steps" :key="s.n" :href="`#step-${s.n}`" class="flex gap-4 py-1 text-term-fg hover:text-term-amber">
+              <span class="term-amber font-semibold">{{ s.n }}</span><span>{{ s.title.toLowerCase() }}</span>
+            </a>
+          </TermWindow>
+        </CardHand>
       </div>
     </section>
 
@@ -89,27 +90,27 @@ useJsonLd(() => ({
     <section class="container-x pt-8 md:pt-12">
       <ol class="flex flex-col">
         <li v-for="s in steps" :id="`step-${s.n}`" :key="s.n" class="grid scroll-mt-28 gap-x-10 gap-y-2 border-t-2 border-line py-8 md:grid-cols-[5rem_minmax(0,15rem)_minmax(0,1fr)] lg:grid-cols-[7rem_minmax(0,20rem)_minmax(0,1fr)]">
-          <span class="font-term text-[clamp(2.25rem,4vw,3.25rem)] font-extrabold leading-none tracking-[-0.07em] text-brand" aria-hidden="true">{{ s.n }}</span>
-          <h2 class="font-term text-xl font-extrabold leading-snug tracking-[-0.05em]">{{ s.title }}</h2>
+          <span class="font-head text-[clamp(3rem,5.4vw,4.5rem)] font-extrabold leading-[0.8] text-brand" aria-hidden="true">{{ s.n }}</span>
+          <h2 class="text-xl font-bold leading-snug">{{ s.title }}</h2>
           <p class="text-lg text-soft">{{ s.body }}</p>
         </li>
       </ol>
     </section>
-    <section class="container-x grid items-start gap-x-14 gap-y-8 pb-16 md:pb-20 lg:grid-cols-2">
+    <section class="container-x grid items-start gap-x-14 gap-y-8 pb-[clamp(3.25rem,6.2vw,5.75rem)] lg:grid-cols-2">
       <MyIp class="!max-w-none" title="The IP this page sees right now" country="Country" note="Open the page through your line and look again." wait="one moment" fail="The check did not answer. Reload the page." lang="en" />
       <LogDiff />
     </section>
 
     <!-- The ways to write a line -->
-    <section id="format" class="scroll-mt-20 border-y-2 border-line bg-surface">
-      <div class="container-x grid gap-8 py-16 md:py-20">
+    <section id="format" class="scroll-mt-28 ash">
+      <div class="container-x grid gap-8 band">
         <div class="grid max-w-3xl gap-4">
           <h2 class="h-section">Proxy URL format, and the other ways to write a line</h2>
           <p class="text-lg text-soft">Every tool wants the same four things: host, port, username, password. Only the order differs. The list builder writes them in the order you choose.</p>
         </div>
-        <dl class="border-t-2 border-line">
+        <dl>
           <div v-for="f in formats" :key="f.code" class="grid gap-x-10 gap-y-2 border-b-2 border-line py-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
-            <dt class="grid content-start gap-1"><span class="font-term text-[17px] font-bold tracking-[-0.045em]">{{ f.name }}</span><code class="break-all font-term text-sm tracking-[-0.03em] text-brand">{{ f.code }}</code></dt>
+            <dt class="grid content-start gap-1"><span class="font-term text-[17px] font-bold">{{ f.name }}</span><code class="break-all font-term text-[15px] text-brand">{{ f.code }}</code></dt>
             <dd class="text-soft">{{ f.use }} <NuxtLink v-if="f.link" :to="localePath(f.link.to)" class="text-brand underline underline-offset-2">{{ f.link.label }}</NuxtLink></dd>
           </div>
         </dl>
@@ -121,14 +122,14 @@ useJsonLd(() => ({
     </section>
 
     <!-- Rotating against sticky, per pool -->
-    <section class="container-x grid gap-8 py-16 md:py-20">
+    <section class="container-x grid gap-8 band">
       <div class="grid max-w-3xl gap-4">
         <h2 class="h-section">Rotating or sticky: how long an IP lasts</h2>
         <p class="text-lg text-soft">You choose it per entry, and the price of a gigabyte is the same. Rotating means another exit for each new connection. Sticky holds one, for as long as the pool allows:</p>
       </div>
       <div class="grid gap-4 md:grid-cols-3">
-        <div v-for="p in POOLS" :key="p.slug" class="grid content-start gap-2 rounded-xl border-2 border-line p-5">
-          <h3 class="font-term text-[17px] font-bold tracking-[-0.045em] text-brand">{{ p.dir }}</h3>
+        <div v-for="p in POOLS" :key="p.slug" class="grid content-start gap-2 box">
+          <h3 class="flex items-center justify-between gap-3 font-head text-3xl font-bold leading-none">{{ p.name }}<SuitIcon :kind="p.slug" :size="30" class="text-brand" /></h3>
           <p class="text-lg leading-snug">{{ p.hold }}</p>
           <p class="text-soft">{{ p.slug === 'datacenter' ? 'Country only.' : 'Country, and a city if the pool has homes or phones there.' }}</p>
           <NuxtLink :to="localePath(`/${productOf(p.slug).slug}`)" class="mt-1 text-brand underline underline-offset-2">{{ goodFor[p.slug] }}</NuxtLink>
@@ -141,26 +142,26 @@ useJsonLd(() => ({
     </section>
 
     <!-- What trips people up -->
-    <section class="border-t-2 border-line bg-surface">
-      <div class="container-x grid gap-9 py-16 md:py-20">
+    <section class="ash">
+      <div class="container-x grid gap-9 band">
         <h2 class="h-section">Four things that trip people up</h2>
         <dl class="grid gap-x-14 gap-y-8 md:grid-cols-2">
           <div v-for="n in notes" :key="n.title" class="grid content-start gap-1.5">
-            <dt class="font-term text-[17px] font-bold leading-snug tracking-[-0.045em]">{{ n.title }}</dt>
+            <dt class="text-xl font-bold leading-snug">{{ n.title }}</dt>
             <dd class="text-soft">{{ n.body }}</dd>
           </div>
         </dl>
         <div class="grid gap-4 md:grid-cols-3">
-          <NuxtLink v-for="g in GUIDES" :key="g.to" :to="localePath(g.to)" class="grid content-start gap-1 rounded-xl border-2 border-line bg-bg p-5 transition hover:border-brand">
-            <span class="font-term text-[17px] font-extrabold tracking-[-0.05em] text-brand">{{ g.label }}</span>
+          <NuxtLink v-for="g in GUIDES" :key="g.to" :to="localePath(g.to)" class="grid content-start gap-1 box box-live">
+            <span class="font-term text-[17px] font-extrabold text-brand">{{ g.label }}</span>
             <span class="text-soft">{{ g.line }}</span>
           </NuxtLink>
         </div>
       </div>
     </section>
 
-    <section class="border-t-2 border-line">
-      <div class="container-x py-16 md:py-20">
+    <section>
+      <div class="container-x band">
         <FaqMan :faqs="faqs" section="Before the first top-up" />
       </div>
     </section>

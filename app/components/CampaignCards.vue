@@ -144,7 +144,7 @@ const view = computed(() =>
 .cc__head { font-size: 24px; font-weight: 800; line-height: 1.12; margin-top: 9px; letter-spacing: -.01em; }
 .cc__sub { font-size: 13.5px; margin-top: 10px; opacity: .82; }
 .cc__note { margin-top: 14px; padding-top: 13px; border-top: 1px solid rgb(255 255 255 / 0.08); font-size: 12px; opacity: .7; }
-.cc__cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; font-weight: 800; font-size: 14px; padding: 12px 20px; border-radius: 12px; color: #0E0C09; text-decoration: none; }
+.cc__cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; font-weight: 800; font-size: 14px; padding: 12px 20px; border-radius: 12px; color: #17120F; text-decoration: none; }
 .cc__urg { margin-top: 12px; font-size: 12px; font-weight: 700; }
 .cc__cd { display: flex; gap: 8px; margin-top: 16px; }
 .cc__box { flex: 1; text-align: center; background: rgb(0 0 0 / 0.18); border: 1px solid rgb(255 255 255 / 0.08); border-radius: 12px; padding: 9px 4px 7px; }

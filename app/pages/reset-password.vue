@@ -30,12 +30,12 @@ async function submit() {
 </script>
 
 <template>
-  <AuthCard command="passwd" :title="t('auth.resetTitle')">
-    <p v-if="!validLink" role="alert" class="mt-6 text-red-600 dark:text-red-400">{{ t('auth.resetInvalid') }}</p>
+  <AuthCard :title="t('auth.resetTitle')">
+    <p v-if="!validLink" role="alert" class="mt-6 font-medium text-no">{{ t('auth.resetInvalid') }}</p>
     <p v-else-if="done" role="status" class="mt-6 rounded-lg border-2 border-brand px-4 py-3.5 text-fg">{{ t('auth.resetDone') }}</p>
     <form v-else class="mt-6 grid gap-4" @submit.prevent="submit">
       <AuthField id="reset-password" v-model="password" :label="t('auth.newPassword')" type="password" autocomplete="new-password" required minlength="8" />
-      <p v-if="error" role="alert" class="text-[15px] text-red-600 dark:text-red-400">{{ error }}</p>
+      <p v-if="error" role="alert" class="text-[15px] font-medium text-no">{{ error }}</p>
       <button type="submit" :disabled="loading" class="btn-term min-h-[50px] w-full disabled:opacity-60">
         {{ loading ? '…' : t('auth.resetCta') }}
       </button>
